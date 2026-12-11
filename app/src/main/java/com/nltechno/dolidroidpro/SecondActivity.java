@@ -87,6 +87,7 @@ import android.webkit.WebViewClient;
 import android.webkit.WebViewDatabase;
 import android.widget.ProgressBar;
 import android.widget.Toast;
+import android.window.OnBackInvokedDispatcher;
 import android.app.AlertDialog;
 
 import androidx.appcompat.content.res.AppCompatResources;
@@ -222,6 +223,11 @@ public class SecondActivity extends Activity {
         super.onCreate(savedInstanceState);
         // To have the view SecondActivity with WebView included:
         setContentView(R.layout.activity_second);
+
+        // With target SDK 36 on Android 16+, KEYCODE_BACK is no more sent to onKeyDown(), so we catch back here
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::codeForBack);
+        }
 
         PackageManager packageManager = this.getPackageManager();
         String installerPackageName = null;
