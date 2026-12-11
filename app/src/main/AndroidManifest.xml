@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="69"
-    android:versionName="3.0.69"
+    android:versionCode="70"
+    android:versionName="3.0.70"
     android:installLocation="auto"
     >
     <!-- Remove android:installLocation="preferExternal" to always install on external storage, use "auto" for default internal -->

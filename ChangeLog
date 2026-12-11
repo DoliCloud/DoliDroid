@@ -4,6 +4,14 @@ English DoliDroid ChangeLog
 
 ***** ChangeLog for 3.0 *****
 
+3.0-b70
+- NEW Add an entry "AI assistant" in menu to open the AI assistant page of Dolibarr
+- NEW Swipe to refresh only if the touch starts near the top of the page
+- FIX Swipe to refresh breaks drag and drop and inner scroll of Dolibarr pages
+- FIX The back button of the phone closed the application instead of going to the previous page (Android 16+)
+- Security: Disable WebView file access
+- Removed deprecated options and warnings of the build
+
 3.0-b69
 - Restored permission WRITE_EXTERNAL_STORAGE for API 23to 32
 - Fix height too low in About page
