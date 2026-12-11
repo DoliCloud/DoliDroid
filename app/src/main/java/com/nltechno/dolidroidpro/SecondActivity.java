@@ -68,6 +68,8 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.View;
 import android.webkit.ConsoleMessage;
 import android.webkit.CookieManager;
 import android.webkit.HttpAuthHandler;
@@ -200,6 +202,11 @@ public class SecondActivity extends Activity {
     ArrayList<String> altHistoryStack = new ArrayList<>();
 
     SwipeRefreshLayout swipe;
+    // Set to false by the Dolibarr page (with HTMLOUT.setSwipeRefreshAllowed) during a touch that must not reload the page (drag and drop...)
+    volatile boolean swipeRefreshAllowedByPage = true;
+    // The swipe to refresh is allowed only if the touch starts near the top of the webview
+    private static final int SWIPE_REFRESH_MAX_START_DP = 100;
+    boolean swipeRefreshAllowedByTouchStart = true;
 
     // To store data for the download manager
     //final String strPref_Download_ID = "PREF_DOWNLOAD_ID";
@@ -386,6 +393,13 @@ public class SecondActivity extends Activity {
 
         // Add handler for the Swipe
         swipe = findViewById(R.id.swipeContainer);
+        // The swipe to refresh must not start if the page is scrolled or if the page asked to disable it for the current touch
+        swipe.setOnChildScrollUpCallback(new SwipeRefreshLayout.OnChildScrollUpCallback() {
+            @Override
+            public boolean canChildScrollUp(SwipeRefreshLayout parent, View child) {
+                return !swipeRefreshAllowedByPage || !swipeRefreshAllowedByTouchStart || myWebView.canScrollVertically(-1);
+            }
+        });
         swipe.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
             public void onRefresh() {
@@ -875,6 +889,22 @@ public class SecondActivity extends Activity {
         } catch (Exception e) {
             return new DefaultHttpClient();
         }
+    }
+
+    /**
+     * Called before the touch events are dispatched to the views (so before the SwipeRefreshLayout).
+     * We save if the touch starts near the top of the webview, the only area where the swipe to refresh is allowed.
+     */
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event)
+    {
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN && myWebView != null) {
+            int[] location = new int[2];
+            myWebView.getLocationOnScreen(location);
+            float maxStartPx = SWIPE_REFRESH_MAX_START_DP * getResources().getDisplayMetrics().density;
+            swipeRefreshAllowedByTouchStart = (event.getRawY() - location[1]) <= maxStartPx;
+        }
+        return super.dispatchTouchEvent(event);
     }
 
     /**
@@ -2854,6 +2884,19 @@ public class SecondActivity extends Activity {
             }
         }
         */
+
+        /**
+         * Called by the Dolibarr page to disable the swipe to refresh during a touch (drag and drop of a line,
+         * scroll of an inner scrollable area) and enable it again at the end of the touch.
+         *
+         * @param allowed   false to disable the swipe to refresh, true to enable it again
+         */
+        @JavascriptInterface
+        public void setSwipeRefreshAllowed(boolean allowed)
+        {
+            Log.d(LOG_TAG, "setSwipeRefreshAllowed allowed="+allowed);
+            swipeRefreshAllowedByPage = allowed;
+        }
 
         /*
          * Example of data:
