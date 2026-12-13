@@ -67,6 +67,7 @@
 
         <TextView
             android:id="@+id/textAboutVersion2"
+            android:textColorLink="@color/blue"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/textAboutVersion"

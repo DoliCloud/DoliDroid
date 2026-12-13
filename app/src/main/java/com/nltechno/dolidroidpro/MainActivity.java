@@ -31,6 +31,7 @@ import java.util.Locale;
 import com.nltechno.utils.Utils;
 
 import android.content.RestrictionsManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -48,6 +49,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
@@ -146,6 +148,32 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 		    	}
 		    }
 		});
+
+		applyOrientationLayout(getResources().getConfiguration().orientation);
+	}
+
+	/**
+	 * Called when the device is rotated (the activity is not recreated, see android:configChanges)
+	 */
+	@Override
+	public void onConfigurationChanged(Configuration newConfig) {
+		super.onConfigurationChanged(newConfig);
+		applyOrientationLayout(newConfig.orientation);
+	}
+
+	/**
+	 * In landscape mode, move the title higher and hide the bottom label to save vertical space
+	 */
+	private void applyOrientationLayout(int orientation) {
+		boolean landscape = (orientation == Configuration.ORIENTATION_LANDSCAPE);
+		float density = getResources().getDisplayMetrics().density;
+
+		TextView title = findViewById(R.id.textDolibarrURL);
+		ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) title.getLayoutParams();
+		params.topMargin = Math.round((landscape ? 12 : 28) * density);
+		title.setLayoutParams(params);
+
+		findViewById(R.id.textAboutAndroidClient).setVisibility(landscape ? View.GONE : View.VISIBLE);
 	}
 
 	/**

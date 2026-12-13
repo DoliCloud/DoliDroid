@@ -395,7 +395,14 @@ public class SecondActivity extends Activity {
         myWebView.setWebChromeClient(this.myWebChromeClientDoliDroid);
 
         lastLoadUrl=urlToGo;
-        myWebView.loadUrl(urlToGo);
+        if (hasSecureCookiesBlockingHttp()) {
+            // Cookies must be removed before the first request, so we load the page only once it is done
+            Log.w(LOG_TAG, "onCreate Secure cookies found for a http URL, we remove all cookies before loading the page");
+            final String firstUrlToGo = urlToGo;
+            CookieManager.getInstance().removeAllCookies(value -> myWebView.loadUrl(firstUrlToGo));
+        } else {
+            myWebView.loadUrl(urlToGo);
+        }
 
         // Add handler for the Swipe
         swipe = findViewById(R.id.swipeContainer);
@@ -449,6 +456,20 @@ public class SecondActivity extends Activity {
 
     	// We must reload menu (it may have been changed into other activities)
 		invalidateOptionsMenu();
+    }
+
+    /**
+     * Return true if the URL is http and Secure cookies exist for the same host (saved by a previous https session).
+     * The browser refuses to replace a Secure cookie over http, so the session cookie is lost and the login fails.
+     */
+    private boolean hasSecureCookiesBlockingHttp() {
+        if (this.savedDolRootUrl == null || !this.savedDolRootUrl.startsWith("http:")) {
+            return false;
+        }
+        CookieManager cookieManager = CookieManager.getInstance();
+        String cookiesHttp = cookieManager.getCookie(this.savedDolBasedUrlWithoutUserInfo + "/");
+        String cookiesHttps = cookieManager.getCookie(this.savedDolBasedUrlWithoutUserInfoWithSForced + "/");
+        return !java.util.Objects.equals(cookiesHttp, cookiesHttps);    // Secure cookies are returned for https only
     }
 
     /**
@@ -2335,6 +2356,9 @@ public class SecondActivity extends Activity {
 							Log.i(LOG_TAG, "onPageFinished We finish activity resultCode="+RESULT_SECONDACTIVITY);
 							setResult(RESULT_SECONDACTIVITY);
 					    	WebViewDatabase.getInstance(getBaseContext()).clearHttpAuthUsernamePassword();
+							// Remove all cookies so a stale one (e.g. a Secure cookie set over https) can't break the next login
+							CookieManager.getInstance().removeAllCookies(null);
+							CookieManager.getInstance().flush();
 							finish();	// End activity
 						}
 					}

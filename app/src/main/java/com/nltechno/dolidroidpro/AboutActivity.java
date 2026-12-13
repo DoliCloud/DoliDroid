@@ -147,11 +147,11 @@ public class AboutActivity extends Activity {
 			//}
 
             //s+= "PackageName = " + info.packageName + "\n";
-			s1+=getString(R.string.Web)+"<br /><span style=\"color:#008888\"><a href=\"https://www.dolicloud.com?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile\">https://www.dolicloud.com</a></span><br />\n";
+			s1+=getString(R.string.Web)+"<br /><span style=\"color:#000066\"><a href=\"https://www.dolicloud.com?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile\">https://www.dolicloud.com</a></span><br />\n";
 
 			s1 += "<br />";
 
-			s1+=getString(R.string.Sources)+"<br /><span style=\"color:#008888\"><a href=\"https://github.com/DoliCloud/DoliDroid.git\">https://github.com/DoliCloud/DoliDroid.git</a></span><br />\n";
+			s1+=getString(R.string.Sources)+"<br /><span style=\"color:#000066\"><a href=\"https://github.com/DoliCloud/DoliDroid.git\">https://github.com/DoliCloud/DoliDroid.git</a></span><br />\n";
 
 			s1 += "<br />";
 
@@ -159,11 +159,11 @@ public class AboutActivity extends Activity {
 
 			s1 += "<br />";
 
-			s1+=getString(R.string.Author)+"<br /><span style=\"color:#008888\"><a href=\"https://www.github.com/eldy\">Laurent Destailleur</a>, ...</span><br />\n";
+			s1+=getString(R.string.Author)+"<br /><span style=\"color:#000066\"><a href=\"https://www.github.com/eldy\">Laurent Destailleur</a>, ...</span><br />\n";
 
 			s1 += "<br />";
 
-			s1+=getString(R.string.PrivacyPolicy)+"<br /><span style=\"color:#008888\"><a href=\"https://www.dolicloud.com/en-dolidroid-privacy-policy.php\">https://www.dolicloud.com/en-dolidroid-privacy-policy.php</a></span><br />\n";
+			s1+=getString(R.string.PrivacyPolicy)+"<br /><span style=\"color:#000066\"><a href=\"https://www.dolicloud.com/en-dolidroid-privacy-policy.php\">https://www.dolicloud.com/en-dolidroid-privacy-policy.php</a></span><br />\n";
 
 			s1 += "<br />\n";
 			s1 += "<br />";
