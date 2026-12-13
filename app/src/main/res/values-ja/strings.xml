@@ -53,6 +53,7 @@
     <string name="DeviceSize">デバイスの画面サイズ</string>
     <string name="savedDolUrlRoot">DolibarrインスタンスのURL</string>
     <string name="currentUrl">現在の接続</string>
+    <string name="PageTitle">ページタイトル</string>
     <string name="UserAgent">ユーザーエージェント</string>
     <string name="SavedLogin">保存されたログイン</string>
     <string name="SavedPassword">保存されたパスワード</string>

@@ -53,6 +53,7 @@
     <string name="DeviceSize">设备屏幕尺寸</string>
     <string name="savedDolUrlRoot">Dolibarr 实例网址</string>
     <string name="currentUrl">当前连接</string>
+    <string name="PageTitle">页面标题</string>
     <string name="UserAgent">用户代理</string>
     <string name="SavedLogin">保存的登录信息</string>
     <string name="SavedPassword">保存的密码</string>

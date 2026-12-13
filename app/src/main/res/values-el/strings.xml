@@ -53,6 +53,7 @@
     <string name="DeviceSize">Μέγεθος οθόνης συσκευής</string>
     <string name="savedDolUrlRoot">Διεύθυνση URL εγκατάστασης Dolibarr</string>
     <string name="currentUrl">Τρέχουσα σύνδεση</string>
+    <string name="PageTitle">Τίτλος σελίδας</string>
     <string name="UserAgent">User Agent</string>
     <string name="SavedLogin">Αποθηκευμένη σύνδεση</string>
     <string name="SavedPassword">Αποθηκευμένος κωδικός πρόσβασης</string>

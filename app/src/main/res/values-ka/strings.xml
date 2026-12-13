@@ -53,6 +53,7 @@
     <string name="DeviceSize">მოწყობილობის ეკრანის ზომა</string>
     <string name="savedDolUrlRoot">Dolibarr-ის ეგზემპლარის URL</string>
     <string name="currentUrl">მიმდინარე კავშირი</string>
+    <string name="PageTitle">გვერდის სათაური</string>
     <string name="UserAgent">მომხმარებლის აგენტი</string>
     <string name="SavedLogin">შენახული შესვლა</string>
     <string name="SavedPassword">შენახული პაროლი</string>

@@ -53,6 +53,7 @@
     <string name="DeviceSize">裝置螢幕尺寸</string>
     <string name="savedDolUrlRoot">Dolibarr 實際網址</string>
     <string name="currentUrl">目前連接</string>
+    <string name="PageTitle">頁面標題</string>
     <string name="UserAgent">使用者代理</string>
     <string name="SavedLogin">儲存的登入</string>
     <string name="SavedPassword">儲存的密碼</string>

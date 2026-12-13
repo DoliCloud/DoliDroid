@@ -53,6 +53,7 @@
     <string name="DeviceSize">Размер экрана устройства</string>
     <string name="savedDolUrlRoot">URL-адрес экземпляра Dolibarr</string>
     <string name="currentUrl">Текущее подключение</string>
+    <string name="PageTitle">Заголовок страницы</string>
     <string name="UserAgent">Пользовательский агент</string>
     <string name="SavedLogin">Сохраненный логин</string>
     <string name="SavedPassword">Сохраненный пароль</string>

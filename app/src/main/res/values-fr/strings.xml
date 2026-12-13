@@ -53,6 +53,7 @@
     <string name="DeviceSize">Taille écran</string>
     <string name="savedDolUrlRoot">URL de l\'instance Dolibarr</string>
     <string name="currentUrl">Connexion actuelle</string>
+    <string name="PageTitle">Titre de la page</string>
     <string name="UserAgent">User Agent</string>
     <string name="SavedLogin">Login sauvegardé</string>
     <string name="SavedPassword">Mot de passe sauvegardé</string>
@@ -88,7 +89,7 @@
     <string name="menu_add_url">Ajouter URL prédéfinie</string>
     <string name="menu_remove_url">Supprimer une connexion favorite</string>
     <string name="menu_clear_all_urls">Supprimer les connexions favorites</string>
-    <string name="menu_manage_all_urls">Gérer les connexions favorites</string>
+    <string name="menu_manage_all_urls">Connexions favorites</string>
     <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">Je n\'ai pas encore d\'instance Dolibarr, j\'en crée une sur DoliCloud.com...</a></string>
 
     <!-- Menu web browser -->

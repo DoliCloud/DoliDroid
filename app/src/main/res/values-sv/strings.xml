@@ -53,6 +53,7 @@
     <string name="DeviceSize">Enhetens skärmstorlek</string>
     <string name="savedDolUrlRoot">URL för Dolibarr-installation</string>
     <string name="currentUrl">Aktuell anslutning</string>
+    <string name="PageTitle">Sidtitel</string>
     <string name="UserAgent">Användaragent</string>
     <string name="SavedLogin">Sparad inloggning</string>
     <string name="SavedPassword">Sparat lösenord</string>

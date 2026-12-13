@@ -53,6 +53,7 @@
     <string name="DeviceSize">Mida de la pantalla del dispositiu</string>
     <string name="savedDolUrlRoot">URL de la instància de Dolibarr</string>
     <string name="currentUrl">Connexió actual</string>
+    <string name="PageTitle">Títol de la pàgina</string>
     <string name="UserAgent">Agent d\'usuari</string>
     <string name="SavedLogin">Inici de sessió desat</string>
     <string name="SavedPassword">Contrasenya desada</string>

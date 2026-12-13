@@ -53,6 +53,7 @@
     <string name="DeviceSize">حجم شاشة الجهاز</string>
     <string name="savedDolUrlRoot">عنوان URL لمثيل Dolibarr</string>
     <string name="currentUrl">الاتصال الحالي</string>
+    <string name="PageTitle">عنوان الصفحة</string>
     <string name="UserAgent">وكيل المستخدم</string>
     <string name="SavedLogin">تسجيل الدخول المحفوظ</string>
     <string name="SavedPassword">كلمة المرور المحفوظة</string>

@@ -53,6 +53,7 @@
     <string name="DeviceSize">Laitteen näytön koko</string>
     <string name="savedDolUrlRoot">Dolibarrin instanssin URL-osoite</string>
     <string name="currentUrl">Nykyinen yhteys</string>
+    <string name="PageTitle">Sivun otsikko</string>
     <string name="UserAgent">Käyttäjäagentti</string>
     <string name="SavedLogin">Tallennettu kirjautuminen</string>
     <string name="SavedPassword">Tallennettu salasana</string>

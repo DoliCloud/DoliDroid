@@ -57,6 +57,7 @@
     <string name="DeviceSize">Tamanho da tela do dispositivo</string>
     <string name="savedDolUrlRoot">URL da instância Dolibarr</string>
     <string name="currentUrl">Conexão atual</string>
+    <string name="PageTitle">Título da página</string>
     <string name="UserAgent">Agente do usuário</string>
     <string name="SavedLogin">Login salvo</string>
     <string name="SavedPassword">Senha salva</string>

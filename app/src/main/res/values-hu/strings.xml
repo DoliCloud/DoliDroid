@@ -53,6 +53,7 @@
     <string name="DeviceSize">A készülék képernyő mérete</string>
     <string name="savedDolUrlRoot">Dolibarr példány URL-je</string>
     <string name="currentUrl">Jelenlegi kapcsolat</string>
+    <string name="PageTitle">Oldal címe</string>
     <string name="UserAgent">Felhasználói ügynök</string>
     <string name="SavedLogin">Mentett bejelentkezés</string>
     <string name="SavedPassword">Mentett jelszó</string>

@@ -57,6 +57,7 @@
     <string name="DeviceSize">Apparaat schermgrootte</string>
     <string name="savedDolUrlRoot">URL van Dolibarr-instantie</string>
     <string name="currentUrl">Huidige verbinding</string>
+    <string name="PageTitle">Paginatitel</string>
     <string name="UserAgent">User-agent</string>
     <string name="SavedLogin">Opgeslagen login</string>
     <string name="SavedPassword">Opgeslagen wachtwoord</string>

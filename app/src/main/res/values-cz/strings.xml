@@ -53,6 +53,7 @@
     <string name="DeviceSize">Velikost displeje zařízení</string>
     <string name="savedDolUrlRoot">Adresa URL instance Dolibarr</string>
     <string name="currentUrl">Aktuální připojení</string>
+    <string name="PageTitle">Název stránky</string>
     <string name="UserAgent">User Agent</string>
     <string name="SavedLogin">Uložené jméno</string>
     <string name="SavedPassword">Uložené heslo</string>

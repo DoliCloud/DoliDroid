@@ -142,12 +142,12 @@ public class AboutInstanceActivity extends Activity {
 			Matcher matcher = regexPattern.matcher(currentUrl);
 			String currentUrlWithoutPass = matcher.replaceFirst("$1:*****@");
         	s3 += "<font color='#440066'><b>"+getString(R.string.currentUrl)+"</b></font><br /><br />\n";
-			s3 += title+"<br />\n<br />\n";
+			s3 += getString(R.string.PageTitle)+"<br />\n<b>"+title+"</b><br />\n<br />\n";
 			s3 += "<small>"+currentUrlWithoutPass+"</small>";
 		}
 		String lastversionfound = intent.getStringExtra("lastversionfound");
         if (lastversionfound != null && ! "".equals(lastversionfound)) {
-        	s3+="<br /><br />\nDolibarr "+getString(R.string.Version)+": "+lastversionfound.replace(" ", "").replace(",", ".")+"<br />\n";
+        	s3+="<br /><br />\nDolibarr "+getString(R.string.Version)+"<br />\n<b>"+lastversionfound.replace(" ", "").replace(",", ".")+"</b><br />\n";
 		}
 
 		// User agent

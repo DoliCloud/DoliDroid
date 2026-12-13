@@ -53,6 +53,7 @@
     <string name="DeviceSize">Enheds skærmstørrelse</string>
     <string name="savedDolUrlRoot">URL for Dolibarr-instans</string>
     <string name="currentUrl">Nuværende forbindelse</string>
+    <string name="PageTitle">Sidetitel</string>
     <string name="UserAgent">Brugeragent</string>
     <string name="SavedLogin">Gemt login</string>
     <string name="SavedPassword">Gemt kodeord</string>

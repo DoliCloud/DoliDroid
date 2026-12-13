@@ -57,6 +57,7 @@
     <string name="DeviceSize">Cihaz ekran boyutu</string>
     <string name="savedDolUrlRoot">Dolibarr örnek URL\'si</string>
     <string name="currentUrl">Mevcut bağlantı</string>
+    <string name="PageTitle">Sayfa başlığı</string>
     <string name="UserAgent">Kullanıcı Aracısı</string>
     <string name="SavedLogin">Kayıtlı kullanıcı adı</string>
     <string name="SavedPassword">Kayıtlı parola</string>

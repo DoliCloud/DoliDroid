@@ -53,6 +53,7 @@
     <string name="DeviceSize">Размер на екрана на устройството</string>
     <string name="savedDolUrlRoot">URL адрес на инстанцията на Dolibarr</string>
     <string name="currentUrl">Текуща връзка</string>
+    <string name="PageTitle">Заглавие на страницата</string>
     <string name="UserAgent">Потребителски агент</string>
     <string name="SavedLogin">Запазено влизане</string>
     <string name="SavedPassword">Запазена парола</string>

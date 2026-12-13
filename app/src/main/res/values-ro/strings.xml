@@ -53,6 +53,7 @@
     <string name="DeviceSize">Dimensiune ecran dispozitiv</string>
     <string name="savedDolUrlRoot">URL instanţă Dolibarr</string>
     <string name="currentUrl">Conexiune curentă</string>
+    <string name="PageTitle">Titlul paginii</string>
     <string name="UserAgent">Agent utilizator</string>
     <string name="SavedLogin">Autentificare salvată</string>
     <string name="SavedPassword">Parolă salvată</string>
