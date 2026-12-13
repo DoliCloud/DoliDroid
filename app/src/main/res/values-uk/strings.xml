@@ -1,0 +1,117 @@
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <string name="app_name"><xliff:g id="app_name">DoliDroid</xliff:g></string>
+    <string name="dolidroidLabel">DoliDroid, Android-інтерфейс для Dolibarr ERP-CRM</string>
+    <string name="dolidroidUserAgent">DoliDroid - Android-інтерфейс для Dolibarr ERP-CRM</string>
+
+    <!-- Activity main -->
+    <string name="title_activity_main"><xliff:g id="title_activity_main">DoliDroid</xliff:g></string>
+    <string name="dolibarr_for_android">Android-клієнт для Dolibarr</string>
+    <string name="open">Почати</string>
+    <string name="dolibarr_url">URL-адреса Dolibarr</string>
+    <string name="logo_dolidroid">Логотип DoliDroid</string>
+    <string name="SelectUrl">або виберіть обране з\'єднання</string>
+    <string name="enterNewUrl">або введіть нову URL-адресу</string>
+    <string name="UrlCopied">URL-адресу скопійовано до буфера обміну</string>
+    <string name="NoApplicationToOpenLink">На цьому пристрої не знайдено застосунку, щоб відкрити це посилання</string>
+
+    <!-- Activity web -->
+    <string name="downloadComplete">Завантаження файлу завершено</string>
+	<string name="NoPreviousPageAgainToQuit">Немає попередньої сторінки. Натисніть «Назад» ще раз, щоб вийти.</string>
+	<string name="notCompatibleWithVersion">Версія Dolibarr на сервері (%1$s) занадто стара. Для DoliDroid потрібна версія Dolibarr %2$s або новіша.</string>
+    <string name="notification_error_ssl_cert_invalid">SSL-сертифікат сервера, схоже, недійсний:</string>
+    <string name="notification_error_ssl_cert_invalidbis">Бажаєте продовжити (завантаження файлів буде неможливим)?</string>
+    <string name="failedtogetpage">Не вдалося отримати сторінку швидким прямим завантаженням. Ви ввійшли в систему?</string>
+    <string name="CacheAndHistoryCleared">Кеш та історію очищено.</string>
+
+    <!-- Activity about -->
+    <string name="textBack">Назад</string>
+    <string name="textMenu">Меню</string>
+    <string name="textAboutA"><xliff:g id="textAboutA">Версії...</xliff:g></string>
+    <string name="textAboutB"><xliff:g id="textAboutB">URL-адреса екземпляра...</xliff:g></string>
+    <string name="textAboutB2"><xliff:g id="textAboutB2">Збережені логіни...</xliff:g></string>
+    <string name="textAboutC"><xliff:g id="textAboutC">Поточна URL-адреса та user agent...</xliff:g></string>
+    <string name="Version">Версія</string>
+    <string name="VersionStaticResources">Версія локальних статичних ресурсів</string>
+    <string name="Author">Автор</string>
+    <string name="ApplicationAssociatedWithMailToLink">Застосунок, пов\'язаний із посиланнями \"mailto\"</string>
+    <string name="ApplicationAssociatedWithTelLink">Застосунок, пов\'язаний із посиланнями \"tel\"</string>
+    <string name="Web">Сайт</string>
+    <string name="Compatibility">Сумісність</string>
+    <string name="License">Ліцензія</string>
+    <string name="NameOfSourceStore">Магазин, з якого встановлено застосунок</string>
+    <string name="Sources">Вихідний код</string>
+    <string name="PrivacyPolicy">Політика конфіденційності</string>
+    <string name="DeviceAPILevel">Рівень API пристрою</string>
+    <string name="DeviceHasMenuHardware">Пристрій має апаратні кнопки</string>
+    <string name="DeviceHasDownloadManager">Пристрій має менеджер завантажень</string>
+    <string name="DownloadDirectory">Каталог завантажень</string>
+    <string name="PhotosDirectory">Каталог фотографій</string>
+    <string name="DocumentsDirectory">Каталог документів</string>
+    <string name="DeviceHasPDFViewer">Пристрій має засоби перегляду PDF</string>
+    <string name="DeviceHasODXViewer">Пристрій має засоби перегляду OpenOffice</string>
+    <string name="DeviceSize">Розмір екрана пристрою</string>
+    <string name="savedDolUrlRoot">URL-адреса екземпляра Dolibarr</string>
+    <string name="currentUrl">Поточне з\'єднання</string>
+    <string name="UserAgent">User Agent</string>
+    <string name="SavedLogin">Збережений логін</string>
+    <string name="SavedPassword">Збережений пароль</string>
+    <string name="BasicAuthLogin">Логін базової автентифікації</string>
+    <string name="BasicAuthPassword">Пароль базової автентифікації</string>
+    <string name="Yes">Так</string>
+    <string name="No">Ні</string>
+    <string name="Warning">Попередження</string>
+
+    <!-- Activity Manage URL -->
+    <string name="DeletePredefinedUrl">Видалити це з\'єднання</string>
+    <string name="DeleteAllPredefinedUrl">Видалити всі обрані з\'єднання</string>
+    <string name="ListOfUrls">Список попередньо визначених з\'єднань</string>
+
+    <!-- Menu main + web -->
+    <string name="menu_info">Про DoliDroid</string>
+    <string name="menu_instance">Про поточний екземпляр</string>
+    <string name="menu_info_short">Про застосунок</string>
+    <string name="menu_info_instance_short">Про екземпляр</string>
+    <string name="menu_show_bar_on">Показати рядок меню</string>
+    <string name="menu_show_bar_off">Показати рядок меню (ні)</string>
+    <string name="menu_autofill_on">Зберігати логін/пароль</string>
+    <string name="menu_autofill_off">Зберігати логін/пароль (ні)</string>
+    <string name="menu_uselocalresources_on">Використовувати локальні статичні ресурси</string>
+    <string name="menu_uselocalresources_off">Використовувати локальні статичні ресурси (ні)</string>
+    <string name="AlertHTTPS">Схоже, ваш сервер примусово перенаправив на сторінку HTTPS. Перевірте URL-адресу Dolibarr і використовуйте одразу варіант HTTPS (URL-адреса, що починається з https:// замість http://). З міркувань безпеки, якщо ви й надалі використовуватимете URL-адресу без \"s\", деякі функції, як-от оптимізація кешу або завантаження файлів, не працюватимуть.</string>
+    <string name="AlertHTTP">Ви намагаєтеся відкрити незахищений вебсайт (http: замість https:). З міркувань безпеки Android може обмежити деякі функції цього застосунку для таких вебсайтів. Вам слід захистити свій вебсайт, додавши сертифікат HTTPS.</string>
+    <string name="AlertDownloadBadHTTPS">Завантаження неможливе, якщо для з\'єднання використано неправильну схему (http замість https)</string>
+
+    <!-- Menu main page -->
+    <string name="menu_utilities">Утиліти</string>
+    <string name="menu_settings">Налаштування</string>
+    <string name="menu_add_url">Додати попередньо визначену URL-адресу</string>
+    <string name="menu_remove_url">Видалити обране з\'єднання</string>
+    <string name="menu_clear_all_urls">Очистити обрані з\'єднання</string>
+    <string name="menu_manage_all_urls">Керування обраними з\'єднаннями</string>
+    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">У мене ще немає екземпляра Dolibarr, я хочу створити його на DoliCloud.com...</a></string>
+
+    <!-- Menu web browser -->
+    <string name="menu_menu">Меню</string>
+    <string name="menu_go_to">Швидкий доступ</string>
+    <string name="menu_search">Пошук</string>
+    <string name="menu_bookmarks">Закладки</string>
+    <string name="menu_back">Назад</string>
+    <string name="menu_refresh">Перезавантажити сторінку</string>
+    <string name="menu_copy_url">Скопіювати URL-адресу до буфера обміну</string>
+    <string name="menu_clearcache">Очистити кеш</string>
+    <string name="menu_logout">Вийти з облікового запису</string>
+    <string name="menu_quit">Вихід</string>
+    <string name="menu_multicompany">Змінити компанію</string>
+    <string name="menu_uploadfile">Імпортувати або сканувати документ</string>
+    <string name="menu_aiassistant">ШІ-асистент</string>
+    <string name="menu_usercard">Моя картка користувача</string>
+    <string name="menu_virtualcard">Моя віртуальна візитівка</string>
+    <string name="menu_scan">Сканувати штрихкод</string>
+    <string name="menu_photo">Сканувати документ</string>
+    <string name="None">Немає</string>
+    <string name="TargetSDKVersion">Цільовий рівень SDK</string>
+    <string name="defaultURL">URL-адреса за замовчуванням</string>
+    <string name="defaultURLDesc">URL-адреса за замовчуванням для підключення, що пропонується на першому екрані.\nВикористання іншої URL-адреси залишається можливим.</string>
+
+</resources>

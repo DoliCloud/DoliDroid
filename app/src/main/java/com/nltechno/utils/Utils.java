@@ -22,12 +22,23 @@ import java.security.NoSuchAlgorithmException;
 
 import android.annotation.TargetApi;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.net.Uri;
 import android.os.Build;
+import android.text.SpannableString;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.util.Log;
+import android.view.View;
 import android.view.ViewConfiguration;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.nltechno.dolidroidpro.R;
 
 /**
  * Utils method
@@ -46,6 +57,42 @@ public class Utils {
 		}
 
 		return result.toString();
+	}
+
+
+
+	/**
+	 * Replace the links of a TextView so a message is shown when no application can open them
+	 *
+	 * @param 	textView 	TextView containing the links (its text must be already set)
+	 */
+	public static void showMessageIfLinkCanNotBeOpened(TextView textView)
+	{
+		SpannableString text = new SpannableString(textView.getText());
+		for (URLSpan span : text.getSpans(0, text.length(), URLSpan.class)) {
+			int start = text.getSpanStart(span);
+			int end = text.getSpanEnd(span);
+			int flags = text.getSpanFlags(span);
+			text.removeSpan(span);
+			text.setSpan(new URLSpan(span.getURL()) {
+				@Override
+				public void onClick(View widget) {
+					try {
+						widget.getContext().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getURL())));
+					} catch (ActivityNotFoundException e) {
+						Log.d("DoliDroidLogUtils", "No application found to open link " + getURL());
+						Toast.makeText(widget.getContext(), R.string.NoApplicationToOpenLink, Toast.LENGTH_LONG).show();
+					}
+				}
+
+				@Override
+				public void updateDrawState(TextPaint ds) {
+					super.updateDrawState(ds);
+					ds.setUnderlineText(false);	// Links are not underlined
+				}
+			}, start, end, flags);
+		}
+		textView.setText(text);
 	}
 
 

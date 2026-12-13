@@ -165,6 +165,7 @@ public class AboutInstanceActivity extends Activity {
 
 			textViewAbout3.setText(Html.fromHtml(s3, Html.FROM_HTML_MODE_COMPACT));
 			textViewAbout3.setMovementMethod(LinkMovementMethod.getInstance());
+			Utils.showMessageIfLinkCanNotBeOpened(textViewAbout3);
 
 			textViewAbout3.setVisibility(View.VISIBLE);
 			textViewAbout3.setEnabled(true);

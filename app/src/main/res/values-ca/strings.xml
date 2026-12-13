@@ -7,26 +7,25 @@
     <!-- Activity main -->
     <string name="title_activity_main"><xliff:g id="title_activity_main">DoliDroid</xliff:g></string>
     <string name="dolibarr_for_android">Client d\'Android per Dolibarr</string>
-    <string name="open">Inici</string>
+    <string name="open">Inicia</string>
     <string name="dolibarr_url">URL Dolibarr</string>
     <string name="logo_dolidroid">Logo DoliDroid</string>
     <string name="SelectUrl">o seleccioneu una connexió preferida</string>
     <string name="enterNewUrl">o introdueix una URL nova</string>
     <string name="UrlCopied">URL copiat al porta-retalls</string>
+    <string name="NoApplicationToOpenLink">No s\'ha trobat cap aplicació en aquest dispositiu per obrir aquest enllaç</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">Descàrrega del fitxer completada</string>
-	<string name="NoPreviousPageAgainToQuit">Sense pàgina anterior. Fes enrera de nou per sortir.</string>
+	<string name="NoPreviousPageAgainToQuit">Sense pàgina anterior. Torna a prémer Enrere per sortir.</string>
 	<string name="notCompatibleWithVersion">La versió de Dolibarr del servidor (%1$s) és massa antiga. DoliDroid necessita la versió de Dolibarr %2$s o superior.</string>
     <string name="notification_error_ssl_cert_invalid">El certificat de seguretat SSL del servidor sembla que no és vàlid:</string>
     <string name="notification_error_ssl_cert_invalidbis">Vols continuar (la descàrrega de fitxers no seria possible)?</string>
-    <string name="failedtogetpage">No s\'ha pogut obtenir la pàgina mitjançant una baixada directa ràpida. Estàs registrat?</string>
+    <string name="failedtogetpage">No s\'ha pogut obtenir la pàgina mitjançant una baixada directa ràpida. Has iniciat la sessió?</string>
     <string name="CacheAndHistoryCleared">S\'han esborrat la memòria cau i l\'historial.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
-    <string name="textBack">Enrera</string>
+    <string name="textBack">Enrere</string>
     <string name="textMenu">Menú</string>
     <string name="textAboutA"> <xliff:g id="textAboutA"> Versions... </xliff:g></string>
     <string name="textAboutB"> <xliff:g id="textAboutB"> URL de la instància... </xliff:g></string>
@@ -40,19 +39,19 @@
     <string name="Web">Web</string>
     <string name="Compatibility">Compatibilitat</string>
     <string name="License">Llicència</string>
-    <string name="NameOfSourceStore">Magatzem font de la instal·lació</string>
+    <string name="NameOfSourceStore">Botiga d\'origen de la instal·lació</string>
     <string name="Sources">Fonts</string>
     <string name="PrivacyPolicy">Política de privadesa</string>
     <string name="DeviceAPILevel">Nivell de l\'API del dispositiu</string>
-    <string name="DeviceHasMenuHardware">El dispositiu té botons del maquinari</string>
+    <string name="DeviceHasMenuHardware">El dispositiu té botons de maquinari</string>
     <string name="DeviceHasDownloadManager">El dispositiu té un gestor de baixades</string>
-    <string name="DownloadDirectory">Descarrega el directori</string>
+    <string name="DownloadDirectory">Directori de baixades</string>
     <string name="PhotosDirectory">Directori de fotos</string>
     <string name="DocumentsDirectory">Directori de documents</string>
     <string name="DeviceHasPDFViewer">El dispositiu té visors de PDF</string>
     <string name="DeviceHasODXViewer">El dispositiu té visors d\'OpenOffice</string>
     <string name="DeviceSize">Mida de la pantalla del dispositiu</string>
-    <string name="savedDolUrlRoot">Url d\'instància de Dolibarr</string>
+    <string name="savedDolUrlRoot">URL de la instància de Dolibarr</string>
     <string name="currentUrl">Connexió actual</string>
     <string name="UserAgent">Agent d\'usuari</string>
     <string name="SavedLogin">Inici de sessió desat</string>
@@ -79,8 +78,8 @@
     <string name="menu_autofill_off">Desa el nom d\'usuari / contrasenya (no)</string>
     <string name="menu_uselocalresources_on">Utilitzeu recursos estàtics locals</string>
     <string name="menu_uselocalresources_off">Utilitza recursos estàtics locals (no)</string>
-    <string name="AlertHTTPS">Sembla que el vostre servidor va forçar una redirecció a una pàgina HTTPS. Si us plau, comproveu el vostre URL de Dolibarr i utilitzeu directament el formulari d\'URL https (URL que comença per https:// en lloc de http://). Si continueu utilitzant un URL sense la s, per motius de seguretat, les funcions no funcionen com l\'optimització de la memòria cau o la descàrrega de fitxers.</string>
-    <string name="AlertHTTP">Intenteu accedir a un lloc web no segur (http: en lloc de https:). Per motius de seguretat, Android pot restringir algunes funcions d\'aquesta aplicació per a aquests llocs web. Hauríeu de protegir el vostre lloc web afegint un certificat HTTPS.</string>
+    <string name="AlertHTTPS">Sembla que el vostre servidor va forçar una redirecció a una pàgina HTTPS. Si us plau, comproveu el vostre URL de Dolibarr i utilitzeu directament l\'URL en https (URL que comença per https:// en lloc de http://). Si continueu utilitzant un URL sense la s, per motius de seguretat, algunes funcions no funcionaran, com ara l\'optimització de la memòria cau o la descàrrega de fitxers.</string>
+    <string name="AlertHTTP">Esteu intentant accedir a un lloc web no segur (http: en lloc de https:). Per motius de seguretat, Android pot restringir algunes funcions d\'aquesta aplicació per a aquests llocs web. Hauríeu de protegir el vostre lloc web afegint un certificat HTTPS.</string>
     <string name="AlertDownloadBadHTTPS">La descàrrega no és possible quan utilitzeu un mal valor de l\'esquema per connectar-vos (http vs https)</string>
 
     <!-- Menu main page -->
@@ -97,7 +96,7 @@
     <string name="menu_go_to">Accés ràpid</string>
     <string name="menu_search">Cerca</string>
     <string name="menu_bookmarks">Adreces d\'interès</string>
-    <string name="menu_back">Enrera</string>
+    <string name="menu_back">Enrere</string>
     <string name="menu_refresh">Recarrega la pàgina</string>
     <string name="menu_copy_url">Copia l\'URL al porta-retalls</string>
     <string name="menu_clearcache">Neteja memòria cau</string>
@@ -105,11 +104,14 @@
     <string name="menu_quit">Surt</string>
     <string name="menu_multicompany">Canvia l\'empresa</string>
     <string name="menu_uploadfile">Importa o escaneja un document</string>
+    <string name="menu_aiassistant">Assistent d\'IA</string>
     <string name="menu_usercard">El meu fitxer d\'usuari</string>
     <string name="menu_virtualcard">La meva targeta de visita virtual</string>
     <string name="menu_scan">Escaneja un codi de barres</string>
     <string name="menu_photo">Escaneja un document</string>
     <string name="None">Cap</string>
     <string name="TargetSDKVersion">Nivell de l\'SDK objectiu</string>
+    <string name="defaultURL">URL per defecte</string>
+    <string name="defaultURLDesc">L\'URL per defecte al qual connectar-se, suggerit a la primera pantalla.\nContinua sent possible utilitzar un altre URL.</string>
 
 </resources>

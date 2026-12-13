@@ -13,19 +13,18 @@
     <string name="SelectUrl">или изберете любима връзка</string>
     <string name="enterNewUrl">или въведете нов адрес</string>
     <string name="UrlCopied">URL адресът е копиран в клипборда</string>
+    <string name="NoApplicationToOpenLink">На това устройство не е намерено приложение за отваряне на тази връзка</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">Свалянето на файла приключи</string>
 	<string name="NoPreviousPageAgainToQuit">Няма предишна страница. Натиснете \'Назад\' още веднъж за да излезете.</string>
-	<string name="notCompatibleWithVersion">Dolibarr версията на сървъра (%1$s) е твърде стара. DoliDroid се нуждае от Dolibar версия %2$s или по-нова.</string>
+	<string name="notCompatibleWithVersion">Dolibarr версията на сървъра (%1$s) е твърде стара. DoliDroid се нуждае от Dolibarr версия %2$s или по-нова.</string>
     <string name="notification_error_ssl_cert_invalid">SSL сертификата на сървъра е невалиден:</string>
     <string name="notification_error_ssl_cert_invalidbis">Желаете ли да продължите (свалянето на файловете няма да бъде възможно)?</string>
     <string name="failedtogetpage">Неуспешно получаване на страница чрез бързо директно изтегляне. Влезли ли сте?</string>
     <string name="CacheAndHistoryCleared">Кешът и историята са изчистени.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
     <string name="textBack">Назад</string>
     <string name="textMenu">Меню</string>
     <string name="textAboutA"> <xliff:g id="textAboutA"> Версии... </xliff:g></string>
@@ -41,7 +40,7 @@
     <string name="Compatibility">Съвместимост</string>
     <string name="License">Лиценз</string>
     <string name="NameOfSourceStore">Магазин източник на инсталация</string>
-    <string name="Sources">Източници</string>
+    <string name="Sources">Изходен код</string>
     <string name="PrivacyPolicy">Политика за поверителност</string>
     <string name="DeviceAPILevel">API ниво на устройството</string>
     <string name="DeviceHasMenuHardware">Устройството има физически бутони</string>
@@ -49,10 +48,10 @@
     <string name="DownloadDirectory">Директория за сваляне</string>
     <string name="PhotosDirectory">Директория със снимки</string>
     <string name="DocumentsDirectory">Директория с документи</string>
-    <string name="DeviceHasPDFViewer">Устройството показва PDF файлове</string>
-    <string name="DeviceHasODXViewer">Устройството показва OpenOffice файлове</string>
+    <string name="DeviceHasPDFViewer">Устройството има програми за преглед на PDF</string>
+    <string name="DeviceHasODXViewer">Устройството има програми за преглед на OpenOffice</string>
     <string name="DeviceSize">Размер на екрана на устройството</string>
-    <string name="savedDolUrlRoot">Dolibarr URL-страница</string>
+    <string name="savedDolUrlRoot">URL адрес на инстанцията на Dolibarr</string>
     <string name="currentUrl">Текуща връзка</string>
     <string name="UserAgent">Потребителски агент</string>
     <string name="SavedLogin">Запазено влизане</string>
@@ -71,15 +70,15 @@
     <!-- Menu main + web -->
     <string name="menu_info">Относно DoliDroid</string>
     <string name="menu_instance">Относно текущата инстанция</string>
-    <string name="menu_info_short">относно</string>
-    <string name="menu_info_instance_short">Относно примера</string>
+    <string name="menu_info_short">Относно</string>
+    <string name="menu_info_instance_short">Относно инстанцията</string>
     <string name="menu_show_bar_on">Показване на лентата с менюта</string>
     <string name="menu_show_bar_off">Показване на лентата с менюта (не)</string>
     <string name="menu_autofill_on">Запазете вход/парола</string>
     <string name="menu_autofill_off">Запазване на вход/парола (не)</string>
     <string name="menu_uselocalresources_on">Използвайте локални статични ресурси</string>
     <string name="menu_uselocalresources_off">Използвайте локални статични ресурси (не)</string>
-    <string name="AlertHTTPS">Изглежда, че вашият сървър е наложил пренасочване към HTTPS страница. Моля, проверете своя URL адрес на Dolibarr и използвайте директно https URL формуляра (URL, започващ с https:// вместо http://). Продължаването на използването на URL без s ще доведе, от съображения за сигурност, до неработещи функции като оптимизиране на кеша или изтегляне на файлове.</string>
+    <string name="AlertHTTPS">Изглежда, че вашият сървър е наложил пренасочване към HTTPS страница. Моля, проверете своя URL адрес на Dolibarr и използвайте директно https URL адреса (URL, започващ с https:// вместо http://). Продължаването на използването на URL без s ще доведе, от съображения за сигурност, до неработещи функции като оптимизиране на кеша или изтегляне на файлове.</string>
     <string name="AlertHTTP">Опитвате се да получите достъп до незащитен уеб сайт (http: вместо https:). От съображения за сигурност Android може да ограничи някои функции в това приложение за такива уеб сайтове. Трябва да защитите уебсайта си, като добавите HTTPS сертификат.</string>
     <string name="AlertDownloadBadHTTPS">Изтеглянето не е възможно, когато сте използвали грешна стойност на схемата за свързване (http срещу https)</string>
 
@@ -105,11 +104,14 @@
     <string name="menu_quit">Изход</string>
     <string name="menu_multicompany">Използвай друга компания</string>
     <string name="menu_uploadfile">Импортирайте или сканирайте документ</string>
+    <string name="menu_aiassistant">AI асистент</string>
     <string name="menu_usercard">Моят потребителски файл</string>
     <string name="menu_virtualcard">Моята виртуална визитка</string>
     <string name="menu_scan">Сканирайте баркод</string>
     <string name="menu_photo">Сканирайте документ</string>
     <string name="None">Нито един</string>
     <string name="TargetSDKVersion">Целево ниво на SDK</string>
+    <string name="defaultURL">URL адрес по подразбиране</string>
+    <string name="defaultURLDesc">URL адресът по подразбиране за свързване, предлаган на първия екран.\nИзползването на друг URL адрес остава възможно.</string>
 
 </resources>

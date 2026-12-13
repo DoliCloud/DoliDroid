@@ -148,6 +148,7 @@ public class ManageURLActivity extends Activity {
 			textViewAbout2.setVisibility(View.VISIBLE);
 			textViewAbout2.setEnabled(true);
 			textViewAbout2.setText(Html.fromHtml(s2, Html.FROM_HTML_MODE_COMPACT));
+			Utils.showMessageIfLinkCanNotBeOpened(textViewAbout2);
 		} else {
 			//findViewById(R.id.imageView02).setVisibility(View.INVISIBLE);
 			//findViewById(R.id.imageView02).setEnabled(false);

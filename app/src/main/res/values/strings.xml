@@ -9,29 +9,28 @@
     <string name="dolibarr_for_android">Android client for Dolibarr</string>
     <string name="open">Start</string>
     <string name="dolibarr_url">Dolibarr URL</string>
-    <string name="logo_dolidroid">Logo DoliDroid</string>
+    <string name="logo_dolidroid">DoliDroid logo</string>
     <string name="SelectUrl">or select a favorite connection</string>
     <string name="enterNewUrl">or enter a new URL</string>
-    <string name="UrlCopied">URL copied into clipboard</string>
+    <string name="UrlCopied">URL copied to clipboard</string>
+    <string name="NoApplicationToOpenLink">No application found on this device to open this link</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
-    <string name="downloadComplete">Download of file complete</string>
-	<string name="NoPreviousPageAgainToQuit">No previous page. Use back again to quit.</string>
-	<string name="notCompatibleWithVersion">Dolibarr version on server (%1$s) is too old. DoliDroid need Dolibar version %2$s or higher.</string>
-    <string name="notification_error_ssl_cert_invalid">Server security SSL Certificate seems invalid:</string>
-    <string name="notification_error_ssl_cert_invalidbis">Do you want to continue (download of files would not be possible) ?</string>
-    <string name="failedtogetpage">Failed to get page by a fast direct download. Are you logged ?</string>
+    <string name="downloadComplete">File download complete</string>
+	<string name="NoPreviousPageAgainToQuit">No previous page. Press back again to quit.</string>
+	<string name="notCompatibleWithVersion">The Dolibarr version on the server (%1$s) is too old. DoliDroid needs Dolibarr version %2$s or higher.</string>
+    <string name="notification_error_ssl_cert_invalid">The server\'s SSL certificate seems invalid:</string>
+    <string name="notification_error_ssl_cert_invalidbis">Do you want to continue (downloading files will not be possible)?</string>
+    <string name="failedtogetpage">Failed to get the page with a fast direct download. Are you logged in?</string>
     <string name="CacheAndHistoryCleared">Cache and history cleared.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
     <string name="textBack">Back</string>
     <string name="textMenu">Menu</string>
     <string name="textAboutA"><xliff:g id="textAboutA">Versions...</xliff:g></string>
-    <string name="textAboutB"><xliff:g id="textAboutB">Instance Url...</xliff:g></string>
-    <string name="textAboutB2"><xliff:g id="textAboutB2">Saved Logins...</xliff:g></string>
-    <string name="textAboutC"><xliff:g id="textAboutC">CurrentURL and user agent...</xliff:g></string>
+    <string name="textAboutB"><xliff:g id="textAboutB">Instance URL...</xliff:g></string>
+    <string name="textAboutB2"><xliff:g id="textAboutB2">Saved logins...</xliff:g></string>
+    <string name="textAboutC"><xliff:g id="textAboutC">Current URL and user agent...</xliff:g></string>
     <string name="Version">Version</string>
     <string name="VersionStaticResources">Version of local static resources</string>
     <string name="Author">Author</string>
@@ -52,7 +51,7 @@
     <string name="DeviceHasPDFViewer">Device has PDF viewers</string>
     <string name="DeviceHasODXViewer">Device has OpenOffice viewers</string>
     <string name="DeviceSize">Device screen size</string>
-    <string name="savedDolUrlRoot">Dolibarr instance Url</string>
+    <string name="savedDolUrlRoot">Dolibarr instance URL</string>
     <string name="currentUrl">Current connection</string>
     <string name="UserAgent">User Agent</string>
     <string name="SavedLogin">Saved login</string>
@@ -65,7 +64,7 @@
 
     <!-- Activity Manage URL -->
     <string name="DeletePredefinedUrl">Remove this connection</string>
-    <string name="DeleteAllPredefinedUrl">Remove all favorites connections</string>
+    <string name="DeleteAllPredefinedUrl">Remove all favorite connections</string>
     <string name="ListOfUrls">List of predefined connections</string>
 
     <!-- Menu main + web -->
@@ -79,18 +78,18 @@
     <string name="menu_autofill_off">Save login/password (no)</string>
     <string name="menu_uselocalresources_on">Use local static resources</string>
     <string name="menu_uselocalresources_off">Use local static resources (no)</string>
-    <string name="AlertHTTPS">It seems your server forced a redirect to a HTTPS page. Please check your Dolibarr URL and use the https URL form directly (URL starting with https:// instead of http://). Keeping using an URL without the s will result, for security purposes, in features not working like cache optimization or downloading files.</string>
-    <string name="AlertHTTP">You try to access a not secured web site (http: instead of https:). For security reason, Android may restrict some features into this app for such web sites. You should secure your website by adding a HTTPS certificate.</string>
-    <string name="AlertDownloadBadHTTPS">Download is not possible when you used a bad value of scheme to connect (http vs https)</string>
+    <string name="AlertHTTPS">It seems your server forced a redirect to an HTTPS page. Please check your Dolibarr URL and use the HTTPS form directly (a URL starting with https:// instead of http://). For security reasons, if you keep using a URL without the \"s\", some features such as cache optimization or file downloads will not work.</string>
+    <string name="AlertHTTP">You are trying to access an unsecured website (http: instead of https:). For security reasons, Android may restrict some features of this app for such websites. You should secure your website by adding an HTTPS certificate.</string>
+    <string name="AlertDownloadBadHTTPS">Download is not possible when the wrong scheme is used to connect (http vs https)</string>
 
     <!-- Menu main page -->
     <string name="menu_utilities">Utilities</string>
     <string name="menu_settings">Settings</string>
     <string name="menu_add_url">Add predefined URL</string>
     <string name="menu_remove_url">Remove a favorite connection</string>
-    <string name="menu_clear_all_urls">Clear favorites connections</string>
-    <string name="menu_manage_all_urls">Manage favorites connections</string>
-    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">I don\'t have a Dolibarr instance yet, I create one on DoliCloud.com...</a></string>
+    <string name="menu_clear_all_urls">Clear favorite connections</string>
+    <string name="menu_manage_all_urls">Manage favorite connections</string>
+    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">I don\'t have a Dolibarr instance yet, I want to create one on DoliCloud.com...</a></string>
 
     <!-- Menu web browser -->
     <string name="menu_menu">Menu</string>
@@ -99,9 +98,9 @@
     <string name="menu_bookmarks">Bookmarks</string>
     <string name="menu_back">Back</string>
     <string name="menu_refresh">Reload page</string>
-    <string name="menu_copy_url">Copy URL into clipboard</string>
+    <string name="menu_copy_url">Copy URL to clipboard</string>
     <string name="menu_clearcache">Clear cache</string>
-    <string name="menu_logout">Logout</string>
+    <string name="menu_logout">Log out</string>
     <string name="menu_quit">Quit</string>
     <string name="menu_multicompany">Switch company</string>
     <string name="menu_uploadfile">Import or scan a document</string>
@@ -113,6 +112,6 @@
     <string name="None">None</string>
     <string name="TargetSDKVersion">Target SDK Level</string>
     <string name="defaultURL">Default URL</string>
-    <string name="defaultURLDesc">The default URL to connect to, suggested on first screen.\nUsing another URL still remain possible.</string>
+    <string name="defaultURLDesc">The default URL to connect to, suggested on the first screen.\nUsing another URL remains possible.</string>
 
 </resources>

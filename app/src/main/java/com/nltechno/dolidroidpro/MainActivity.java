@@ -76,6 +76,9 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 
 	private boolean allowChangeText=Boolean.FALSE;
 
+	// Key of the launcher shortcut used to start the application (null if none or already processed)
+	private String pendingShortcutKey = null;
+
 	private Menu savMenu;
 
 	static final int REQUEST_ABOUT = RESULT_FIRST_USER;
@@ -92,6 +95,11 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 		Log.i(LOG_TAG, "onCreate Running with SDK="+Build.VERSION.SDK_INT+" hardware menu="+Utils.hasMenuHardware(this));
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_main);
+
+		// Ignore the shortcut when the activity is restored, so the URL is opened only once
+		if (savedInstanceState == null && ShortcutsHelper.ACTION_OPEN_SHORTCUT.equals(getIntent().getAction())) {
+			pendingShortcutKey = getIntent().getStringExtra(ShortcutsHelper.EXTRA_SHORTCUT_KEY);
+		}
 
     	//SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
 		SharedPreferences sharedPrefs = getApplicationContext().getSharedPreferences("shared_prefs", Context.MODE_PRIVATE);
@@ -119,6 +127,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
         // call setMovementMethod() on the TextView object.
         TextView t2 = findViewById(R.id.textViewLink);
         t2.setMovementMethod(LinkMovementMethod.getInstance());
+        Utils.showMessageIfLinkCanNotBeOpened(t2);
 
 
 		// Create listener to respond to click on button
@@ -211,6 +220,8 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 			Log.d(LOG_TAG, "Can't read file " + FILENAME + " " + e.getMessage());
 		}
 
+		ShortcutsHelper.updateShortcuts(this, listOfRootUrl);
+
 		// Loop on this.listOfRootUrl
 		//if (this.listOfRootUrl.size() != 1) {
 		//	adapter.add(getString(R.string.SelectUrl) + "...");
@@ -300,6 +311,28 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 				MenuItem tmpItem = this.savMenu.findItem(R.id.manage_all_urls);
 				tmpItem.setTitle(getString(R.string.menu_manage_all_urls) + " (" + listOfRootUrl.size() + ")");
 			}
+		}
+
+		openPendingShortcut();
+	}
+
+	/**
+	 * Open the saved URL of the launcher shortcut used to start the application, as if the user had selected it and clicked Start.
+	 * Only an URL found in the saved list is opened.
+	 */
+	private void openPendingShortcut() {
+		PredefinedUrl predefinedUrl = ShortcutsHelper.findByShortcutKey(listOfRootUrl, pendingShortcutKey);
+		pendingShortcutKey = null;
+		if (predefinedUrl == null) {
+			return;
+		}
+		Log.d(LOG_TAG, "openPendingShortcut Open the URL of the shortcut");
+		EditText freeUrl = findViewById(R.id.url_of_instance);
+		freeUrl.setText(predefinedUrl.url);
+		try {
+			openDolUrl(null);
+		} catch (IOException ioe) {
+			Log.e(LOG_TAG, "Error in openDolUrl");
 		}
 	}
 
@@ -607,6 +640,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 				tmppredefinedurl.url = dolRootUrl;
 				tmppredefinedurl.position = 100;
 				listOfRootUrl.add(tmppredefinedurl);
+				ShortcutsHelper.updateShortcuts(this, listOfRootUrl);
 			}
 			fos.close();
 		}
