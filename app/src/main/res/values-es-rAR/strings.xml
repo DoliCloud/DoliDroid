@@ -13,19 +13,18 @@
     <string name="SelectUrl">o seleccione una conexión favorita</string>
     <string name="enterNewUrl">o ingresa una nueva URL</string>
     <string name="UrlCopied">URL copiada en el portapapeles</string>
+    <string name="NoApplicationToOpenLink">No se encontró ninguna aplicación en este dispositivo para abrir este enlace</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
-    <string name="downloadComplete">Descarga completa de archivo</string>
+    <string name="downloadComplete">Descarga del archivo completada</string>
 	<string name="NoPreviousPageAgainToQuit">No hay página anterior. Presione Atrás de nuevo para salir.</string>
-	<string name="notCompatibleWithVersion">La versión de Dolibarr en el servidor (%1$s) está obsoleta. DoliDroid necesita Dolibar versión %2$s o superior.</string>
+	<string name="notCompatibleWithVersion">La versión de Dolibarr en el servidor (%1$s) está obsoleta. DoliDroid necesita Dolibarr versión %2$s o superior.</string>
     <string name="notification_error_ssl_cert_invalid">El certificado de seguridad SSL del servidor parece ser inválido:</string>
     <string name="notification_error_ssl_cert_invalidbis">¿Desea continuar? (la descarga de archivos no sería posible)</string>
-    <string name="failedtogetpage">No se pudo obtener la página mediante una descarga directa rápida. ¿Estás logueado?</string>
+    <string name="failedtogetpage">No se pudo obtener la página mediante una descarga directa rápida. ¿Ha iniciado sesión?</string>
     <string name="CacheAndHistoryCleared">Caché e historial borrados.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
     <string name="textBack">Atrás</string>
     <string name="textMenu">Menú</string>
     <string name="textAboutA"> <xliff:g id="textAboutA"> Versiones... </xliff:g></string>
@@ -40,26 +39,26 @@
     <string name="Web">Sitio Web</string>
     <string name="Compatibility">Compatibilidad</string>
     <string name="License">Licencia</string>
-    <string name="NameOfSourceStore">Almacén de origen de la instalación</string>
+    <string name="NameOfSourceStore">Tienda de origen de la instalación</string>
     <string name="Sources">Fuentes</string>
     <string name="PrivacyPolicy">Política de Privacidad</string>
     <string name="DeviceAPILevel">Nivel de API del dispositivo</string>
     <string name="DeviceHasMenuHardware">El dispositivo tiene botones de hardware</string>
     <string name="DeviceHasDownloadManager">El dispositivo tiene un gestor de descargas</string>
     <string name="DownloadDirectory">Directorio para descargas</string>
-    <string name="PhotosDirectory">directorio de fotos</string>
+    <string name="PhotosDirectory">Directorio de fotos</string>
     <string name="DocumentsDirectory">Directorio de documentos</string>
     <string name="DeviceHasPDFViewer">El dispositivo tiene visores de PDF</string>
     <string name="DeviceHasODXViewer">El dispositivo tiene visores de OpenOffice</string>
     <string name="DeviceSize">Tamaño de la pantalla del dispositivo</string>
     <string name="savedDolUrlRoot">URL de la instancia de Dolibarr</string>
     <string name="currentUrl">Conexión actual</string>
-    <string name="UserAgent">Usuario del Agente</string>
+    <string name="UserAgent">Agente de usuario</string>
     <string name="SavedLogin">Ingreso guardado</string>
     <string name="SavedPassword">Contraseña guardada</string>
-    <string name="BasicAuthLogin">Inicio de sesión básico</string>
-    <string name="BasicAuthPassword">Inicio de sesión con contraseña</string>
-    <string name="Yes">Si</string>
+    <string name="BasicAuthLogin">Usuario de autenticación básica</string>
+    <string name="BasicAuthPassword">Contraseña de autenticación básica</string>
+    <string name="Yes">Sí</string>
     <string name="No">No</string>
     <string name="Warning">Advertencia</string>
 
@@ -79,8 +78,8 @@
     <string name="menu_autofill_off">No guardar usuario/contraseña</string>
     <string name="menu_uselocalresources_on">Usar recursos estáticos locales</string>
     <string name="menu_uselocalresources_off">No usar recursos estáticos locales</string>
-    <string name="AlertHTTPS">Parece que su servidor forzó una redirección a una página HTTPS. Verifique su URL de Dolibarr y use el formulario de URL https directamente (la URL comienza con https:// en lugar de http://). Seguir usando una URL sin la s resultará, por razones de seguridad, en características que no funcionarán, como la optimización de caché o la descarga de archivos.</string>
-    <string name="AlertHTTP">Intenta acceder a un sitio web no seguro (http: en lugar de https:). Por motivos de seguridad, Android puede restringir algunas funciones de esta aplicación para dichos sitios web. Debe proteger su sitio web agregando un certificado HTTPS.</string>
+    <string name="AlertHTTPS">Parece que su servidor forzó una redirección a una página HTTPS. Verifique su URL de Dolibarr y use directamente la URL en https (que comienza con https:// en lugar de http://). Seguir usando una URL sin la s resultará, por razones de seguridad, en características que no funcionarán, como la optimización de caché o la descarga de archivos.</string>
+    <string name="AlertHTTP">Está intentando acceder a un sitio web no seguro (http: en lugar de https:). Por motivos de seguridad, Android puede restringir algunas funciones de esta aplicación para dichos sitios web. Debe proteger su sitio web agregando un certificado HTTPS.</string>
     <string name="AlertDownloadBadHTTPS">La descarga no es posible cuando usó un valor incorrecto del esquema para conectarse (http vs https)</string>
 
     <!-- Menu main page -->
@@ -99,17 +98,20 @@
     <string name="menu_bookmarks">Marcadores</string>
     <string name="menu_back">Atrás</string>
     <string name="menu_refresh">Actualizar página</string>
-    <string name="menu_copy_url">Copie la URL en el portapapeles</string>
+    <string name="menu_copy_url">Copiar URL al portapapeles</string>
     <string name="menu_clearcache">Limpiar caché</string>
-    <string name="menu_logout">Desconectar</string>
+    <string name="menu_logout">Cerrar sesión</string>
     <string name="menu_quit">Salir</string>
     <string name="menu_multicompany">Cambiar empresa</string>
     <string name="menu_uploadfile">Importar o escanear un documento</string>
+    <string name="menu_aiassistant">Asistente de IA</string>
     <string name="menu_usercard">Mi archivo de usuario</string>
     <string name="menu_virtualcard">Mi tarjeta de visita virtual</string>
     <string name="menu_scan">Escanear un código de barras</string>
     <string name="menu_photo">Escanear un documento</string>
     <string name="None">Ninguno</string>
     <string name="TargetSDKVersion">Nivel de SDK de destino</string>
+    <string name="defaultURL">URL predeterminada</string>
+    <string name="defaultURLDesc">La URL predeterminada a la que conectarse, sugerida en la primera pantalla.\nSigue siendo posible usar otra URL.</string>
 
 </resources>

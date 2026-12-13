@@ -7,26 +7,25 @@
     <!-- Activity main -->
     <string name="title_activity_main"> <xliff:g id="title_activity_main"> DoliDroid </xliff:g></string>
     <string name="dolibarr_for_android">عميل Android لـ Dolibarr</string>
-    <string name="open">بداية</string>
+    <string name="open">ابدأ</string>
     <string name="dolibarr_url">عنوان السيرفر </string>
     <string name="logo_dolidroid">شعار DoliDroid</string>
     <string name="SelectUrl">أو حدد اتصالا مفضلا</string>
     <string name="enterNewUrl">أو أدخل عنوان سيرفر جديدًا</string>
     <string name="UrlCopied">تم نسخ URL إلى الحافظة</string>
+    <string name="NoApplicationToOpenLink">لم يتم العثور على أي تطبيق على هذا الجهاز لفتح هذا الرابط</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">اكتمل تنزيل الملف</string>
-	<string name="NoPreviousPageAgainToQuit">لا توجد صفحة سابقة. استخدم مرة أخرى للانسحاب.</string>
-	<string name="notCompatibleWithVersion">إصدار Dolibarr الموجود على الخادم (%1$s) قديم جدًا. يحتاج DoliDroid إلى إصدار Dolibar %2$s أو إصدار أعلى.</string>
+	<string name="NoPreviousPageAgainToQuit">لا توجد صفحة سابقة. اضغط على رجوع مرة أخرى للخروج.</string>
+	<string name="notCompatibleWithVersion">إصدار Dolibarr الموجود على الخادم (%1$s) قديم جدًا. يحتاج DoliDroid إلى إصدار Dolibarr %2$s أو إصدار أعلى.</string>
     <string name="notification_error_ssl_cert_invalid">يبدو أن شهادة SSL لأمان الخادم غير صالحة:</string>
     <string name="notification_error_ssl_cert_invalidbis">هل تريد المتابعة (لن يكون تنزيل الملفات ممكنًا)؟</string>
     <string name="failedtogetpage">فشل الحصول على الصفحة عن طريق التنزيل المباشر السريع. هل قمت بتسجيل الدخول؟</string>
-    <string name="CacheAndHistoryCleared">تم مسح ذاكرة التخزين المؤقت والتاريخ.</string>
+    <string name="CacheAndHistoryCleared">تم مسح ذاكرة التخزين المؤقت والسجل.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
-    <string name="textBack">خلف</string>
+    <string name="textBack">رجوع</string>
     <string name="textMenu">قائمة</string>
     <string name="textAboutA"> الإصدارات <xliff:g id="textAboutA"> ...</xliff:g></string>
     <string name="textAboutB"> <xliff:g id="textAboutB"> عنوان URL المثيل ...</xliff:g></string>
@@ -40,11 +39,11 @@
     <string name="Web">الويب</string>
     <string name="Compatibility">التوافق</string>
     <string name="License">رخصة</string>
-    <string name="NameOfSourceStore">مخزن مصدر التثبيت</string>
-    <string name="Sources">مصادر</string>
+    <string name="NameOfSourceStore">متجر مصدر التثبيت</string>
+    <string name="Sources">الشيفرة المصدرية</string>
     <string name="PrivacyPolicy">سياسة الخصوصية</string>
     <string name="DeviceAPILevel">مستوى API للجهاز</string>
-    <string name="DeviceHasMenuHardware">الجهاز به أزرار للأجهزة</string>
+    <string name="DeviceHasMenuHardware">الجهاز به أزرار فعلية</string>
     <string name="DeviceHasDownloadManager">الجهاز به مدير تنزيل</string>
     <string name="DownloadDirectory">دليل التنزيل</string>
     <string name="PhotosDirectory">دليل الصور</string>
@@ -57,10 +56,10 @@
     <string name="UserAgent">وكيل المستخدم</string>
     <string name="SavedLogin">تسجيل الدخول المحفوظ</string>
     <string name="SavedPassword">كلمة المرور المحفوظة</string>
-    <string name="BasicAuthLogin">تسجيل الدخول الأساسي</string>
+    <string name="BasicAuthLogin">اسم مستخدم المصادقة الأساسية</string>
     <string name="BasicAuthPassword">كلمة مرور المصادقة الأساسية</string>
     <string name="Yes">نعم</string>
-    <string name="No">رقم</string>
+    <string name="No">لا</string>
     <string name="Warning">تحذير</string>
 
     <!-- Activity Manage URL -->
@@ -70,46 +69,49 @@
 
     <!-- Menu main + web -->
     <string name="menu_info">حول DoliDroid</string>
-    <string name="menu_instance">حول البرنامج الحالي</string>
-    <string name="menu_info_short">عن</string>
-    <string name="menu_info_instance_short">حول البرنامج الحالي</string>
+    <string name="menu_instance">حول المثيل الحالي</string>
+    <string name="menu_info_short">حول</string>
+    <string name="menu_info_instance_short">حول المثيل</string>
     <string name="menu_show_bar_on">إظهار شريط القوائم</string>
     <string name="menu_show_bar_off">إظهار شريط القوائم (لا)</string>
     <string name="menu_autofill_on">حفظ تسجيل الدخول / كلمة المرور</string>
     <string name="menu_autofill_off">حفظ تسجيل الدخول / كلمة المرور (لا)</string>
     <string name="menu_uselocalresources_on">استخدم موارد ثابتة محلية</string>
     <string name="menu_uselocalresources_off">استخدام موارد ثابتة محلية (لا)</string>
-    <string name="AlertHTTPS">يبدو أن خادمك فرض إعادة توجيه إلى صفحة HTTPS. يرجى التحقق من عنوان Dolibarr URL الخاص بك واستخدام نموذج https URL مباشرة (يبدأ URL بـ https: // بدلاً من http: //). سيؤدي الاستمرار في استخدام عنوان URL بدون s ، لأغراض أمنية ، إلى ميزات لا تعمل مثل تحسين ذاكرة التخزين المؤقت أو تنزيل الملفات.</string>
+    <string name="AlertHTTPS">يبدو أن خادمك فرض إعادة توجيه إلى صفحة HTTPS. يرجى التحقق من عنوان Dolibarr URL الخاص بك واستخدام عنوان URL بصيغة https مباشرة (يبدأ URL بـ https: // بدلاً من http: //). سيؤدي الاستمرار في استخدام عنوان URL بدون s ، لأغراض أمنية ، إلى ميزات لا تعمل مثل تحسين ذاكرة التخزين المؤقت أو تنزيل الملفات.</string>
     <string name="AlertHTTP">تحاول الوصول إلى موقع ويب غير آمن (http: بدلاً من https :). لأسباب أمنية ، قد يقيد Android بعض الميزات في هذا التطبيق لمواقع الويب هذه. يجب عليك تأمين موقع الويب الخاص بك عن طريق إضافة شهادة HTTPS.</string>
-    <string name="AlertDownloadBadHTTPS">لا يمكن التنزيل عند استخدام مخطط ذي قيمة سيئة للاتصال (http مقابل https)</string>
+    <string name="AlertDownloadBadHTTPS">لا يمكن التنزيل عند استخدام بروتوكول خاطئ للاتصال (http مقابل https)</string>
 
     <!-- Menu main page -->
-    <string name="menu_utilities">خدمات</string>
+    <string name="menu_utilities">أدوات</string>
     <string name="menu_settings">إعدادات</string>
     <string name="menu_add_url">إضافة URL محدد مسبقًا</string>
     <string name="menu_remove_url">إزالة الاتصال المفضل</string>
     <string name="menu_clear_all_urls">مسح الاتصالات المفضلة</string>
     <string name="menu_manage_all_urls">إدارة الاتصالات المفضلة</string>
-    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">ليس لدي نسخة Dolibarr بعد، لقد قمت بإنشاء واحدة على DoliCloud.com...</a></string>
+    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">ليس لدي نسخة Dolibarr بعد، أريد إنشاء واحدة على DoliCloud.com...</a></string>
 
     <!-- Menu web browser -->
     <string name="menu_menu">قائمة</string>
     <string name="menu_go_to">وصول سريع</string>
-    <string name="menu_search">يبحث</string>
+    <string name="menu_search">بحث</string>
     <string name="menu_bookmarks">إشارات مرجعية</string>
-    <string name="menu_back">خلف</string>
+    <string name="menu_back">رجوع</string>
     <string name="menu_refresh">إعادة تحميل الصفحة</string>
     <string name="menu_copy_url">انسخ URL إلى الحافظة</string>
     <string name="menu_clearcache">مسح ذاكرة التخزين المؤقت</string>
     <string name="menu_logout">تسجيل خروج</string>
-    <string name="menu_quit">يترك</string>
-    <string name="menu_multicompany">شركة سويتش</string>
+    <string name="menu_quit">خروج</string>
+    <string name="menu_multicompany">تبديل الشركة</string>
     <string name="menu_uploadfile">استيراد مستند أو مَسحُهُ ضوئيا</string>
+    <string name="menu_aiassistant">مساعد الذكاء الاصطناعي</string>
     <string name="menu_usercard">ملف المستخدم الخاص بي</string>
     <string name="menu_virtualcard">بطاقة عملي الافتراضية</string>
     <string name="menu_scan">مسح الرمز الشريطي ضوئيًا</string>
     <string name="menu_photo">مسح مستند ضوئيًا</string>
     <string name="None">لايوجد</string>
     <string name="TargetSDKVersion">مستوى SDK المستهدف</string>
+    <string name="defaultURL">عنوان URL الافتراضي</string>
+    <string name="defaultURLDesc">عنوان URL الافتراضي للاتصال، يُقترح في الشاشة الأولى.\nيبقى استخدام عنوان URL آخر ممكنًا.</string>
 
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="70"
-    android:versionName="3.0.70"
+    android:versionCode="71"
+    android:versionName="3.0.71"
     android:installLocation="auto"
     >
     <!-- Remove android:installLocation="preferExternal" to always install on external storage, use "auto" for default internal -->
@@ -56,24 +56,24 @@
         -->
         <activity
             android:name=".SecondActivity"
-            android:label="@string/title_activity_second"
+            android:label=""
             android:theme="@style/DoliDroidThemeFirst"
             android:configChanges="orientation|screenSize"
             >
         </activity>
         <activity
             android:name=".AboutActivity"
-            android:label="@string/title_activity_about"
+            android:label=""
             android:theme="@style/DoliDroidThemeAbout" >
         </activity>
         <activity
             android:name=".AboutInstanceActivity"
-            android:label="@string/title_activity_about"
+            android:label=""
             android:theme="@style/DoliDroidThemeAbout" >
         </activity>
         <activity
             android:name=".ManageURLActivity"
-            android:label="@string/title_activity_about"
+            android:label=""
             android:theme="@style/DoliDroidThemeAbout" >
         </activity>
 

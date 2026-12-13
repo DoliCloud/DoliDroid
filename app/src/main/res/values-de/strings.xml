@@ -17,20 +17,18 @@
     <string name="SelectUrl">oder wähle eine favorisierte Verbindung aus</string>
     <string name="enterNewUrl">oder geben Sie eine neue URL ein</string>
     <string name="UrlCopied">URL in die Zwischenablage kopiert</string>
+    <string name="NoApplicationToOpenLink">Auf diesem Gerät wurde keine Anwendung zum Öffnen dieses Links gefunden</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">Download der Datei abgeschlossen</string>
-	<string name="NoPreviousPageAgainToQuit">Keine vorherige Seite. Verwenden Sie wieder \"Zurück\", um zu beenden.</string>
-	<string name="notCompatibleWithVersion">Die Dolibarr-Version auf dem Server (%1$s) ist zu alt. %2$s wird zum Öffnen benötigt.</string>
-    <string name="notification_error_ssl_cert_invalid">Das SSL Zertifikat des Servers scheint ungültig zu sein. Fortfahren?</string>
-    <string name="notification_error_ssl_cert_invalidbis">Möchten Sie fortfahren? 
-(Ein herunterladen von Dateien wird nicht möglich sein.)</string>
+	<string name="NoPreviousPageAgainToQuit">Keine vorherige Seite. Drücken Sie erneut „Zurück“, um zu beenden.</string>
+	<string name="notCompatibleWithVersion">Die Dolibarr-Version auf dem Server (%1$s) ist zu alt. DoliDroid benötigt Dolibarr-Version %2$s oder höher.</string>
+    <string name="notification_error_ssl_cert_invalid">Das SSL-Zertifikat des Servers scheint ungültig zu sein:</string>
+    <string name="notification_error_ssl_cert_invalidbis">Möchten Sie fortfahren (das Herunterladen von Dateien wird nicht möglich sein)?</string>
     <string name="failedtogetpage">Es ist nicht möglich, die Seite über einen schnellen direkten Download zu erhalten. Sind Sie angemeldet?</string>
     <string name="CacheAndHistoryCleared">Cache und Verlauf gelöscht.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
     <string name="textBack">Zurück</string>
     <string name="textMenu">Menü</string>
     <string name="textAboutA"> <xliff:g id="textAboutA"> Versionen... </xliff:g></string>
@@ -45,28 +43,28 @@
     <string name="Web">Web</string>
     <string name="Compatibility">Kompatibilität</string>
     <string name="License">Lizenz</string>
-    <string name="NameOfSourceStore">Quelle für Installation</string>
-    <string name="Sources">Quellen</string>
+    <string name="NameOfSourceStore">Installationsquelle (Store)</string>
+    <string name="Sources">Quellcode</string>
     <string name="PrivacyPolicy">Datenschutzerklärung</string>
-    <string name="DeviceAPILevel">Gerät API Level</string>
+    <string name="DeviceAPILevel">API-Level des Geräts</string>
     <string name="DeviceHasMenuHardware">Das Gerät hat Hardware-Tasten</string>
     <string name="DeviceHasDownloadManager">Das Gerät hat einen Download-Manager</string>
     <string name="DownloadDirectory">Download-Verzeichnis</string>
     <string name="PhotosDirectory">Fotoverzeichnis</string>
     <string name="DocumentsDirectory">Dokumentenverzeichnis</string>
-    <string name="DeviceHasPDFViewer">Das Gerät hat einen PDF-Betrachter.</string>
-    <string name="DeviceHasODXViewer">Das Gerät hat einen OpenOffice-Betrachter.</string>
+    <string name="DeviceHasPDFViewer">Das Gerät hat einen PDF-Betrachter</string>
+    <string name="DeviceHasODXViewer">Das Gerät hat einen OpenOffice-Betrachter</string>
     <string name="DeviceSize">Bildschirmgröße</string>
     <string name="savedDolUrlRoot">Dolibarr Instanz URL</string>
     <string name="currentUrl">Aktuelle Verbindung</string>
     <string name="UserAgent">Benutzeragent</string>
-    <string name="SavedLogin">gespeichertes Login</string>
-    <string name="SavedPassword">gespeichertes Passwort</string>
+    <string name="SavedLogin">Gespeicherter Login</string>
+    <string name="SavedPassword">Gespeichertes Passwort</string>
     <string name="BasicAuthLogin">Basis Auth Login</string>
     <string name="BasicAuthPassword">Basis Auth Passwort</string>
     <string name="Yes">Ja</string>
     <string name="No">Nein</string>
-    <string name="Warning">Warnhinweis</string>
+    <string name="Warning">Warnung</string>
 
     <!-- Activity Manage URL -->
     <string name="DeletePredefinedUrl">Entferne Verbindung</string>
@@ -81,10 +79,10 @@
     <string name="menu_show_bar_on">Menüleiste anzeigen</string>
     <string name="menu_show_bar_off">Menüleiste anzeigen (nein)</string>
     <string name="menu_autofill_on">Login/Kennwort speichern</string>
-    <string name="menu_autofill_off">speichere Login / Passwort (nein)</string>
+    <string name="menu_autofill_off">Login/Kennwort speichern (nein)</string>
     <string name="menu_uselocalresources_on">Lokale statische Ressourcen benutzen</string>
     <string name="menu_uselocalresources_off">Verwende lokale statische Ressourcen (nein)</string>
-    <string name="AlertHTTPS">Anscheinend hat Ihr Server eine Umleitung auf eine HTTPS-Seite erzwungen. Bitte überprüfen Sie Ihre Dolibarr-URL und verwenden Sie direkt das https-URL-Formular (URL beginnt mit https:// statt http://). Die Verwendung einer URL ohne das s führt aus Sicherheitsgründen dazu, dass Funktionen wie die Cache-Optimierung oder das Herunterladen von Dateien nicht funktionieren.</string>
+    <string name="AlertHTTPS">Anscheinend hat Ihr Server eine Umleitung auf eine HTTPS-Seite erzwungen. Bitte überprüfen Sie Ihre Dolibarr-URL und verwenden Sie direkt die https-URL (URL beginnt mit https:// statt http://). Die Verwendung einer URL ohne das s führt aus Sicherheitsgründen dazu, dass Funktionen wie die Cache-Optimierung oder das Herunterladen von Dateien nicht funktionieren.</string>
     <string name="AlertHTTP">Sie versuchen, auf eine nicht gesicherte Website zuzugreifen (http: statt https:). Aus Sicherheitsgründen kann Android einige Funktionen in dieser App für solche Websites einschränken. Sie sollten Ihre Website sichern, indem Sie ein HTTPS-Zertifikat hinzufügen.</string>
     <string name="AlertDownloadBadHTTPS">Der Download ist nicht möglich, wenn Sie einen falschen Schemawert für die Verbindung verwendet haben (http vs. https)</string>
 
@@ -106,15 +104,18 @@
     <string name="menu_refresh">Seite neu laden</string>
     <string name="menu_copy_url">Kopiere URL in die Zwischenablage</string>
     <string name="menu_clearcache">Cache löschen</string>
-    <string name="menu_logout">Ausloggen</string>
+    <string name="menu_logout">Abmelden</string>
     <string name="menu_quit">Beenden</string>
     <string name="menu_multicompany">Firma wechseln</string>
     <string name="menu_uploadfile">Dokument importieren oder scannen</string>
+    <string name="menu_aiassistant">KI-Assistent</string>
     <string name="menu_usercard">Meine Benutzerdatei</string>
     <string name="menu_virtualcard">Meine virtuelle Visitenkarte</string>
     <string name="menu_scan">Barcode einscannen</string>
     <string name="menu_photo">Dokument einscannen</string>
     <string name="None">Keine(r)</string>
     <string name="TargetSDKVersion">Ziel-SDK-Ebene</string>
+    <string name="defaultURL">Standard-URL</string>
+    <string name="defaultURLDesc">Die Standard-URL für die Verbindung, die auf dem ersten Bildschirm vorgeschlagen wird.\nDie Verwendung einer anderen URL bleibt möglich.</string>
 
 </resources>

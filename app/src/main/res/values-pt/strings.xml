@@ -11,26 +11,25 @@
     <xliff:g id="title_activity_main">DoliDroid</xliff:g>
   </string>
     <string name="dolibarr_for_android">Cliente Android para Dolibarr</string>
-    <string name="open">Início</string>
+    <string name="open">Iniciar</string>
     <string name="dolibarr_url">URL do Dolibarr</string>
     <string name="logo_dolidroid">Logótipo do DoliDroid</string>
     <string name="SelectUrl">ou selecione uma ligação favorita</string>
     <string name="enterNewUrl">ou insira um novo URL</string>
     <string name="UrlCopied">URL copiado para a área de transferência</string>
+    <string name="NoApplicationToOpenLink">Nenhuma aplicação encontrada neste dispositivo para abrir esta ligação</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">Transferência do ficheiro concluída</string>
-	<string name="NoPreviousPageAgainToQuit">Nenhuma página anterior. Use novamente \'Anterior\' para sair.</string>
-	<string name="notCompatibleWithVersion">Aversão do Dolibarr no servidor (%1$s) é muito antiga. DoliDroid requer a versão %2$s do Dolibarr ou superior.</string>
+	<string name="NoPreviousPageAgainToQuit">Nenhuma página anterior. Prima novamente Voltar para sair.</string>
+	<string name="notCompatibleWithVersion">A versão do Dolibarr no servidor (%1$s) é muito antiga. DoliDroid requer a versão %2$s do Dolibarr ou superior.</string>
     <string name="notification_error_ssl_cert_invalid">O certificado SSL de segurança do servidor parece inválido:</string>
     <string name="notification_error_ssl_cert_invalidbis">Deseja continuar (o download de arquivos não seria possível)?</string>
     <string name="failedtogetpage">Falha ao obter a página por meio de um download direto rápido. Você está logado?</string>
     <string name="CacheAndHistoryCleared">Cache e histórico limpos.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
-    <string name="textBack">Anterior</string>
+    <string name="textBack">Voltar</string>
     <string name="textMenu">Menu</string>
     <string name="textAboutA"> <xliff:g id="textAboutA"> Versões... </xliff:g></string>
     <string name="textAboutB"> <xliff:g id="textAboutB"> URL da instância... </xliff:g></string>
@@ -44,20 +43,20 @@
     <string name="Web">Web</string>
     <string name="Compatibility">Compatibilidade</string>
     <string name="License">Licença</string>
-    <string name="NameOfSourceStore">Armazenamento de origem da instalação</string>
+    <string name="NameOfSourceStore">Loja de origem da instalação</string>
     <string name="Sources">Fontes</string>
-    <string name="PrivacyPolicy">política de Privacidade</string>
+    <string name="PrivacyPolicy">Política de privacidade</string>
     <string name="DeviceAPILevel">Nível API do Dispositivo</string>
     <string name="DeviceHasMenuHardware">O dispositivo tem botões de hardware</string>
     <string name="DeviceHasDownloadManager">O dispositivo tem um gestor de transferências</string>
-    <string name="DownloadDirectory">Transferir diretoria</string>
+    <string name="DownloadDirectory">Diretório de transferências</string>
     <string name="PhotosDirectory">Diretório de fotos</string>
     <string name="DocumentsDirectory">Diretório de documentos</string>
     <string name="DeviceHasPDFViewer">O dispositivo tem visualizadores de PDF</string>
     <string name="DeviceHasODXViewer">O dispositivo tem visualizadores de OpenOffice</string>
     <string name="DeviceSize">Tamanho do ecrã do dispositivo</string>
-    <string name="savedDolUrlRoot">Url de instância do Dolibarr</string>
-    <string name="currentUrl">Atual ligação</string>
+    <string name="savedDolUrlRoot">URL da instância do Dolibarr</string>
+    <string name="currentUrl">Ligação atual</string>
     <string name="UserAgent">Agente do Utilizador</string>
     <string name="SavedLogin">Sessão guardada</string>
     <string name="SavedPassword">Palavra-passe guardada</string>
@@ -75,45 +74,48 @@
     <!-- Menu main + web -->
     <string name="menu_info">Sobre o DoliDroid</string>
     <string name="menu_instance">Sobre a instância atual</string>
-    <string name="menu_info_short">Cerca de</string>
+    <string name="menu_info_short">Sobre</string>
     <string name="menu_info_instance_short">Sobre a instância</string>
     <string name="menu_show_bar_on">Mostrar barra de menu</string>
     <string name="menu_show_bar_off">Mostrar barra de menu (não)</string>
-    <string name="menu_autofill_on">Salvar login/senha</string>
+    <string name="menu_autofill_on">Guardar sessão/palavra-passe</string>
     <string name="menu_autofill_off">Guardar sessão/palavra-passe (não)</string>
     <string name="menu_uselocalresources_on">Usar recursos estáticos locais</string>
     <string name="menu_uselocalresources_off">Usar recursos estáticos locais (não)</string>
-    <string name="AlertHTTPS">Parece que seu servidor forçou um redirecionamento para uma página HTTPS. Por favor, verifique seu URL Dolibarr e use o formulário de URL https diretamente (URL começando com https:// em vez de http://). Continuar usando um URL sem o s resultará, por motivos de segurança, em recursos que não funcionam como otimização de cache ou download de arquivos.</string>
-    <string name="AlertHTTP">Você tenta acessar um site não seguro (http: em vez de https:). Por motivos de segurança, o Android pode restringir alguns recursos neste aplicativo para esses sites. Você deve proteger seu site adicionando um certificado HTTPS.</string>
+    <string name="AlertHTTPS">Parece que seu servidor forçou um redirecionamento para uma página HTTPS. Por favor, verifique seu URL Dolibarr e use diretamente o URL em https (URL começando com https:// em vez de http://). Continuar usando um URL sem o s resultará, por motivos de segurança, em recursos que não funcionam, como a otimização de cache ou download de arquivos.</string>
+    <string name="AlertHTTP">Você está tentando acessar um site não seguro (http: em vez de https:). Por motivos de segurança, o Android pode restringir alguns recursos neste aplicativo para esses sites. Você deve proteger seu site adicionando um certificado HTTPS.</string>
     <string name="AlertDownloadBadHTTPS">O download não é possível quando você usou um valor incorreto de esquema para conectar (http vs https)</string>
 
     <!-- Menu main page -->
-    <string name="menu_utilities">Serviços de utilidade pública</string>
+    <string name="menu_utilities">Utilitários</string>
     <string name="menu_settings">Definições</string>
     <string name="menu_add_url">Adicionar URL predefinido</string>
     <string name="menu_remove_url">Remover uma ligação favorita</string>
     <string name="menu_clear_all_urls">Limpar ligações favoritas</string>
     <string name="menu_manage_all_urls">Gerir ligações favoritas</string>
-    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">Ainda não tenho uma instância do Dolibarr, criei uma no DoliCloud.com...</a></string>
+    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">Ainda não tenho uma instância do Dolibarr, quero criar uma no DoliCloud.com...</a></string>
 
     <!-- Menu web browser -->
     <string name="menu_menu">Menu</string>
     <string name="menu_go_to">Acesso rápido</string>
     <string name="menu_search">Pesquisar</string>
     <string name="menu_bookmarks">Favoritos</string>
-    <string name="menu_back">Anterior</string>
+    <string name="menu_back">Voltar</string>
     <string name="menu_refresh">Recarregar página</string>
     <string name="menu_copy_url">Copiar URL para a área de transferência</string>
     <string name="menu_clearcache">Limpar cache</string>
     <string name="menu_logout">Terminar sessão</string>
     <string name="menu_quit">Sair</string>
-    <string name="menu_multicompany">Troque de empresa</string>
+    <string name="menu_multicompany">Trocar de empresa</string>
     <string name="menu_uploadfile">Importar ou digitalizar um documento</string>
-    <string name="menu_usercard">meu arquivo de usuário</string>
+    <string name="menu_aiassistant">Assistente de IA</string>
+    <string name="menu_usercard">Meu arquivo de usuário</string>
     <string name="menu_virtualcard">Meu cartão de visita virtual</string>
     <string name="menu_scan">Escanear um código de barras</string>
-    <string name="menu_photo">digitalizar um documento</string>
+    <string name="menu_photo">Digitalizar um documento</string>
     <string name="None">Nenhum</string>
     <string name="TargetSDKVersion">Nível do SDK de destino</string>
+    <string name="defaultURL">URL predefinido</string>
+    <string name="defaultURLDesc">O URL predefinido ao qual ligar, sugerido no primeiro ecrã.\nContinua a ser possível utilizar outro URL.</string>
 
 </resources>

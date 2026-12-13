@@ -10,22 +10,21 @@
     <string name="open">დაწყება</string>
     <string name="dolibarr_url">დოლიბარის URL</string>
     <string name="logo_dolidroid">ლოგო DoliDroid</string>
-    <string name="SelectUrl">ან აირჩიეთ საყვარელი კავშირი</string>
+    <string name="SelectUrl">ან აირჩიეთ რჩეული კავშირი</string>
     <string name="enterNewUrl">ან შეიყვანეთ ახალი URL</string>
     <string name="UrlCopied">URL კოპირებულია ბუფერში</string>
+    <string name="NoApplicationToOpenLink">ამ მოწყობილობაზე ამ ბმულის გასახსნელი აპლიკაცია ვერ მოიძებნა</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">ფაილის ჩამოტვირთვა დასრულდა</string>
-	<string name="NoPreviousPageAgainToQuit">წინა გვერდი არ არის. გასასვლელად გამოიყენეთ „უკან ისევ“.</string>
-	<string name="notCompatibleWithVersion">სერვერზე Dolibarr-ის ვერსია (%1$s) ძალიან ძველია. DoliDroid-ს სჭირდება Dolibar-ის ვერსია %2$s ან უფრო მაღალი.</string>
+	<string name="NoPreviousPageAgainToQuit">წინა გვერდი არ არის. გასასვლელად კიდევ ერთხელ დააჭირეთ „უკან“-ს.</string>
+	<string name="notCompatibleWithVersion">სერვერზე Dolibarr-ის ვერსია (%1$s) ძალიან ძველია. DoliDroid-ს სჭირდება Dolibarr-ის ვერსია %2$s ან უფრო მაღალი.</string>
     <string name="notification_error_ssl_cert_invalid">სერვერის უსაფრთხოების SSL სერტიფიკატი, როგორც ჩანს, არასწორია:</string>
     <string name="notification_error_ssl_cert_invalidbis">გსურთ გააგრძელოთ (ფაილების ჩამოტვირთვა შეუძლებელი იქნება)?</string>
     <string name="failedtogetpage">გვერდის სწრაფი პირდაპირი ჩამოტვირთვა ვერ მოხერხდა. შესული ხართ სისტემაში?</string>
     <string name="CacheAndHistoryCleared">ქეში და ისტორია გასუფთავებულია.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
     <string name="textBack">უკან</string>
     <string name="textMenu">მენიუ</string>
     <string name="textAboutA"><xliff:g id="textAboutA">ვერსიები...</xliff:g></string>
@@ -41,7 +40,7 @@
     <string name="Compatibility">თავსებადობა</string>
     <string name="License">ლიცენზია</string>
     <string name="NameOfSourceStore">ინსტალაციის წყაროს მაღაზია</string>
-    <string name="Sources">წყაროები</string>
+    <string name="Sources">საწყისი კოდი</string>
     <string name="PrivacyPolicy">კონფიდენციალურობის პოლიტიკა</string>
     <string name="DeviceAPILevel">მოწყობილობის API დონე</string>
     <string name="DeviceHasMenuHardware">მოწყობილობას აქვს აპარატურული ღილაკები</string>
@@ -49,7 +48,7 @@
     <string name="DownloadDirectory">ჩამოტვირთვის დირექტორია</string>
     <string name="PhotosDirectory">ფოტოების დირექტორია</string>
     <string name="DocumentsDirectory">დოკუმენტების დირექტორია</string>
-    <string name="DeviceHasPDFViewer">მოწყობილობას აქვს PDF ფაილების სანახავი ფაილები.</string>
+    <string name="DeviceHasPDFViewer">მოწყობილობას აქვს PDF-ის სანახავი პროგრამები</string>
     <string name="DeviceHasODXViewer">მოწყობილობას აქვს OpenOffice-ის მნახველები</string>
     <string name="DeviceSize">მოწყობილობის ეკრანის ზომა</string>
     <string name="savedDolUrlRoot">Dolibarr-ის ეგზემპლარის URL</string>
@@ -79,15 +78,15 @@
     <string name="menu_autofill_off">შეინახეთ შესვლა/პაროლი (არა)</string>
     <string name="menu_uselocalresources_on">გამოიყენეთ ადგილობრივი სტატიკური რესურსები</string>
     <string name="menu_uselocalresources_off">გამოიყენეთ ადგილობრივი სტატიკური რესურსები (არა)</string>
-    <string name="AlertHTTPS">როგორც ჩანს, თქვენმა სერვერმა HTTPS გვერდზე გადამისამართება აიძულა. გთხოვთ, შეამოწმოთ თქვენი Dolibarr URL და პირდაპირ გამოიყენოთ https URL ფორმა (URL იწყება https://-ით http://-ის ნაცვლად). უსაფრთხოების მიზნით, s-ის გარეშე URL-ის გამოყენების გაგრძელება გამოიწვევს ისეთი ფუნქციების გაუმართაობას, როგორიცაა ქეშის ოპტიმიზაცია ან ფაილების ჩამოტვირთვა.</string>
+    <string name="AlertHTTPS">როგორც ჩანს, თქვენმა სერვერმა HTTPS გვერდზე გადამისამართება აიძულა. გთხოვთ, შეამოწმოთ თქვენი Dolibarr URL და პირდაპირ გამოიყენოთ https URL (URL იწყება https://-ით http://-ის ნაცვლად). უსაფრთხოების მიზნით, s-ის გარეშე URL-ის გამოყენების გაგრძელება გამოიწვევს ისეთი ფუნქციების გაუმართაობას, როგორიცაა ქეშის ოპტიმიზაცია ან ფაილების ჩამოტვირთვა.</string>
     <string name="AlertHTTP">თქვენ ცდილობთ დაუცველ ვებსაიტზე (http: https:-ის ნაცვლად) შესვლას. უსაფრთხოების მიზნით, Android-მა შეიძლება შეზღუდოს ამ აპლიკაციის ზოგიერთი ფუნქცია ასეთი ვებსაიტებისთვის. თქვენ უნდა დაიცვათ თქვენი ვებსაიტი HTTPS სერტიფიკატის დამატებით.</string>
     <string name="AlertDownloadBadHTTPS">ჩამოტვირთვა შეუძლებელია, როდესაც დასაკავშირებლად სქემის არასწორი მნიშვნელობა გამოიყენეთ (http vs https).</string>
 
     <!-- Menu main page -->
-    <string name="menu_utilities">კომუნალური მომსახურება</string>
+    <string name="menu_utilities">ხელსაწყოები</string>
     <string name="menu_settings">პარამეტრები</string>
     <string name="menu_add_url">წინასწარ განსაზღვრული URL-ის დამატება</string>
-    <string name="menu_remove_url">საყვარელი კავშირის წაშლა</string>
+    <string name="menu_remove_url">რჩეული კავშირის წაშლა</string>
     <string name="menu_clear_all_urls">ფავორიტების კავშირების გასუფთავება</string>
     <string name="menu_manage_all_urls">რჩეულების კავშირების მართვა</string>
     <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">ჯერ არ მაქვს Dolibarr-ის ეგზემპლარი, DoliCloud.com-ზე ვქმნი...</a></string>
@@ -105,11 +104,14 @@
     <string name="menu_quit">გასვლა</string>
     <string name="menu_multicompany">კომპანიის შეცვლა</string>
     <string name="menu_uploadfile">დოკუმენტის იმპორტი ან სკანირება</string>
+    <string name="menu_aiassistant">AI ასისტენტი</string>
     <string name="menu_usercard">ჩემი მომხმარებლის ფაილი</string>
     <string name="menu_virtualcard">ჩემი ვირტუალური სავიზიტო ბარათი</string>
     <string name="menu_scan">შტრიხკოდის სკანირება</string>
     <string name="menu_photo">დოკუმენტის სკანირება</string>
     <string name="None">არცერთი</string>
     <string name="TargetSDKVersion">სამიზნე SDK დონე</string>
+    <string name="defaultURL">ნაგულისხმევი URL</string>
+    <string name="defaultURLDesc">ნაგულისხმევი URL დასაკავშირებლად, რომელიც შემოთავაზებულია პირველ ეკრანზე.\nსხვა URL-ის გამოყენება კვლავ შესაძლებელია.</string>
 
 </resources>

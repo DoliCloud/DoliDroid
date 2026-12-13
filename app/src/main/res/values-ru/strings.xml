@@ -7,25 +7,24 @@
     <!-- Activity main -->
     <string name="title_activity_main"> <xliff:g id="title_activity_main"> DoliDroid </xliff:g></string>
     <string name="dolibarr_for_android">Android-клиент для Dolibarr</string>
-    <string name="open">Начинать</string>
+    <string name="open">Начать</string>
     <string name="dolibarr_url">URL-адрес Dolibarr</string>
     <string name="logo_dolidroid">Логотип DoliDroid</string>
-    <string name="SelectUrl">или выберите любимое соединение</string>
+    <string name="SelectUrl">или выберите избранное соединение</string>
     <string name="enterNewUrl">или введите новый URL</string>
     <string name="UrlCopied">URL скопирован в буфер обмена</string>
+    <string name="NoApplicationToOpenLink">На этом устройстве не найдено приложение для открытия этой ссылки</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">Скачивание файла завершено</string>
-	<string name="NoPreviousPageAgainToQuit">Нет предыдущей страницы. Используйте снова, чтобы выйти.</string>
-	<string name="notCompatibleWithVersion">Версия Dolibarr на сервере (%1$s) слишком старая. Для DoliDroid требуется версия Dolibar %2$s или выше.</string>
+	<string name="NoPreviousPageAgainToQuit">Нет предыдущей страницы. Нажмите «Назад» ещё раз, чтобы выйти.</string>
+	<string name="notCompatibleWithVersion">Версия Dolibarr на сервере (%1$s) слишком старая. Для DoliDroid требуется версия Dolibarr %2$s или выше.</string>
     <string name="notification_error_ssl_cert_invalid">SSL-сертификат безопасности сервера кажется недействительным:</string>
     <string name="notification_error_ssl_cert_invalidbis">Вы хотите продолжить (загрузка файлов невозможна)?</string>
-    <string name="failedtogetpage">Не удалось получить страницу быстрой прямой загрузкой. Вы зарегистрированы?</string>
+    <string name="failedtogetpage">Не удалось получить страницу быстрой прямой загрузкой. Вы вошли в систему?</string>
     <string name="CacheAndHistoryCleared">Кэш и история очищены.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
     <string name="textBack">Назад</string>
     <string name="textMenu">Меню</string>
     <string name="textAboutA"> <xliff:g id="textAboutA"> Версии... </xliff:g></string>
@@ -37,19 +36,19 @@
     <string name="Author">Автор</string>
     <string name="ApplicationAssociatedWithMailToLink">Приложение, связанное со ссылками «mailto»</string>
     <string name="ApplicationAssociatedWithTelLink">Приложение, связанное со ссылками \"tel\"</string>
-    <string name="Web">Интернет</string>
+    <string name="Web">Сайт</string>
     <string name="Compatibility">Совместимость</string>
     <string name="License">Лицензия</string>
     <string name="NameOfSourceStore">Исходный магазин установки</string>
-    <string name="Sources">Источники</string>
-    <string name="PrivacyPolicy">политика конфиденциальности</string>
+    <string name="Sources">Исходный код</string>
+    <string name="PrivacyPolicy">Политика конфиденциальности</string>
     <string name="DeviceAPILevel">Уровень API устройства</string>
     <string name="DeviceHasMenuHardware">Устройство имеет аппаратные кнопки</string>
     <string name="DeviceHasDownloadManager">На устройстве есть менеджер загрузок</string>
     <string name="DownloadDirectory">Каталог загрузок</string>
     <string name="PhotosDirectory">Каталог фотографий</string>
     <string name="DocumentsDirectory">Каталог документов</string>
-    <string name="DeviceHasPDFViewer">На устройстве есть программа для просмотра PDF-файлов.</string>
+    <string name="DeviceHasPDFViewer">На устройстве есть программа для просмотра PDF-файлов</string>
     <string name="DeviceHasODXViewer">На устройстве есть программы просмотра OpenOffice</string>
     <string name="DeviceSize">Размер экрана устройства</string>
     <string name="savedDolUrlRoot">URL-адрес экземпляра Dolibarr</string>
@@ -59,7 +58,7 @@
     <string name="SavedPassword">Сохраненный пароль</string>
     <string name="BasicAuthLogin">Базовая авторизация входа</string>
     <string name="BasicAuthPassword">Базовый пароль авторизации</string>
-    <string name="Yes">да</string>
+    <string name="Yes">Да</string>
     <string name="No">Нет</string>
     <string name="Warning">Предупреждение</string>
 
@@ -71,15 +70,15 @@
     <!-- Menu main + web -->
     <string name="menu_info">О DoliDroid</string>
     <string name="menu_instance">О текущем экземпляре</string>
-    <string name="menu_info_short">О</string>
-    <string name="menu_info_instance_short">О примере</string>
+    <string name="menu_info_short">О программе</string>
+    <string name="menu_info_instance_short">Об экземпляре</string>
     <string name="menu_show_bar_on">Показать строку меню</string>
     <string name="menu_show_bar_off">Показать строку меню (нет)</string>
     <string name="menu_autofill_on">Сохранить логин/пароль</string>
     <string name="menu_autofill_off">Сохранить логин / пароль (нет)</string>
     <string name="menu_uselocalresources_on">Используйте локальные статические ресурсы</string>
     <string name="menu_uselocalresources_off">Использовать локальные статические ресурсы (нет)</string>
-    <string name="AlertHTTPS">Кажется, ваш сервер принудительно перенаправляет на страницу HTTPS. Пожалуйста, проверьте свой URL-адрес Dolibarr и используйте форму URL-адреса https напрямую (URL-адрес начинается с https:// вместо http://). Продолжение использования URL-адреса без s приведет к тому, что в целях безопасности не будут работать такие функции, как оптимизация кеша или загрузка файлов.</string>
+    <string name="AlertHTTPS">Кажется, ваш сервер принудительно перенаправляет на страницу HTTPS. Пожалуйста, проверьте свой URL-адрес Dolibarr и используйте URL-адрес https напрямую (URL-адрес начинается с https:// вместо http://). Продолжение использования URL-адреса без s приведет к тому, что в целях безопасности не будут работать такие функции, как оптимизация кеша или загрузка файлов.</string>
     <string name="AlertHTTP">Вы пытаетесь получить доступ к незащищенному веб-сайту (http: вместо https:). Из соображений безопасности Android может ограничить некоторые функции этого приложения для таких веб-сайтов. Вы должны защитить свой сайт, добавив сертификат HTTPS.</string>
     <string name="AlertDownloadBadHTTPS">Загрузка невозможна, если вы использовали неверное значение схемы для подключения (http или https).</string>
 
@@ -87,7 +86,7 @@
     <string name="menu_utilities">Утилиты</string>
     <string name="menu_settings">Настройки</string>
     <string name="menu_add_url">Добавить предопределенный URL</string>
-    <string name="menu_remove_url">Удалить любимое соединение</string>
+    <string name="menu_remove_url">Удалить избранное соединение</string>
     <string name="menu_clear_all_urls">Очистить избранные соединения</string>
     <string name="menu_manage_all_urls">Управление избранными соединениями</string>
     <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">У меня пока нет экземпляра Dolibarr, я создаю его на DoliCloud.com...</a></string>
@@ -102,14 +101,17 @@
     <string name="menu_copy_url">Скопировать URL в буфер обмена</string>
     <string name="menu_clearcache">Очистить кэш</string>
     <string name="menu_logout">Выйти</string>
-    <string name="menu_quit">Закрыть</string>
+    <string name="menu_quit">Выход</string>
     <string name="menu_multicompany">Сменить компанию</string>
     <string name="menu_uploadfile">Импортировать или отсканировать документ</string>
+    <string name="menu_aiassistant">ИИ-ассистент</string>
     <string name="menu_usercard">Мой пользовательский файл</string>
     <string name="menu_virtualcard">Моя виртуальная визитка</string>
     <string name="menu_scan">Сканировать штрих-код</string>
     <string name="menu_photo">Сканировать документ</string>
-    <string name="None">Никто</string>
+    <string name="None">Нет</string>
     <string name="TargetSDKVersion">Целевой уровень SDK</string>
+    <string name="defaultURL">URL по умолчанию</string>
+    <string name="defaultURLDesc">URL по умолчанию для подключения, предлагаемый на первом экране.\nИспользование другого URL остаётся возможным.</string>
 
 </resources>

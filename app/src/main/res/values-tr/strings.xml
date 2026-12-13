@@ -17,19 +17,18 @@
     <string name="SelectUrl">veya favori bir bağlantıyı seçin</string>
     <string name="enterNewUrl">veya yeni bir URL girin</string>
     <string name="UrlCopied">URL panoya kopyalandı</string>
+    <string name="NoApplicationToOpenLink">Bu cihazda bu bağlantıyı açacak bir uygulama bulunamadı</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">Dosyanın indirilmesi tamamlandı</string>
 	<string name="NoPreviousPageAgainToQuit">Önceki sayfa yok. Çıkmak için geri düğmesini tekrar kullanın.</string>
-	<string name="notCompatibleWithVersion">Sunucu (%1$s) üzerindeki Dolibarr çok eski. DoliDroid sürümü Dolibarr %2$s veya daha yüksek gerektirir.</string>
+	<string name="notCompatibleWithVersion">Sunucudaki Dolibarr sürümü (%1$s) çok eski. DoliDroid, Dolibarr %2$s veya daha yeni bir sürüm gerektirir.</string>
     <string name="notification_error_ssl_cert_invalid">Sunucu güvenliği SSL Sertifikası geçersiz görünüyor:</string>
     <string name="notification_error_ssl_cert_invalidbis">Devam etmek istiyor musunuz (dosyaların indirilmesi mümkün olmayacaktır)?</string>
     <string name="failedtogetpage">Hızlı bir doğrudan indirmeyle sayfa alınamadı. Giriş yaptın mı?</string>
     <string name="CacheAndHistoryCleared">Önbellek ve geçmiş temizlendi.</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
     <string name="textBack">Geri</string>
     <string name="textMenu">Menü</string>
     <string name="textAboutA"> <xliff:g id="textAboutA"> Sürümler... </xliff:g></string>
@@ -44,13 +43,13 @@
     <string name="Web">Web</string>
     <string name="Compatibility">Uyumluluk</string>
     <string name="License">Lisans</string>
-    <string name="NameOfSourceStore">Kurulum kaynak deposu</string>
-    <string name="Sources">Kaynaklar</string>
+    <string name="NameOfSourceStore">Kurulum kaynak mağazası</string>
+    <string name="Sources">Kaynak kodu</string>
     <string name="PrivacyPolicy">Gizlilik Politikası</string>
     <string name="DeviceAPILevel">Cihaz API Düzeyi</string>
     <string name="DeviceHasMenuHardware">Cihazın donanım düğmeleri var</string>
     <string name="DeviceHasDownloadManager">Cihazın bir indirme yöneticisi var</string>
-    <string name="DownloadDirectory">Dizin indir</string>
+    <string name="DownloadDirectory">İndirme dizini</string>
     <string name="PhotosDirectory">Fotoğraflar dizini</string>
     <string name="DocumentsDirectory">Belgeler dizini</string>
     <string name="DeviceHasPDFViewer">Cihazın PDF görüntüleyicileri var</string>
@@ -59,10 +58,10 @@
     <string name="savedDolUrlRoot">Dolibarr örnek URL\'si</string>
     <string name="currentUrl">Mevcut bağlantı</string>
     <string name="UserAgent">Kullanıcı Aracısı</string>
-    <string name="SavedLogin">Saved login</string>
-    <string name="SavedPassword">Saved password</string>
-    <string name="BasicAuthLogin">Basic auth login</string>
-    <string name="BasicAuthPassword">Basic auth password</string>
+    <string name="SavedLogin">Kayıtlı kullanıcı adı</string>
+    <string name="SavedPassword">Kayıtlı parola</string>
+    <string name="BasicAuthLogin">Temel kimlik doğrulama kullanıcı adı</string>
+    <string name="BasicAuthPassword">Temel kimlik doğrulama parolası</string>
     <string name="Yes">Evet</string>
     <string name="No">Hayır</string>
     <string name="Warning">Uyarı</string>
@@ -80,10 +79,10 @@
     <string name="menu_show_bar_on">Menü çubuğunu göster</string>
     <string name="menu_show_bar_off">Menü çubuğunu göster (hayır)</string>
     <string name="menu_autofill_on">Girişi/şifreyi kaydet</string>
-    <string name="menu_autofill_off">Giriş / parola Keep (hayır)</string>
+    <string name="menu_autofill_off">Girişi/şifreyi kaydet (hayır)</string>
     <string name="menu_uselocalresources_on">Yerel statik kaynakları kullanın</string>
     <string name="menu_uselocalresources_off">Yerel statik kaynakları kullan (hayır)</string>
-    <string name="AlertHTTPS">Görünüşe göre sunucunuz bir HTTPS sayfasına yönlendirme yapmaya zorlamış. Lütfen Dolibarr URL\'nizi kontrol edin ve doğrudan https URL formunu kullanın (http:// yerine https:// ile başlayan URL). URL\'leri s olmadan kullanmaya devam etmek, güvenlik nedeniyle önbellek optimizasyonu veya dosya indirme gibi özelliklerin çalışmamasına neden olur.</string>
+    <string name="AlertHTTPS">Görünüşe göre sunucunuz bir HTTPS sayfasına yönlendirme yapmaya zorlamış. Lütfen Dolibarr URL\'nizi kontrol edin ve doğrudan https URL\'sini kullanın (http:// yerine https:// ile başlayan URL). URL\'leri s olmadan kullanmaya devam etmek, güvenlik nedeniyle önbellek optimizasyonu veya dosya indirme gibi özelliklerin çalışmamasına neden olur.</string>
     <string name="AlertHTTP">Güvenli olmayan bir web sitesine (https: yerine http:) erişmeye çalışıyorsunuz. Güvenlik nedeniyle Android, bu tür web siteleri için bu uygulamanın bazı özelliklerini kısıtlayabilir. Bir HTTPS sertifikası ekleyerek web sitenizi güvenceye almalısınız.</string>
     <string name="AlertDownloadBadHTTPS">Bağlanmak için kötü bir şema değeri kullandığınızda indirme mümkün değildir (http - https)</string>
 
@@ -91,7 +90,7 @@
     <string name="menu_utilities">Araçlar</string>
     <string name="menu_settings">Ayarlar</string>
     <string name="menu_add_url">Önceden tanımlanmış URL ekle</string>
-    <string name="menu_remove_url">Favori bağlantıyı kaldırma</string>
+    <string name="menu_remove_url">Favori bir bağlantıyı kaldır</string>
     <string name="menu_clear_all_urls">Favori bağlantılarını temizle</string>
     <string name="menu_manage_all_urls">Favori bağlantılarını yönet</string>
     <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">Henüz bir Dolibarr örneğim yok, DoliCloud.com\'da bir tane oluşturuyorum...</a></string>
@@ -109,11 +108,14 @@
     <string name="menu_quit">Çık</string>
     <string name="menu_multicompany">Şirket değiştir</string>
     <string name="menu_uploadfile">Bir belgeyi içe aktarın veya tarayın</string>
-    <string name="menu_usercard">kullanıcı dosyam</string>
-    <string name="menu_virtualcard">sanal kartvizitim</string>
-    <string name="menu_scan">Barkod tarama</string>
-    <string name="menu_photo">belge tarama</string>
+    <string name="menu_aiassistant">Yapay zeka asistanı</string>
+    <string name="menu_usercard">Kullanıcı dosyam</string>
+    <string name="menu_virtualcard">Sanal kartvizitim</string>
+    <string name="menu_scan">Barkod tara</string>
+    <string name="menu_photo">Belge tara</string>
     <string name="None">Hiçbiri</string>
     <string name="TargetSDKVersion">Hedef SDK Düzeyi</string>
+    <string name="defaultURL">Varsayılan URL</string>
+    <string name="defaultURLDesc">Bağlanılacak varsayılan URL, ilk ekranda önerilir.\nBaşka bir URL kullanmak hâlâ mümkündür.</string>
 
 </resources>

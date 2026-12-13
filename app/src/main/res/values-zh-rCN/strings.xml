@@ -10,22 +10,21 @@
     <string name="open">开始</string>
     <string name="dolibarr_url">Dolibarr URL</string>
     <string name="logo_dolidroid">DoliDroid Logo</string>
-    <string name="SelectUrl">或选择喜欢的连接</string>
+    <string name="SelectUrl">或选择收藏的连接</string>
     <string name="enterNewUrl">或输入新URL</string>
-    <string name="UrlCopied">复制到剪贴板的URL</string>
+    <string name="UrlCopied">网址已复制到剪贴板</string>
+    <string name="NoApplicationToOpenLink">此设备上未找到可打开此链接的应用</string>
 
     <!-- Activity web -->
-    <string name="title_activity_second"></string>
     <string name="downloadComplete">文件下载完成</string>
-	<string name="NoPreviousPageAgainToQuit">没有上一页。使用 返回 来退出。</string>
-	<string name="notCompatibleWithVersion">服务器上的 Dolibarr 版本 (%1$s) 太旧了。 DoliDroid 需要 Dolibar 版本 %2$s 或更高版本。</string>
-    <string name="notification_error_ssl_cert_invalid">服务器安全 SSL 证书无效：</string>
+	<string name="NoPreviousPageAgainToQuit">没有上一页。再按一次返回键退出。</string>
+	<string name="notCompatibleWithVersion">服务器上的 Dolibarr 版本 (%1$s) 太旧了。 DoliDroid 需要 Dolibarr 版本 %2$s 或更高版本。</string>
+    <string name="notification_error_ssl_cert_invalid">服务器的 SSL 证书似乎无效：</string>
     <string name="notification_error_ssl_cert_invalidbis">是否继续（无法下载文件）？</string>
     <string name="failedtogetpage">未能通过快速直接下载获得页面。你是否已登录？</string>
-    <string name="CacheAndHistoryCleared">缓存和历史记录已清除</string>
+    <string name="CacheAndHistoryCleared">缓存和历史记录已清除。</string>
 
     <!-- Activity about -->
-    <string name="title_activity_about"></string>
     <string name="textBack">返回</string>
     <string name="textMenu">菜单</string>
     <string name="textAboutA"><xliff:g id="textAboutA">版本…</xliff:g></string>
@@ -41,7 +40,7 @@
     <string name="Compatibility">兼容性</string>
     <string name="License">许可</string>
     <string name="NameOfSourceStore">安装源商店</string>
-    <string name="Sources">来源</string>
+    <string name="Sources">源代码</string>
     <string name="PrivacyPolicy">隐私政策</string>
     <string name="DeviceAPILevel">设备API等级</string>
     <string name="DeviceHasMenuHardware">设备有硬件按钮</string>
@@ -80,7 +79,7 @@
     <string name="menu_uselocalresources_on">使用本地静态资源</string>
     <string name="menu_uselocalresources_off">使用本地静态资源（否）</string>
     <string name="AlertHTTPS">似乎你的服务器强制重定向到一个HTTPS页面。请检查你的Dolibarr网址，直接使用https网址形式（网址以https:// 开始，而不是http://）。为了安全起见，继续使用没有s的网址会导致缓存优化或下载文件等功能无法工作。</string>
-    <string name="AlertHTTP">您试图访问一个不安全的网站（http:而不是https:）。出于安全原因，安卓可能会限制本应用程序的一些功能，以适应此类网站。您应该通过添加HTTPS证书来保护您的网站。</string>
+    <string name="AlertHTTP">您试图访问一个不安全的网站（http:而不是https:）。出于安全原因，安卓可能会针对此类网站限制本应用程序的一些功能。您应该通过添加HTTPS证书来保护您的网站。</string>
     <string name="AlertDownloadBadHTTPS">当您使用错误的方案值进行连接时（http vs https），无法下载</string>
 
     <!-- Menu main page -->
@@ -90,7 +89,7 @@
     <string name="menu_remove_url">删除收藏的连接</string>
     <string name="menu_clear_all_urls">清除收藏夹连接</string>
     <string name="menu_manage_all_urls">管理收藏夹连接</string>
-    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">我还没有 Dolibarr 实例，我在 DoliCloud.com 上创建了一个……</a></string>
+    <string name="dolicloud_register" ignore="MissingTranslation"><a href="https://myaccount.dolicloud.com/register.php?origin=dolidroid&amp;utm_source=dolidroid&amp;utm_campaign=none&amp;utm_medium=mobile">我还没有 Dolibarr 实例，我要在 DoliCloud.com 上创建一个……</a></string>
 
     <!-- Menu web browser -->
     <string name="menu_menu">菜单</string>
@@ -98,18 +97,21 @@
     <string name="menu_search">搜索</string>
     <string name="menu_bookmarks">书签</string>
     <string name="menu_back">返回</string>
-    <string name="menu_refresh">重新下载页面</string>
+    <string name="menu_refresh">重新加载页面</string>
     <string name="menu_copy_url">复制网址到剪切板</string>
     <string name="menu_clearcache">清除缓存</string>
     <string name="menu_logout">注销</string>
     <string name="menu_quit">退出</string>
     <string name="menu_multicompany">切换公司</string>
     <string name="menu_uploadfile">导入或扫描文档</string>
+    <string name="menu_aiassistant">AI 助手</string>
     <string name="menu_usercard">我的用户档案</string>
     <string name="menu_virtualcard">我的虚拟名片</string>
     <string name="menu_scan">扫描条码</string>
     <string name="menu_photo">扫描文档</string>
-    <string name="None">没有任何</string>
+    <string name="None">无</string>
     <string name="TargetSDKVersion">目标 SDK 级别</string>
+    <string name="defaultURL">默认网址</string>
+    <string name="defaultURLDesc">要连接的默认网址，会在首个界面中建议。\n仍然可以使用其他网址。</string>
 
 </resources>

@@ -131,13 +131,8 @@ Translations
 ------------
 The source language (en_US) is maintained in the repository. See the [Code](#code) section above.
 
-All other translations are managed online at [Transifex](https://www.transifex.com/dolicloud/).
-
-Translations done on transifex are available in the next major release.
-
-Note: Sometimes, the source text (English) is modified. In such a case, the translation is reset. Transifex assume that if the original source
-has changed, the translation is surely no more correct so must be done again. But old translation is not lost and you can use the tab "History"
-to retrieve all old translation of a source text, and restore the translation in one click with no need to retranslate it if there is no need to.
+All other translations are also maintained in the repository, in the files `app/src/main/res/values-xx/strings.xml`
+(one directory per language). To fix or add a translation, submit a Pull Request as explained in the [Code](#code) section above.
 
 
 ### Resources

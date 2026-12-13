@@ -317,6 +317,7 @@ public class AboutActivity extends Activity {
 
 		textViewAbout2.setText(Html.fromHtml(s1, Html.FROM_HTML_MODE_COMPACT));
 		textViewAbout2.setMovementMethod(LinkMovementMethod.getInstance());
+		Utils.showMessageIfLinkCanNotBeOpened(textViewAbout2);
 
         String savedDolRootUrl = intent.getStringExtra("savedDolRootUrl");
 
