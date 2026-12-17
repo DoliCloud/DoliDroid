@@ -23,6 +23,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLDecoder;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -1073,13 +1074,74 @@ public class SecondActivity extends Activity {
      * @return  boolean             True
      */
     private boolean codeForBookmarks() {
-        String urlToGo;
+        final String urlToGo;
 
         urlToGo = this.savedDolRootUrl+"core/bookmarks_page.php?cache=600&dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
 
-        // If not found into cache, call URL
-        Log.d(LOG_TAG, "We called codeForBookmarks after click on Bookmarks : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
-        //myWebView = findViewById(R.id.webViewContent);
+        // Get the url of the current page, so the bookmark creation page can preset the url to bookmark
+        String currentUrl = myWebView.getUrl();
+        if (currentUrl == null || currentUrl.contains("core/bookmarks_page.php")) {
+            Log.d(LOG_TAG, "We called codeForBookmarks after click on Bookmarks : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+            myWebView.loadUrl(urlToGo);
+            return true;
+        }
+
+        currentUrl = currentUrl.replaceAll("://[^:]+:[^:]+@", "://");    // Remove basic authentication credentials, if any
+        currentUrl = removeMobileDisplayParams(currentUrl);
+        final String urlForBookmark = currentUrl;
+
+        // The search filters of a Dolibarr list page are into a POST form, so they are lost into the url.
+        // Like the web bookmark popup does with the POST parameters, we extract the search parameters from the
+        // list filter form of the current page, so they are kept into the url to bookmark.
+        String js = "(function() {"
+            + " var q = '';"
+            + " var forms = document.querySelectorAll('form#searchFormList, form[name=\"formfilter\"]');"
+            + " for (var f = 0; f < forms.length; f++) {"
+            + "     var els = forms[f].querySelectorAll('input, select, textarea');"
+            + "     for (var i = 0; i < els.length; i++) {"
+            + "         var el = els[i];"
+            + "         var n = el.name;"
+            + "         if (! n) { continue; }"
+            + "         if (n.indexOf('search_') !== 0 && n != 'limit' && n != 'contextpage' && n != 'optioncss') { continue; }"
+            + "         if (el.disabled) { continue; }"
+            + "         if ((el.type == 'checkbox' || el.type == 'radio') && ! el.checked) { continue; }"
+            + "         if (el.tagName == 'SELECT' && el.multiple) {"
+            + "             for (var j = 0; j < el.selectedOptions.length; j++) {"
+            + "                 if (el.selectedOptions[j].value === '' || el.selectedOptions[j].value === '-1') { continue; }"
+            + "                 q += (q == '' ? '' : '&') + encodeURIComponent(n) + '[]=' + encodeURIComponent(el.selectedOptions[j].value);"
+            + "             }"
+            + "             continue;"
+            + "         }"
+            + "         if (el.value === null || el.value === '' || el.value === '-1') { continue; }"
+            + "         q += (q == '' ? '' : '&') + encodeURIComponent(n) + '=' + encodeURIComponent(el.value);"
+            + "     }"
+            + " }"
+            + " return q;"
+            + "})()";
+
+        myWebView.evaluateJavascript(js, new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String value) {
+                String urlToGoFinal = urlToGo;
+
+                if (urlForBookmark.length() > 0) {
+                    String urlWithParams = urlForBookmark;
+                    // The value is a JSON string (surrounded by quotes), "null" when the page returned nothing
+                    if (value != null && value.length() > 2 && !value.equals("null")) {
+                        String params = value.substring(1, value.length() - 1);
+                        urlWithParams += (urlForBookmark.contains("?") ? "&" : "?")+params;
+                    }
+                    try {
+                        urlToGoFinal += "&url="+URLEncoder.encode(urlWithParams, "UTF-8");
+                    } catch (UnsupportedEncodingException e) {
+                        Log.d(LOG_TAG, "Failed to encode url of page to bookmark : "+e.getMessage());
+                    }
+                }
+
+                Log.d(LOG_TAG, "We called codeForBookmarks after click on Bookmarks : savedDolBasedUrl="+savedDolBasedUrl+" urlToGo="+urlToGoFinal);
+                myWebView.loadUrl(urlToGoFinal);
+            }
+        });
 
         /*
         boolean allowCacheForBookmarkPage = false;
@@ -1097,7 +1159,8 @@ public class SecondActivity extends Activity {
             DownloadWebPageTask task = new DownloadWebPageTask("bookmarks");
             task.execute(new String[]{urlToGo});
         } else { */
-            myWebView.loadUrl(urlToGo);
+            // The bookmarks page is loaded into the evaluateJavascript callback, so we can add
+            // the url of the current page with its search parameters
         //}
 
         return true;
@@ -1212,6 +1275,34 @@ public class SecondActivity extends Activity {
 
 
     /**
+     * Remove the Dolibarr mobile display parameters from a url
+     *
+     * @param   String  url     Url to clean
+     * @return  String          Url without mobile display parameters
+     */
+    private String removeMobileDisplayParams(String url)
+    {
+        url = url.replace("&dol_hide_topmenu=1", "");
+        url = url.replace("dol_hide_topmenu=1&", "");
+        url = url.replace("&dol_hide_leftmenu=1", "");
+        url = url.replace("dol_hide_leftmenu=1&", "");
+        url = url.replace("&dol_optimize_smallscreen=1", "");
+        url = url.replace("dol_optimize_smallscreen=1&", "");
+        url = url.replace("&dol_no_mouse_hover=1", "");
+        url = url.replace("dol_no_mouse_hover=1&", "");
+        url = url.replace("&dol_use_jmobile=1", "");
+        url = url.replace("dol_use_jmobile=1&", "");
+        // Another pass if it remains only 1 parameter
+        url = url.replace("dol_hide_topmenu=1", "");
+        url = url.replace("dol_hide_leftmenu=1", "");
+        url = url.replace("dol_optimize_smallscreen=1", "");
+        url = url.replace("dol_no_mouse_hover=1", "");
+        url = url.replace("dol_use_jmobile=1", "");
+
+        return url;
+    }
+
+    /**
      * Common code for CopyURL
      * codeForCopyUrl is in a UI thread
      *
@@ -1229,22 +1320,7 @@ public class SecondActivity extends Activity {
 
         // Set currentUrl
         if (currentUrl != null) {
-            currentUrl = currentUrl.replace("&dol_hide_topmenu=1", "");
-            currentUrl = currentUrl.replace("dol_hide_topmenu=1&", "");
-            currentUrl = currentUrl.replace("&dol_hide_leftmenu=1", "");
-            currentUrl = currentUrl.replace("dol_hide_leftmenu=1&", "");
-            currentUrl = currentUrl.replace("&dol_optimize_smallscreen=1", "");
-            currentUrl = currentUrl.replace("dol_optimize_smallscreen=1&", "");
-            currentUrl = currentUrl.replace("&dol_no_mouse_hover=1", "");
-            currentUrl = currentUrl.replace("dol_no_mouse_hover=1&", "");
-            currentUrl = currentUrl.replace("&dol_use_jmobile=1", "");
-            currentUrl = currentUrl.replace("dol_use_jmobile=1&", "");
-            // Another pass if it remains only 1 paramater
-            currentUrl = currentUrl.replace("dol_hide_topmenu=1", "");
-            currentUrl = currentUrl.replace("dol_hide_leftmenu=1", "");
-            currentUrl = currentUrl.replace("dol_optimize_smallscreen=1", "");
-            currentUrl = currentUrl.replace("dol_no_mouse_hover=1", "");
-            currentUrl = currentUrl.replace("dol_use_jmobile=1", "");
+            currentUrl = removeMobileDisplayParams(currentUrl);
 
             android.content.ClipboardManager clipboard = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             android.content.ClipData clip = android.content.ClipData.newPlainText(getString(R.string.UrlCopied), currentUrl);
