@@ -73,6 +73,7 @@ Module structure:
 ## Git Workflow
 
 - Never try to make commit or Pull request, except if it was explicitely requested. 
+- Before creating an issue or a Pull Request, read and follow the rules of `CONTRIBUTING.md`.
 - Branch strategy:
     - One branch per major version (bug fixes only)
     - `develop` branch for both fixes and new features
