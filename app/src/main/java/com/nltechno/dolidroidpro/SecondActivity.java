@@ -1820,17 +1820,10 @@ public class SecondActivity extends Activity {
 
 			String host=null;
 			String fileName=null;
-			String version=null;
 			try {
 				if (url != null && ! url.startsWith("data:"))   // for data:image
 				{
 					Uri uri=Uri.parse(url);
-					version=uri.getQueryParameter("version");
-					if (version != null)
-					{
-						String[] split = version.split("\\.");
-						version=split[0]+"."+split[1];
-					}
 					fileName=uri.getPath();	// Return relative path of page (without params)
 					host=uri.getHost();
 				}
@@ -1849,7 +1842,7 @@ public class SecondActivity extends Activity {
 				fileName=null;
 			}
 
-            Log.v(LOG_TAG, "shouldInterceptRequest url="+url+", host="+host+", fileName="+fileName+", savedDolBasedUrl="+savedDolBasedUrl+" version in url param (for js or css pages)="+version);
+            Log.v(LOG_TAG, "shouldInterceptRequest url="+url+", host="+host+", fileName="+fileName+", savedDolBasedUrl="+savedDolBasedUrl);
 
             boolean isADownload = false;
             if ((url != null && (url.endsWith(".pdf") || url.endsWith(".odt") || url.endsWith(".ods")) && ! url.contains("action=") && ! url.contains("section=")) 	// Old way to detect a download (we do not make a download of link to delete or print or presend a file)
@@ -1868,28 +1861,14 @@ public class SecondActivity extends Activity {
 			if (fileName != null && url.startsWith(savedDolBasedUrl)) {
 				if (prefAlwaysUseLocalResources) {
 					try {
-						/* Example to return empty for files instead of some files */
-						/*
-						if (fileName.contains("dolibarr_logo.png"))	{
-							Log.i(LOG_TAG, "Filename "+fileName+" discarded");
-							return new WebResourceResponse("text/css", "UTF-8", new ByteArrayInputStream("".getBytes("UTF-8")));
-						}*/
-
-						String versionimg = VERSION_RESOURCES;                  // Set to the default value we want to use. Set "" to disable assets usage for img.
-						//if (lastversionfoundforasset != null) versionimg = lastversionfoundforasset;
-						String versionjscss = (version == null ? "" : version); // Set to "" to disable assets usage for js and css
+						// Use embedded images even when the server version differs.
+						String versionimg = VERSION_RESOURCES;
 
 						// Check if file need to be replaced by an asset file (if open file fails, throw exception and load from web).
 						if ((fileName.endsWith("favicon.ico") || fileName.startsWith("theme/") || fileName.startsWith("includes/") || fileName.startsWith("public/demo/"))) {
 							if (!versionimg.isEmpty() && (fileName.endsWith(".png") || fileName.endsWith(".jpg") || fileName.endsWith(".gif") || fileName.endsWith(".ico"))) {
 								Log.d(LOG_TAG, "shouldInterceptRequest Filename " + fileName + " intercepted. Replaced with image assets file into " + versionimg);
 								return new WebResourceResponse(null, null, getAssets().open(versionimg + "/" + fileName));
-							} else if (!versionjscss.isEmpty() && fileName.endsWith(".js")) {
-								Log.d(LOG_TAG, "shouldInterceptRequest Filename " + fileName + " intercepted. Replaced with js assets file into " + versionjscss);
-								return new WebResourceResponse("application/x-javascript", "UTF-8", getAssets().open(versionjscss + "/" + fileName));
-							} else if (!versionjscss.isEmpty() && fileName.endsWith(".css")) {
-								Log.d(LOG_TAG, "shouldInterceptRequest Filename " + fileName + " intercepted. Replaced with css assets file into " + versionjscss);
-								return new WebResourceResponse("text/css", "UTF-8", getAssets().open(versionjscss + "/" + fileName));
 							}
 						} else if (fileName.startsWith("data:text/html") || fileName.isEmpty()) {
 							Log.d(LOG_TAG, "shouldInterceptRequest We make a back to go to a bad history url fileName=" + fileName);
