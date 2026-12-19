@@ -4,6 +4,16 @@ English DoliDroid ChangeLog
 
 ***** ChangeLog for 3.0 *****
 
+3.0-b71
+- NEW Add Google OAuth login support via Chrome Custom Tabs and deep links
+- NEW Add launcher shortcuts for saved Dolibarr instances (up to 10)
+- Update translations and improve link handling
+- Improve UI responsiveness and fix HTTP login issues caused by Secure cookies
+- FIX Correct the "Add current page" bookmark feature
+- QUAL Disable local JS/CSS assets; keep HTTP caching and embedded images regardless of server version
+- QUAL Remove unused assets and empty directories
+- QUAL Upgrade Android Gradle Plugin to 9.5.3 and Gradle wrapper to 9.9.3
+
 3.0-b70
 - NEW Add an entry "AI assistant" in menu to open the AI assistant page of Dolibarr
 - NEW Swipe to refresh only if the touch starts near the top of the page
