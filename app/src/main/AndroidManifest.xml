@@ -59,7 +59,16 @@
             android:label=""
             android:theme="@style/DoliDroidThemeFirst"
             android:configChanges="orientation|screenSize"
+            android:launchMode="singleTask"
+            android:exported="true"
             >
+            <!-- Deep link for Google OAuth login handoff (dolidroid://oauth/?handoff=...&url=...) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dolidroid" android:host="oauth" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".AboutActivity"

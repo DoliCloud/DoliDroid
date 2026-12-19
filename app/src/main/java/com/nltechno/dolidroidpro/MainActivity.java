@@ -109,20 +109,6 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
     	boolean prefAlwaysAutoFill = sharedPrefs.getBoolean("prefAlwaysAutoFill", true);
     	Log.d(LOG_TAG, "prefAlwaysAutoFill="+prefAlwaysAutoFill);
 
-		/*
-		Display display = getWindowManager().getDefaultDisplay();
-		Point size = new Point();
-		display.getSize(size);
-		//int width = size.x;
-		int height = size.y;
-		Log.d(LOG_TAG, "Screen height is "+height);
-		if (height < 1100) {
-			// We hide the image
-			//ImageView img1 = findViewById(R.id.imageViewLogoBottom);
-			//img1.setVisibility(View.INVISIBLE);
-		}
-		 */
-
         // text2 has links specified by putting <a> tags in the string
         // resource.  By default, these links will appear but not
         // respond to user input.  To make them active, you need to
@@ -327,7 +313,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 	        // Hide menu show bar if phone too old, change label otherwise
 			MenuItem menuItem2 = this.savMenu.findItem(R.id.always_autofill);
     		boolean prefAlwaysAutoFill = sharedPrefs.getBoolean("prefAlwaysAutoFill", true);
-    		Log.d(LOG_TAG, "prefAlwaysAutoFill value is "+prefAlwaysAutoFill);
+			Log.d(LOG_TAG, "prefAlwaysAutoFill value is "+prefAlwaysAutoFill);
 			menuItem2.setChecked(prefAlwaysAutoFill);
 
 			MenuItem menuItem4 = this.savMenu.findItem(R.id.always_uselocalresources);
@@ -625,7 +611,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 			String parttoremove = dolRootUrl.replaceAll("http(s|)://([^/]+)/", "");
 			dolRootUrl = dolRootUrl.replace(parttoremove, "");
 		}
-		dolRootUrl = dolRootUrl.replaceAll(" ", "");
+		dolRootUrl = dolRootUrl.replace(" ", "");
 		dolRootUrl = dolRootUrl.replace(":///", "://");
 		if (! dolRootUrl.endsWith("/")) {
 			dolRootUrl = dolRootUrl.concat("/");

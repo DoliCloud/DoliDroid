@@ -16,9 +16,11 @@
  */
 package com.nltechno.dolidroidpro;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -92,6 +94,7 @@ import android.window.OnBackInvokedDispatcher;
 import android.app.AlertDialog;
 
 import androidx.appcompat.content.res.AppCompatResources;
+import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.core.content.FileProvider;
 import androidx.security.crypto.EncryptedSharedPreferences;
 import androidx.security.crypto.MasterKeys;
@@ -265,6 +268,43 @@ public class SecondActivity extends Activity {
         Log.d(LOG_TAG, "onCreate hasMenuHardware="+hasMenuHardware);
 
         Intent intent = getIntent();
+
+        // Handle OAuth handoff deep link (dolidroid://oauth/?handoff=...&url=...) when the
+        // activity is started fresh from the deep link (app was not running).
+        Uri deepLinkData = intent.getData();
+        if (deepLinkData != null && "dolidroid".equals(deepLinkData.getScheme()) && "oauth".equals(deepLinkData.getHost())) {
+            String handoffToken = deepLinkData.getQueryParameter("handoff");
+            String handoffInstanceUrl = deepLinkData.getQueryParameter("url");
+            Log.d(LOG_TAG, "onCreate OAuth handoff deep link detected, handoff=" + (handoffToken != null ? "present" : "missing") + " url=" + handoffInstanceUrl);
+            if (handoffToken != null && handoffInstanceUrl != null) {
+                // On a cold start, the deep link URL has no HTTP basic credentials.
+                // We search the instance into the saved URLs (that may include user:pass@)
+                // to recover them and avoid asking the user to type them again.
+                String handoffHost = Uri.parse(handoffInstanceUrl).getHost();
+                int handoffPort = Uri.parse(handoffInstanceUrl).getPort();
+                try {
+                    BufferedReader br = new BufferedReader(new InputStreamReader(openFileInput(MainActivity.FILENAME)));
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        Uri savedUri = Uri.parse(line);
+                        if (handoffHost != null && handoffHost.equalsIgnoreCase(savedUri.getHost()) && handoffPort == savedUri.getPort()) {
+                            Log.d(LOG_TAG, "onCreate Found saved URL for handoff host " + handoffHost + ", using it to recover basic auth credentials");
+                            handoffInstanceUrl = line;
+                            break;
+                        }
+                    }
+                    br.close();
+                } catch (Exception e) {
+                    Log.d(LOG_TAG, "onCreate No saved URL found for handoff instance: " + e.getMessage());
+                }
+                if (!handoffInstanceUrl.endsWith("/")) {
+                    handoffInstanceUrl = handoffInstanceUrl + "/";
+                }
+                intent.putExtra("dolRootUrl", handoffInstanceUrl);
+                intent.putExtra("dolRequestUrl", handoffInstanceUrl + "core/oauth_handoff.php?handoff=" + handoffToken);
+            }
+        }
+
         String dolRootUrl = intent.getStringExtra("dolRootUrl");
         String dolRequestUrl = intent.getStringExtra("dolRequestUrl");
 
@@ -351,7 +391,18 @@ public class SecondActivity extends Activity {
         myWebView.clearCache(true);
         myWebView.clearHistory();
 
-        this.savedUserAgent = myWebView.getSettings().getUserAgentString() + " - " + getString(R.string.dolidroidUserAgent);
+        // Insert the app version into the leading "DoliDroid" token of the user agent
+        // suffix, so the Dolibarr server can show the Google login button only to app
+        // versions supporting the OAuth handoff flow (Custom Tab + deep link). Old
+        // versions have no version token. Result: "DoliDroid/3.0.71 - Android front-end...".
+        String appVersionName = "";
+        try {
+            appVersionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            Log.w(LOG_TAG, "onCreate Failed to read app version name", e);
+        }
+        String userAgentSuffix = getString(R.string.dolidroidUserAgent).replaceFirst("^DoliDroid", "DoliDroid/" + appVersionName);
+        this.savedUserAgent = myWebView.getSettings().getUserAgentString() + " - " + userAgentSuffix;
 
         myWebView.getSettings().setAllowContentAccess(true);
         // The WebView only ever loads the user's configured Dolibarr
@@ -916,6 +967,53 @@ public class SecondActivity extends Activity {
             return new DefaultHttpClient(); // Will handle an error if HTTPS certificate is wrong.
         } catch (Exception e) {
             return new DefaultHttpClient();
+        }
+    }
+
+    /**
+     * Open a URL into a Chrome Custom Tab.
+     * Used for the Google OAuth login flow: Google policy requires the authorization
+     * to happen in a system browser (not an embedded WebView). The Dolibarr server
+     * will redirect back to the app via the dolidroid://oauth deep link once the
+     * OAuth flow is complete.
+     *
+     * @param url The URL to open (typically an accounts.google.com OAuth URL)
+     */
+    private void openUrlInCustomTab(String url) {
+        Log.d(LOG_TAG, "openUrlInCustomTab url=" + url);
+        try {
+            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder();
+            builder.setShowTitle(true);
+            CustomTabsIntent customTabsIntent = builder.build();
+            customTabsIntent.launchUrl(this, Uri.parse(url));
+        } catch (Exception e) {
+            Log.e(LOG_TAG, "openUrlInCustomTab Failed to launch Custom Tab, fallback to default browser", e);
+            try {
+                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                startActivity(intent);
+            } catch (Exception ex) {
+                Log.e(LOG_TAG, "openUrlInCustomTab Failed to open URL", ex);
+            }
+        }
+    }
+
+    /**
+     * Handle OAuth handoff deep link when the activity is already running (singleTask).
+     */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        Log.d(LOG_TAG, "onNewIntent called");
+        Uri deepLinkData = intent.getData();
+        if (deepLinkData != null && "dolidroid".equals(deepLinkData.getScheme()) && "oauth".equals(deepLinkData.getHost())) {
+            String handoffToken = deepLinkData.getQueryParameter("handoff");
+            Log.d(LOG_TAG, "onNewIntent OAuth handoff deep link, handoff=" + (handoffToken != null ? "present" : "missing"));
+            if (handoffToken != null && this.savedDolRootUrl != null && myWebView != null) {
+                String handoffUrl = this.savedDolRootUrl + "core/oauth_handoff.php?handoff=" + handoffToken;
+                Log.d(LOG_TAG, "onNewIntent Loading OAuth handoff URL: " + handoffUrl);
+                lastLoadUrl = handoffUrl;
+                myWebView.loadUrl(handoffUrl);
+            }
         }
     }
 
@@ -1953,10 +2051,16 @@ public class SecondActivity extends Activity {
                     // Nothing done
                 }
                 return true;
+            } else if (url != null && (url.startsWith("https://accounts.google.com/") || url.startsWith("https://accounts.youtube.com/"))) {
+                // Google OAuth login flow: open in a Chrome Custom Tab (system browser).
+                // Google policy forbids OAuth authorization inside an embedded WebView.
+                // The Dolibarr server will redirect back to the app via the dolidroid://oauth
+                // deep link with a one-time token once the OAuth flow is complete.
+                Log.d(LOG_TAG, "Google OAuth URL detected, opening in Custom Tab : " + url);
+                openUrlInCustomTab(url);
+                return true;
             } else if (! url.startsWith(savedDolBasedUrl) && ! url.startsWith(savedDolBasedUrlWithSForced)
                     && ! url.startsWith(savedDolBasedUrlWithoutUserInfo) && ! url.startsWith(savedDolBasedUrlWithoutUserInfoWithSForced)
-                    //&& ! url.startsWith("https://accounts.google.com/o/oauth2/")
-                    //&& ! url.startsWith("https://accounts.google.com/signin/")
             )
             {	// This is an external url
                 Log.d(LOG_TAG, "Launch external url in the default browser : " + url);
