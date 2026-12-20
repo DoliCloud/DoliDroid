@@ -1,0 +1,4 @@
+# Add project-specific R8 keep rules here.
+# These compile-time annotations are not required at runtime.
+-dontwarn com.google.errorprone.annotations.Immutable
+-dontwarn javax.annotation.concurrent.GuardedBy
