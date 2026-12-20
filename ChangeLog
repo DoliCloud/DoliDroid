@@ -4,6 +4,10 @@ English DoliDroid ChangeLog
 
 ***** ChangeLog for 3.0 *****
 
+3.0-b72
+- NEW Enable R8 shrinking, optimization and obfuscation for release builds
+- FIX Add targeted R8 rules for missing compile-time annotations
+
 3.0-b71
 - NEW Add Google OAuth login support via Chrome Custom Tabs and deep links
 - NEW Add launcher shortcuts for saved Dolibarr instances (up to 10)

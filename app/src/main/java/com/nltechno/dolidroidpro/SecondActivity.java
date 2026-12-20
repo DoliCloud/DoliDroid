@@ -394,7 +394,7 @@ public class SecondActivity extends Activity {
         // Insert the app version into the leading "DoliDroid" token of the user agent
         // suffix, so the Dolibarr server can show the Google login button only to app
         // versions supporting the OAuth handoff flow (Custom Tab + deep link). Old
-        // versions have no version token. Result: "DoliDroid/3.0.71 - Android front-end...".
+        // versions have no version token. Result: "DoliDroid/3.0.72 - Android front-end...".
         String appVersionName = "";
         try {
             appVersionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
