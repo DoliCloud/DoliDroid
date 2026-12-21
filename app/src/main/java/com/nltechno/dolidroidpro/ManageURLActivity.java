@@ -173,7 +173,7 @@ public class ManageURLActivity extends Activity {
 			{
 				PredefinedUrl tmppredefinedurl = MainActivity.listOfRootUrl.get(i);
 				String s = tmppredefinedurl.url;
-				Log.d(LOG_TAG, "Check for s="+s+" equal to savedDolRootUrl="+savedDolRootUrl);
+				Log.d(LOG_TAG, "Check for s=" + OAuthUrlUtils.toLogSafeUrl(s) + " equal to savedDolRootUrl=" + OAuthUrlUtils.toLogSafeUrl(savedDolRootUrl));
 				if (s.equals(savedDolRootUrl))	// Add new value into saved list
 				{
 					Log.d(LOG_TAG, "We found the savedDolRootUrl into the list of predefined URL, so we will show the button to remove it");

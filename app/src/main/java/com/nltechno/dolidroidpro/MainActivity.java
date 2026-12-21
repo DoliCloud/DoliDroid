@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
 import com.nltechno.utils.Utils;
 
@@ -71,6 +72,9 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 
 	private static final String LOG_TAG = "DoliDroidLogMainActivity";
 	public final static String FILENAME = "dolidroid_prefs";		// File will be into
+	public static final String EXTRA_INTERNAL_LAUNCH_NONCE = "com.nltechno.dolidroidpro.extra.INTERNAL_LAUNCH_NONCE";
+	private static final String INTERNAL_LAUNCH_PREFS = "internal_launch_prefs";
+	private static final String INTERNAL_LAUNCH_NONCE = "nonce";
 	private final static String HOME_URL = "";
 	public static List<PredefinedUrl> listOfRootUrl = null;
 	public static int nbOfEntries = 0;
@@ -197,7 +201,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 			// Read File Line By Line
 			while ((strLine = br.readLine()) != null) {
 				// Print the content on the console
-				Log.d(LOG_TAG, "Found entry " + nbOfEntries + " : " + strLine);
+				Log.d(LOG_TAG, "Found entry " + nbOfEntries + " : " + OAuthUrlUtils.toLogSafeUrl(strLine));
 				// Check if entry already present
 				int count = 0;
 				boolean entryfound = false;
@@ -270,7 +274,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 			texViewLink.setVisibility(View.INVISIBLE);
 
 			if (nbOfEntries == 1) {
-				Log.d(LOG_TAG, "Set selection to = "+homeUrlFirstFound);
+				Log.d(LOG_TAG, "Set selection to = " + OAuthUrlUtils.toLogSafeUrl(homeUrlFirstFound));
 				// Only one URL known, we autoselect it
 				//spinner_for_list_of_predefined_entries.setSelection(1, false);
 				homeUrlToSuggest=homeUrlFirstFound;
@@ -285,7 +289,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 		Bundle myManagedConfiguration = myManagedConfigurationMgr.getApplicationRestrictions();
 		if (myManagedConfiguration.containsKey("managedConfigurationDefaultURL") && myManagedConfiguration.getString("managedConfigurationDefaultURL") != null && !"".equals(myManagedConfiguration.getString("managedConfigurationDefaultURL"))) {
 			homeUrlToSuggest = myManagedConfiguration.getString("managedConfigurationDefaultURL");
-			Log.d(LOG_TAG, "A managed configuration was found with value: " + homeUrlToSuggest);
+			Log.d(LOG_TAG, "A managed configuration was found with value: " + OAuthUrlUtils.toLogSafeUrl(homeUrlToSuggest));
 		}
 
 		// Init url with hard coded value
@@ -365,7 +369,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 
         public void onTextChanged(CharSequence s, int start, int before, int count) {
     		Button startButton = findViewById(R.id.buttonStart);
-            Log.d(LOG_TAG, "onTextChanged s="+s);
+            Log.d(LOG_TAG, "onTextChanged length=" + s.length());
             if (s.equals("") || "http://".contains(s.toString().toLowerCase(Locale.ENGLISH)) || "https://".contains(s.toString().toLowerCase(Locale.ENGLISH))) {
 				startButton.setEnabled(false);
 				startButton.setClickable(false);
@@ -578,6 +582,19 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
     }
 
 	/**
+	 * Return the random value used to authenticate intents created by this app.
+	 */
+	public static String getInternalLaunchNonce(Context context) {
+		SharedPreferences prefs = context.getApplicationContext().getSharedPreferences(INTERNAL_LAUNCH_PREFS, Context.MODE_PRIVATE);
+		String nonce = prefs.getString(INTERNAL_LAUNCH_NONCE, null);
+		if (nonce == null) {
+			nonce = UUID.randomUUID().toString();
+			prefs.edit().putString(INTERNAL_LAUNCH_NONCE, nonce).commit();
+		}
+		return nonce;
+	}
+
+	/**
 	 * openDolUrl
 	 *
 	 * @param View	button
@@ -617,7 +634,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 			dolRootUrl = dolRootUrl.concat("/");
 		}
 
-		Log.d(LOG_TAG, "We clicked 'Start' with dolRootUrl=" + dolRootUrl+" dolRequestUrl=" + dolRequestUrl);
+		Log.d(LOG_TAG, "We clicked 'Start' with dolRootUrl=" + OAuthUrlUtils.toLogSafeUrl(dolRootUrl) + " dolRequestUrl=" + OAuthUrlUtils.toLogSafeUrl(dolRequestUrl));
 
 		FileOutputStream fos;
 		try
@@ -628,7 +645,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 			for (int i = 0; i < listOfRootUrl.size(); i++)
 			{
 				String s = listOfRootUrl.get(i).url+"\n";
-				Log.d(LOG_TAG, "write " + s);
+				Log.d(LOG_TAG, "write " + OAuthUrlUtils.toLogSafeUrl(s));
 				fos.write(s.getBytes());
 			}
 
@@ -646,7 +663,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 			if (! entryfound)	// Add new value into saved list
 			{
 				// Add entry into file on disk
-				Log.d(LOG_TAG, "write new value " + Utils.bytesToString(dolRootUrl.getBytes()));
+				Log.d(LOG_TAG, "write new value " + OAuthUrlUtils.toLogSafeUrl(dolRootUrl));
 				fos.write(dolRootUrl.getBytes());
 
 				// Add new entry into the array this.listOfRootUrl
@@ -666,6 +683,7 @@ public class MainActivity extends Activity implements OnItemSelectedListener {
 		Intent intent = new Intent(MainActivity.this, SecondActivity.class);
 		intent.putExtra("dolRootUrl", dolRootUrl);
 		intent.putExtra("dolRequestUrl", dolRequestUrl);
+		intent.putExtra(EXTRA_INTERNAL_LAUNCH_NONCE, getInternalLaunchNonce(getApplicationContext()));
 		Log.d(LOG_TAG, "startActivityForResult with requestCode="+REQUEST_WEBVIEW);
 		startActivityForResult(intent,REQUEST_WEBVIEW);
 	}

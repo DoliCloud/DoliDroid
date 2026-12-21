@@ -85,11 +85,11 @@ public class ManageURLAdapter extends ArrayAdapter<String> {
                         String s = MainActivity.listOfRootUrl.get(i).url;
                         if (! s.equals(savedDolRootUrl)) {
                             // Keep this value s
-                            Log.d(LOG_TAG, "write " + s);
+                            Log.d(LOG_TAG, "write " + OAuthUrlUtils.toLogSafeUrl(s));
                             fos.write((s+"\n").getBytes());
                         } else {
                             // We fount the entry to remove
-                            Log.d(LOG_TAG, "exclude entry " + s);
+                            Log.d(LOG_TAG, "exclude entry " + OAuthUrlUtils.toLogSafeUrl(s));
                             itoremove = i;
                         }
                     }

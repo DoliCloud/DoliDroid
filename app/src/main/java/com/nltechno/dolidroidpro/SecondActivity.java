@@ -27,6 +27,7 @@ import java.net.URL;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -108,11 +109,18 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 public class SecondActivity extends Activity {
 
 	private static final String LOG_TAG = "DoliDroidLogSecondActivity";
+	private static final String OAUTH_FLOW_PREFS = "oauth_flow_prefs";
+	private static final String OAUTH_FLOW_ROOT = "pendingRootUrl";
+	private static final String OAUTH_FLOW_CONFIG = "pendingConfigId";
+	private static final String OAUTH_FLOW_STATE = "pendingState";
+	private static final String OAUTH_FLOW_TIMESTAMP = "pendingTimestamp";
+	private static final long OAUTH_FLOW_TIMEOUT_MS = 10 * 60 * 1000L;
 	public static final String VERSION_RESOURCES = "22.0";
 
     boolean isInstalledFromPlayStore = true;
 
     private WebView myWebView;
+	private volatile String currentWebViewUrl;
 	WebViewClientDoliDroid myWebViewClientDoliDroid;
 	WebChromeClientDoliDroid myWebChromeClientDoliDroid;
 	WebBackForwardList mWebBackForwardList;
@@ -160,6 +168,10 @@ public class SecondActivity extends Activity {
     private String cacheForVirtualCard;
 
 	private String lastLoadUrl;
+	private String pendingOAuthHandoffUrl;
+	private String pendingOAuthHandoffRootUrl;
+	private boolean oauthHandoffStarted;
+	private boolean oauthHandoffConfirmationShowing;
     private boolean	isBookmarkOn=true;
 	private boolean	isMulticompanyOn=false;     // Not visible by default
     private boolean	isUploadFileOn=false;     // Not visible by default
@@ -269,39 +281,19 @@ public class SecondActivity extends Activity {
 
         Intent intent = getIntent();
 
-        // Handle OAuth handoff deep link (dolidroid://oauth/?handoff=...&url=...) when the
-        // activity is started fresh from the deep link (app was not running).
         Uri deepLinkData = intent.getData();
-        if (deepLinkData != null && "dolidroid".equals(deepLinkData.getScheme()) && "oauth".equals(deepLinkData.getHost())) {
-            String handoffToken = deepLinkData.getQueryParameter("handoff");
-            String handoffInstanceUrl = deepLinkData.getQueryParameter("url");
-            Log.d(LOG_TAG, "onCreate OAuth handoff deep link detected, handoff=" + (handoffToken != null ? "present" : "missing") + " url=" + handoffInstanceUrl);
-            if (handoffToken != null && handoffInstanceUrl != null) {
-                // On a cold start, the deep link URL has no HTTP basic credentials.
-                // We search the instance into the saved URLs (that may include user:pass@)
-                // to recover them and avoid asking the user to type them again.
-                String handoffHost = Uri.parse(handoffInstanceUrl).getHost();
-                int handoffPort = Uri.parse(handoffInstanceUrl).getPort();
-                try {
-                    BufferedReader br = new BufferedReader(new InputStreamReader(openFileInput(MainActivity.FILENAME)));
-                    String line;
-                    while ((line = br.readLine()) != null) {
-                        Uri savedUri = Uri.parse(line);
-                        if (handoffHost != null && handoffHost.equalsIgnoreCase(savedUri.getHost()) && handoffPort == savedUri.getPort()) {
-                            Log.d(LOG_TAG, "onCreate Found saved URL for handoff host " + handoffHost + ", using it to recover basic auth credentials");
-                            handoffInstanceUrl = line;
-                            break;
-                        }
-                    }
-                    br.close();
-                } catch (Exception e) {
-                    Log.d(LOG_TAG, "onCreate No saved URL found for handoff instance: " + e.getMessage());
-                }
-                if (!handoffInstanceUrl.endsWith("/")) {
-                    handoffInstanceUrl = handoffInstanceUrl + "/";
-                }
-                intent.putExtra("dolRootUrl", handoffInstanceUrl);
-                intent.putExtra("dolRequestUrl", handoffInstanceUrl + "core/oauth_handoff.php?handoff=" + handoffToken);
+        if (!isOAuthDeepLink(deepLinkData) && !isTrustedInternalIntent(intent)) {
+            rejectOAuthHandoff();
+            finish();
+            return;
+        }
+
+        // Validate a cold-start handoff before any URL from the deep link is trusted.
+        if (deepLinkData != null && "dolidroid".equals(deepLinkData.getScheme())) {
+            if (!isOAuthDeepLink(deepLinkData) || !prepareColdStartOAuthHandoff(intent, deepLinkData)) {
+                rejectOAuthHandoff();
+                finish();
+                return;
             }
         }
 
@@ -349,7 +341,7 @@ public class SecondActivity extends Activity {
                 if (credentials.length > 1) {
                     savedAuthpass = credentials[1];
                 }
-                Log.d(LOG_TAG, "onCreate Saving basic authentication found into URL authuser="+savedAuthuser+" authpass="+savedAuthpass);
+                Log.d(LOG_TAG, "onCreate Saving basic authentication found into URL authuser=hidden authpass=hidden");
             }
             else
             {
@@ -359,15 +351,11 @@ public class SecondActivity extends Activity {
             }
         }
         catch (MalformedURLException e) {
-            if (e.getMessage() == null) {
-                Log.w(LOG_TAG, "Malformed URL Exception");
-            } else {
-                Log.w(LOG_TAG, e.getMessage());
-            }
+            Log.w(LOG_TAG, "Malformed URL Exception");
         }
-        Log.d(LOG_TAG, "onCreate We have original root url = "+dolRootUrl);
-        Log.d(LOG_TAG, "onCreate => savedDolRootUrl=" + this.savedDolRootUrl + " - savedDolRootUrlRel=" + this.savedDolRootUrlRel + " - savedDolRootUrlWithSForced = " + this.savedDolRootUrlWithSForced);
-        Log.d(LOG_TAG, "onCreate => savedDolBasedUrl=" + this.savedDolBasedUrl + " - savedDolBasedUrlWithSForced=" + this.savedDolBasedUrlWithSForced);
+        Log.d(LOG_TAG, "onCreate We have original root url = " + OAuthUrlUtils.toLogSafeUrl(dolRootUrl));
+        Log.d(LOG_TAG, "onCreate => savedDolRootUrl=" + OAuthUrlUtils.toLogSafeUrl(this.savedDolRootUrl) + " - savedDolRootUrlRel=" + OAuthUrlUtils.toLogSafeUrl(this.savedDolRootUrlRel) + " - savedDolRootUrlWithSForced = " + OAuthUrlUtils.toLogSafeUrl(this.savedDolRootUrlWithSForced));
+        Log.d(LOG_TAG, "onCreate => savedDolBasedUrl=" + OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl) + " - savedDolBasedUrlWithSForced=" + OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrlWithSForced));
 
         String urlToGo;
         if (dolRequestUrl == null || (! dolRequestUrl.contains("?") && ! dolRequestUrl.contains(".php"))) {
@@ -379,7 +367,7 @@ public class SecondActivity extends Activity {
         }
 
         Log.d(LOG_TAG, "onCreate isDownloadManagerAvailable="+Utils.isDownloadManagerAvailable(this));
-        Log.d(LOG_TAG, "onCreate We are in onCreate and will load URL urlToGo=" + urlToGo);
+        Log.d(LOG_TAG, "onCreate We are in onCreate and will load URL urlToGo=" + OAuthUrlUtils.toLogSafeUrl(urlToGo));
 
         progress = findViewById(R.id.progressBar1);
         progress.setMax(100);
@@ -446,14 +434,13 @@ public class SecondActivity extends Activity {
         this.myWebChromeClientDoliDroid = new WebChromeClientDoliDroid();
         myWebView.setWebChromeClient(this.myWebChromeClientDoliDroid);
 
-        lastLoadUrl=urlToGo;
         if (hasSecureCookiesBlockingHttp()) {
             // Cookies must be removed before the first request, so we load the page only once it is done
             Log.w(LOG_TAG, "onCreate Secure cookies found for a http URL, we remove all cookies before loading the page");
             final String firstUrlToGo = urlToGo;
-            CookieManager.getInstance().removeAllCookies(value -> myWebView.loadUrl(firstUrlToGo));
+            CookieManager.getInstance().removeAllCookies(value -> loadInitialUrl(firstUrlToGo));
         } else {
-            myWebView.loadUrl(urlToGo);
+            loadInitialUrl(urlToGo);
         }
 
         // Add handler for the Swipe
@@ -484,7 +471,7 @@ public class SecondActivity extends Activity {
                     if (! urlToGo.contains("dol_optimize_smallscreen=")) urlToGo = urlToGo + (urlToGo.contains("?")?"&":"?") + "dol_optimize_smallscreen=1";
                     if (! urlToGo.contains("dol_no_mouse_hover=")) urlToGo = urlToGo + (urlToGo.contains("?")?"&":"?") + "dol_no_mouse_hover=1";
                     if (! urlToGo.contains("dol_use_jmobile=")) urlToGo = urlToGo + (urlToGo.contains("?")?"&":"?") + "dol_use_jmobile=1";
-                    Log.d(LOG_TAG, "LoadUrl after Swipe : Load url "+urlToGo);
+                    Log.d(LOG_TAG, "LoadUrl after Swipe : Load url "+OAuthUrlUtils.toLogSafeUrl(urlToGo));
 
                     // Disable the "swipe refresh" icon because we already have the progressBar called progress that is shown each time we load a page
                     swipe.setRefreshing(false);
@@ -494,6 +481,10 @@ public class SecondActivity extends Activity {
                 }
             }
         });
+
+        if (pendingOAuthHandoffUrl != null) {
+            showOAuthHandoffConfirmation(pendingOAuthHandoffRootUrl, pendingOAuthHandoffUrl);
+        }
     }
 
 	/**
@@ -870,7 +861,7 @@ public class SecondActivity extends Activity {
             tagToLogout = true;
             //myWebView = findViewById(R.id.webViewContent);
             urlToGo = this.savedDolRootUrl + "user/logout.php?noredirect=1&dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
-            Log.i(LOG_TAG, "LoadUrl after select Logout : " + urlToGo);
+            Log.i(LOG_TAG, "LoadUrl after select Logout : " + OAuthUrlUtils.toLogSafeUrl(urlToGo));
             lastLoadUrl = urlToGo;
 
             myWebView.loadUrl(urlToGo);
@@ -903,7 +894,7 @@ public class SecondActivity extends Activity {
         } else if (itemId == R.id.refresh) {
             //myWebView = findViewById(R.id.webViewContent);
             urlToGo = myWebView.getUrl();
-            Log.d(LOG_TAG, "urlToGo=" + urlToGo);
+            Log.d(LOG_TAG, "urlToGo=" + OAuthUrlUtils.toLogSafeUrl(urlToGo));
             if (urlToGo != null) {
                 if (urlToGo.startsWith("data:text") || urlToGo.startsWith("about:blank")) {
                     urlToGo = savedDolRootUrl;
@@ -919,7 +910,7 @@ public class SecondActivity extends Activity {
                     urlToGo = urlToGo + (urlToGo.contains("?") ? "&" : "?") + "dol_no_mouse_hover=1";
                 if (!urlToGo.contains("dol_use_jmobile="))
                     urlToGo = urlToGo + (urlToGo.contains("?") ? "&" : "?") + "dol_use_jmobile=1";
-                Log.d(LOG_TAG, "LoadUrl after select Refresh : Load url " + urlToGo);
+                Log.d(LOG_TAG, "LoadUrl after select Refresh : Load url " + OAuthUrlUtils.toLogSafeUrl(urlToGo));
                 lastLoadUrl = urlToGo;
                 myWebView.loadUrl(urlToGo);
             }
@@ -970,6 +961,196 @@ public class SecondActivity extends Activity {
         }
     }
 
+    private boolean isOAuthDeepLink(Uri data) {
+        return data != null && "dolidroid".equals(data.getScheme()) && "oauth".equals(data.getHost());
+    }
+
+    private boolean isTrustedInternalIntent(Intent intent) {
+        String expectedNonce = MainActivity.getInternalLaunchNonce(getApplicationContext());
+        String suppliedNonce = intent.getStringExtra(MainActivity.EXTRA_INTERNAL_LAUNCH_NONCE);
+        return suppliedNonce != null && MessageDigest.isEqual(
+                expectedNonce.getBytes(StandardCharsets.UTF_8), suppliedNonce.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private boolean prepareColdStartOAuthHandoff(Intent intent, Uri deepLinkData) {
+        String handoffToken = deepLinkData.getQueryParameter("handoff");
+        String handoffInstanceUrl = deepLinkData.getQueryParameter("url");
+        String handoffState = deepLinkData.getQueryParameter("state");
+        if (!OAuthUrlUtils.isValidHandoffToken(handoffToken) || handoffInstanceUrl == null
+                || !OAuthUrlUtils.isValidOAuthStateNonce(handoffState)) {
+            return false;
+        }
+        String configuredUrl = findConfiguredInstance(handoffInstanceUrl, handoffState);
+        if (configuredUrl == null) {
+            return false;
+        }
+        if (!configuredUrl.endsWith("/")) {
+            configuredUrl = configuredUrl + "/";
+        }
+        pendingOAuthHandoffRootUrl = configuredUrl;
+        pendingOAuthHandoffUrl = buildOAuthHandoffUrl(configuredUrl, handoffToken, handoffState);
+        intent.putExtra("dolRootUrl", configuredUrl);
+        // Load only the configured instance until the user confirms the handoff.
+        intent.putExtra("dolRequestUrl", configuredUrl);
+        return true;
+    }
+
+    private boolean prepareWarmStartOAuthHandoff(Uri deepLinkData) {
+        String handoffToken = deepLinkData.getQueryParameter("handoff");
+        String handoffInstanceUrl = deepLinkData.getQueryParameter("url");
+        String handoffState = deepLinkData.getQueryParameter("state");
+        if (!OAuthUrlUtils.isValidHandoffToken(handoffToken) || handoffInstanceUrl == null || this.savedDolRootUrl == null
+                || !OAuthUrlUtils.isValidOAuthStateNonce(handoffState)
+                || !OAuthUrlUtils.isSameInstance(this.savedDolRootUrl, handoffInstanceUrl)
+                || !hasPendingOAuthFlow(this.savedDolRootUrl, handoffState)) {
+            return false;
+        }
+        pendingOAuthHandoffRootUrl = this.savedDolRootUrl;
+        pendingOAuthHandoffUrl = buildOAuthHandoffUrl(this.savedDolRootUrl, handoffToken, handoffState);
+        return true;
+    }
+
+    private String findConfiguredInstance(String suppliedUrl, String handoffState) {
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(openFileInput(MainActivity.FILENAME)))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (OAuthUrlUtils.isSameInstance(line, suppliedUrl) && hasPendingOAuthFlow(line, handoffState)) {
+                    return line;
+                }
+            }
+        } catch (Exception e) {
+            Log.d(LOG_TAG, "No saved instance matches the OAuth handoff");
+        }
+        return null;
+    }
+
+    private boolean hasPendingOAuthFlow(String rootUrl, String suppliedState) {
+        SharedPreferences prefs = getApplicationContext().getSharedPreferences(OAUTH_FLOW_PREFS, Context.MODE_PRIVATE);
+        String pendingRootUrl = prefs.getString(OAUTH_FLOW_ROOT, null);
+        String pendingConfigId = prefs.getString(OAUTH_FLOW_CONFIG, null);
+        String pendingState = prefs.getString(OAUTH_FLOW_STATE, null);
+        String configId = OAuthUrlUtils.getConfigurationId(rootUrl);
+        long timestamp = prefs.getLong(OAUTH_FLOW_TIMESTAMP, 0);
+        long now = System.currentTimeMillis();
+        return pendingRootUrl != null && pendingConfigId != null && configId != null
+                && MessageDigest.isEqual(pendingConfigId.getBytes(StandardCharsets.UTF_8),
+                        configId.getBytes(StandardCharsets.UTF_8))
+                && OAuthUrlUtils.isValidOAuthStateNonce(pendingState)
+                && OAuthUrlUtils.isValidOAuthStateNonce(suppliedState)
+                && MessageDigest.isEqual(pendingState.getBytes(StandardCharsets.UTF_8),
+                        suppliedState.getBytes(StandardCharsets.UTF_8))
+                && timestamp > 0 && timestamp <= now
+                && now - timestamp <= OAUTH_FLOW_TIMEOUT_MS
+                && OAuthUrlUtils.isSameInstance(rootUrl, pendingRootUrl);
+    }
+
+    private void recordPendingOAuthFlow(String state) {
+        String rootUrl = OAuthUrlUtils.removeUserInfo(this.savedDolRootUrl);
+        String configId = OAuthUrlUtils.getConfigurationId(this.savedDolRootUrl);
+        if (rootUrl == null || configId == null || !OAuthUrlUtils.isValidOAuthStateNonce(state)) {
+            return;
+        }
+        getApplicationContext().getSharedPreferences(OAUTH_FLOW_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString(OAUTH_FLOW_ROOT, rootUrl)
+                .putString(OAUTH_FLOW_CONFIG, configId)
+                .putString(OAUTH_FLOW_STATE, state)
+                .putLong(OAUTH_FLOW_TIMESTAMP, System.currentTimeMillis())
+                .commit();
+    }
+
+    private void clearPendingOAuthFlow() {
+        getApplicationContext().getSharedPreferences(OAUTH_FLOW_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .remove(OAUTH_FLOW_ROOT)
+                .remove(OAUTH_FLOW_CONFIG)
+                .remove(OAUTH_FLOW_STATE)
+                .remove(OAUTH_FLOW_TIMESTAMP)
+                .commit();
+    }
+
+    private String buildOAuthHandoffUrl(String rootUrl, String handoffToken, String handoffState) {
+        return rootUrl + "core/oauth_handoff.php?handoff=" + Uri.encode(handoffToken)
+                + "&state=" + Uri.encode(handoffState);
+    }
+
+    private void rejectOAuthHandoff() {
+        Log.w(LOG_TAG, "OAuth handoff rejected");
+        Toast.makeText(activity, R.string.OAuthHandoffRejected, Toast.LENGTH_LONG).show();
+    }
+
+    private void showOAuthHandoffConfirmation(final String rootUrl, final String handoffUrl) {
+        if (oauthHandoffConfirmationShowing || myWebView == null) {
+            return;
+        }
+        oauthHandoffConfirmationShowing = true;
+        String displayUrl = OAuthUrlUtils.removeUserInfo(rootUrl);
+        AlertDialog dialog = new AlertDialog.Builder(activity)
+                .setTitle(R.string.OAuthHandoffTitle)
+                .setMessage(getString(R.string.OAuthHandoffConfirmation, displayUrl))
+                .setPositiveButton(R.string.Yes, (dialogInterface, which) -> completeOAuthHandoff(handoffUrl))
+                .setNegativeButton(R.string.No, (dialogInterface, which) -> cancelOAuthHandoff())
+                .create();
+        dialog.setOnCancelListener(dialogInterface -> cancelOAuthHandoff());
+        dialog.show();
+    }
+
+    private void completeOAuthHandoff(String handoffUrl) {
+        oauthHandoffConfirmationShowing = false;
+        oauthHandoffStarted = true;
+        clearPendingOAuthFlow();
+        clearOAuthDeepLinkFromIntent();
+        pendingOAuthHandoffUrl = null;
+        pendingOAuthHandoffRootUrl = null;
+        lastLoadUrl = handoffUrl;
+        myWebView.loadUrl(handoffUrl);
+    }
+
+    private void cancelOAuthHandoff() {
+        oauthHandoffConfirmationShowing = false;
+        oauthHandoffStarted = false;
+        clearPendingOAuthFlow();
+        clearOAuthDeepLinkFromIntent();
+        pendingOAuthHandoffUrl = null;
+        pendingOAuthHandoffRootUrl = null;
+    }
+
+    private void clearOAuthDeepLinkFromIntent() {
+        Intent currentIntent = getIntent();
+        if (currentIntent == null || !isOAuthDeepLink(currentIntent.getData())) {
+            return;
+        }
+        Intent sanitizedIntent = new Intent(currentIntent);
+        sanitizedIntent.setData(null);
+        sanitizedIntent.putExtra("dolRootUrl", this.savedDolRootUrl);
+        sanitizedIntent.putExtra("dolRequestUrl", this.savedDolRootUrl);
+        sanitizedIntent.putExtra(MainActivity.EXTRA_INTERNAL_LAUNCH_NONCE,
+                MainActivity.getInternalLaunchNonce(getApplicationContext()));
+        setIntent(sanitizedIntent);
+    }
+
+    private void loadInitialUrl(String urlToGo) {
+        if (oauthHandoffStarted) {
+            return;
+        }
+        lastLoadUrl = urlToGo;
+        myWebView.loadUrl(urlToGo);
+    }
+
+    private boolean isTrustedWebViewUrl(String url) {
+        return OAuthUrlUtils.isSameOrigin(url, this.savedDolRootUrl)
+                || OAuthUrlUtils.isSameOrigin(url, this.savedDolRootUrlWithSForced);
+    }
+
+    private boolean isGoogleOAuthUrl(String url) {
+        return OAuthUrlUtils.isSameOrigin(url, "https://accounts.google.com")
+                || OAuthUrlUtils.isSameOrigin(url, "https://accounts.youtube.com");
+    }
+
+    private boolean isCurrentWebViewOriginTrusted() {
+        return isTrustedWebViewUrl(currentWebViewUrl);
+    }
+
     /**
      * Open a URL into a Chrome Custom Tab.
      * Used for the Google OAuth login flow: Google policy requires the authorization
@@ -980,19 +1161,32 @@ public class SecondActivity extends Activity {
      * @param url The URL to open (typically an accounts.google.com OAuth URL)
      */
     private void openUrlInCustomTab(String url) {
-        Log.d(LOG_TAG, "openUrlInCustomTab url=" + url);
+        clearPendingOAuthFlow();
+        String urlToOpen = url;
+        if (OAuthUrlUtils.isGoogleOAuthAuthorizationUrl(url)) {
+            String state = OAuthUrlUtils.generateOAuthStateNonce();
+            urlToOpen = OAuthUrlUtils.addOAuthStateNonce(url, state);
+            if (urlToOpen == null) {
+                clearPendingOAuthFlow();
+                rejectOAuthHandoff();
+                return;
+            }
+            recordPendingOAuthFlow(state);
+        }
+        Log.d(LOG_TAG, "openUrlInCustomTab url=" + OAuthUrlUtils.toLogSafeUrl(urlToOpen));
         try {
             CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder();
             builder.setShowTitle(true);
             CustomTabsIntent customTabsIntent = builder.build();
-            customTabsIntent.launchUrl(this, Uri.parse(url));
+            customTabsIntent.launchUrl(this, Uri.parse(urlToOpen));
         } catch (Exception e) {
-            Log.e(LOG_TAG, "openUrlInCustomTab Failed to launch Custom Tab, fallback to default browser", e);
+            Log.e(LOG_TAG, "openUrlInCustomTab Failed to launch Custom Tab, fallback to default browser: " + e.getClass().getSimpleName());
             try {
-                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(urlToOpen));
                 startActivity(intent);
             } catch (Exception ex) {
-                Log.e(LOG_TAG, "openUrlInCustomTab Failed to open URL", ex);
+                clearPendingOAuthFlow();
+                Log.e(LOG_TAG, "openUrlInCustomTab Failed to open URL: " + ex.getClass().getSimpleName());
             }
         }
     }
@@ -1005,15 +1199,21 @@ public class SecondActivity extends Activity {
         super.onNewIntent(intent);
         Log.d(LOG_TAG, "onNewIntent called");
         Uri deepLinkData = intent.getData();
-        if (deepLinkData != null && "dolidroid".equals(deepLinkData.getScheme()) && "oauth".equals(deepLinkData.getHost())) {
-            String handoffToken = deepLinkData.getQueryParameter("handoff");
-            Log.d(LOG_TAG, "onNewIntent OAuth handoff deep link, handoff=" + (handoffToken != null ? "present" : "missing"));
-            if (handoffToken != null && this.savedDolRootUrl != null && myWebView != null) {
-                String handoffUrl = this.savedDolRootUrl + "core/oauth_handoff.php?handoff=" + handoffToken;
-                Log.d(LOG_TAG, "onNewIntent Loading OAuth handoff URL: " + handoffUrl);
-                lastLoadUrl = handoffUrl;
-                myWebView.loadUrl(handoffUrl);
+        if (!isOAuthDeepLink(deepLinkData) && !isTrustedInternalIntent(intent)) {
+            rejectOAuthHandoff();
+            return;
+        }
+        if (deepLinkData != null && "dolidroid".equals(deepLinkData.getScheme())) {
+            if (oauthHandoffConfirmationShowing) {
+                Log.w(LOG_TAG, "OAuth handoff ignored while confirmation is showing");
+                return;
             }
+            if (!isOAuthDeepLink(deepLinkData) || myWebView == null || !prepareWarmStartOAuthHandoff(deepLinkData)) {
+                rejectOAuthHandoff();
+                return;
+            }
+            setIntent(intent);
+            showOAuthHandoffConfirmation(pendingOAuthHandoffRootUrl, pendingOAuthHandoffUrl);
         }
     }
 
@@ -1066,7 +1266,7 @@ public class SecondActivity extends Activity {
         urlToGo = this.savedDolRootUrl+"core/get_menudiv.php?cache=600&dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
 
         // If not found into cache, call URL
-        Log.d(LOG_TAG, "We called codeForMenu after click on Menu : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+        Log.d(LOG_TAG, "We called codeForMenu after click on Menu : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGo));
         //myWebView = findViewById(R.id.webViewContent);
 
         /*
@@ -1101,7 +1301,7 @@ public class SecondActivity extends Activity {
         urlToGo = this.savedDolRootUrl+"core/search_page.php?cache=600&dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
 
         // If not found into cache, call URL
-        Log.d(LOG_TAG, "We called codeForQuickAccess after click on Search : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+        Log.d(LOG_TAG, "We called codeForQuickAccess after click on Search : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGo));
         //myWebView = findViewById(R.id.webViewContent);
 
         /*
@@ -1110,7 +1310,7 @@ public class SecondActivity extends Activity {
             if (this.cacheForQuickAccess != null && this.cacheForQuickAccess.length() > 0)
             {
                 String historyUrl = urlToGo;
-                Log.d(LOG_TAG, "Got content from app cache this.cacheForQuickAccess savedDolBasedUrl="+this.savedDolBasedUrl+" historyUrl="+historyUrl);
+                Log.d(LOG_TAG, "Got content from app cache this.cacheForQuickAccess savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" historyUrl="+OAuthUrlUtils.toLogSafeUrl(historyUrl));
                 //altHistoryStack.add("quickaccess");   // TODO Do not add same history url twice
                 nextAltHistoryStack="quickaccess";
                 myWebView.loadDataWithBaseURL(this.savedDolBasedUrl, this.cacheForQuickAccess, "text/html", "UTF-8", historyUrl);
@@ -1139,7 +1339,7 @@ public class SecondActivity extends Activity {
         urlToGo = this.savedDolRootUrl+"core/upload_page.php?cache=600&dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
 
         // If not found into cache, call URL
-        Log.d(LOG_TAG, "We called codeForUploadFile after click on Uploadfile : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+        Log.d(LOG_TAG, "We called codeForUploadFile after click on Uploadfile : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGo));
 
         //myWebView = findViewById(R.id.webViewContent);
         myWebView.loadUrl(urlToGo);
@@ -1158,7 +1358,7 @@ public class SecondActivity extends Activity {
 
         urlToGo = this.savedDolRootUrl+"ai/assistant/index.php?dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
 
-        Log.d(LOG_TAG, "We called codeForAiAssistant after click on AI assistant : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+        Log.d(LOG_TAG, "We called codeForAiAssistant after click on AI assistant : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGo));
 
         myWebView.loadUrl(urlToGo);
 
@@ -1179,7 +1379,7 @@ public class SecondActivity extends Activity {
         // Get the url of the current page, so the bookmark creation page can preset the url to bookmark
         String currentUrl = myWebView.getUrl();
         if (currentUrl == null || currentUrl.contains("core/bookmarks_page.php")) {
-            Log.d(LOG_TAG, "We called codeForBookmarks after click on Bookmarks : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+            Log.d(LOG_TAG, "We called codeForBookmarks after click on Bookmarks : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGo));
             myWebView.loadUrl(urlToGo);
             return true;
         }
@@ -1236,7 +1436,7 @@ public class SecondActivity extends Activity {
                     }
                 }
 
-                Log.d(LOG_TAG, "We called codeForBookmarks after click on Bookmarks : savedDolBasedUrl="+savedDolBasedUrl+" urlToGo="+urlToGoFinal);
+                Log.d(LOG_TAG, "We called codeForBookmarks after click on Bookmarks : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGoFinal));
                 myWebView.loadUrl(urlToGoFinal);
             }
         });
@@ -1276,7 +1476,7 @@ public class SecondActivity extends Activity {
         urlToGo = this.savedDolRootUrl+"user/card.php?dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
 
         // If not found into cache, call URL
-        Log.d(LOG_TAG, "We called codeForUserCard after click on User Card : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+        Log.d(LOG_TAG, "We called codeForUserCard after click on User Card : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGo));
         //myWebView = findViewById(R.id.webViewContent);
 
         /*
@@ -1313,7 +1513,7 @@ public class SecondActivity extends Activity {
         urlToGo = this.savedDolRootUrl+"user/virtualcard.php?cache=600&dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
 
         // If not found into cache, call URL
-        Log.d(LOG_TAG, "We called codeForVirtualCard after click on Virtual Card : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+        Log.d(LOG_TAG, "We called codeForVirtualCard after click on Virtual Card : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGo));
         //myWebView = findViewById(R.id.webViewContent);
 
         /*
@@ -1351,7 +1551,7 @@ public class SecondActivity extends Activity {
         urlToGo = this.savedDolRootUrl+"core/multicompany_page.php?dol_hide_topmenu=1&dol_hide_leftmenu=1&dol_optimize_smallscreen=1&dol_no_mouse_hover=1&dol_use_jmobile=1";
 
         // If not found into cache, call URL
-        Log.d(LOG_TAG, "We called codeForMultiCompany after click on Multicompany : savedDolBasedUrl="+this.savedDolBasedUrl+" urlToGo="+urlToGo);
+        Log.d(LOG_TAG, "We called codeForMultiCompany after click on Multicompany : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" urlToGo="+OAuthUrlUtils.toLogSafeUrl(urlToGo));
         //myWebView = findViewById(R.id.webViewContent);
 
         // Clear also cache (we will need different content if we use different entities)
@@ -1413,7 +1613,7 @@ public class SecondActivity extends Activity {
         String currentUrl = myWebView.getUrl();
 
         // If not found into cache, call URL
-        Log.d(LOG_TAG, "We called codeForCopyUrl after click on copyUrl : savedDolBasedUrl="+this.savedDolBasedUrl+" currentUrl="+currentUrl);
+        Log.d(LOG_TAG, "We called codeForCopyUrl after click on copyUrl : savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(this.savedDolBasedUrl)+" currentUrl="+OAuthUrlUtils.toLogSafeUrl(currentUrl));
         //myWebView = findViewById(R.id.webViewContent);
 
         // Set currentUrl
@@ -1462,8 +1662,8 @@ public class SecondActivity extends Activity {
             previousUrl = mWebBackForwardList.getItemAtIndex(indextoget).getUrl();
         }
 
-        Log.d(LOG_TAG, "We called codeForBack. canGoBack="+b+", indextoget="+indextoget+" currentUrl="+currentUrl+", previousUrl="+previousUrl);
-        Log.d(LOG_TAG, "savedDolRootUrl="+savedDolRootUrl+", savedDolBasedUrl="+savedDolBasedUrl);
+        Log.d(LOG_TAG, "We called codeForBack. canGoBack="+b+", indextoget="+indextoget+" currentUrl="+OAuthUrlUtils.toLogSafeUrl(currentUrl)+", previousUrl="+OAuthUrlUtils.toLogSafeUrl(previousUrl));
+        Log.d(LOG_TAG, "savedDolRootUrl="+OAuthUrlUtils.toLogSafeUrl(savedDolRootUrl)+", savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(savedDolBasedUrl));
 
         if (indextoget <= 1 && ("".equals(previousUrl) || previousUrl.startsWith(savedDolRootUrl + "index.php"))) {
             // For an unknown reason, if we access home page passing by the login page, reaching the index.php page after, when we make a go page
@@ -1494,7 +1694,7 @@ public class SecondActivity extends Activity {
                 nextAltHistoryStack="";
             }
 
-            Log.d(LOG_TAG, "We clear nextAltHistoryStackBis and make the goBack to "+previousUrl);
+            Log.d(LOG_TAG, "We clear nextAltHistoryStackBis and make the goBack to "+OAuthUrlUtils.toLogSafeUrl(previousUrl));
             nextAltHistoryStackBis = "";
             myWebView.goBack(); // This will call shouldInterceptRequest
         } else {
@@ -1581,7 +1781,7 @@ public class SecondActivity extends Activity {
 
     public boolean putDownloadInQueue(String query, String url, String listOfCookies)
     {
-        Log.d(LOG_TAG, "putDownloadInQueue url to download = " + url);
+        Log.d(LOG_TAG, "putDownloadInQueue url to download = " + OAuthUrlUtils.toLogSafeUrl(url));
 
         /*
         if (!url.startsWith("https")) {
@@ -1714,7 +1914,6 @@ public class SecondActivity extends Activity {
 		        "         if (field.type != 'submit' && field.type != 'reset' && field.type != 'button')" +
 		        "             data += '&' + field.name + '=' + field.value;" +
 		        "    }" +
-                "    console.log('Injected js code run: We have set a js variable data to '+data);" +
                 "    console.log('Now we execute Java code functionJavaCalledByJsProcessFormSubmit(data)');" +
 		        "    if (window.HTMLOUT) { window.HTMLOUT.functionJavaCalledByJsProcessFormSubmit(data); } else { console.error('HTMLOUT handler not valid'); } " +
                 "    console.log('Injected js code finished');" +
@@ -1746,8 +1945,9 @@ public class SecondActivity extends Activity {
 		@Override
 		public void onPageStarted(WebView view, String url, Bitmap favicon)
 		{
+			currentWebViewUrl = url;
 		    try {
-                Log.d(LOG_TAG, "onPageStarted url=" + url + " originalUrl=" + view.getOriginalUrl() + " view.getUrl=" + view.getUrl() + " savedDolBasedUrl=" + savedDolBasedUrl);
+                Log.d(LOG_TAG, "onPageStarted url=" + OAuthUrlUtils.toLogSafeUrl(url) + " originalUrl=" + OAuthUrlUtils.toLogSafeUrl(view.getOriginalUrl()) + " view.getUrl=" + OAuthUrlUtils.toLogSafeUrl(view.getUrl()) + " savedDolBasedUrl=" + OAuthUrlUtils.toLogSafeUrl(savedDolBasedUrl));
                 String urltotest = view.getOriginalUrl();
                 if (urltotest == null) {
                     urltotest = view.getUrl();
@@ -1842,7 +2042,7 @@ public class SecondActivity extends Activity {
 				fileName=null;
 			}
 
-            Log.v(LOG_TAG, "shouldInterceptRequest url="+url+", host="+host+", fileName="+fileName+", savedDolBasedUrl="+savedDolBasedUrl);
+            Log.v(LOG_TAG, "shouldInterceptRequest url="+OAuthUrlUtils.toLogSafeUrl(url)+", host="+host+", fileName="+fileName+", savedDolBasedUrl="+OAuthUrlUtils.toLogSafeUrl(savedDolBasedUrl));
 
             boolean isADownload = false;
             if ((url != null && (url.endsWith(".pdf") || url.endsWith(".odt") || url.endsWith(".ods")) && ! url.contains("action=") && ! url.contains("section=")) 	// Old way to detect a download (we do not make a download of link to delete or print or presend a file)
@@ -1858,7 +2058,7 @@ public class SecondActivity extends Activity {
 				//Toast.makeText(activity, R.string.AlertDownloadBadHTTPS, Toast.LENGTH_LONG).show();
 			}
 
-			if (fileName != null && url.startsWith(savedDolBasedUrl)) {
+			if (fileName != null && isTrustedWebViewUrl(url) && url.startsWith(savedDolBasedUrl)) {
 				if (prefAlwaysUseLocalResources) {
 					try {
 						// Use embedded images even when the server version differs.
@@ -1909,7 +2109,7 @@ public class SecondActivity extends Activity {
                 // Can't make interaction here
                 //Toast.makeText(activity, R.string.AlertDownloadBadHTTPS, Toast.LENGTH_LONG).show();
             } else {
-                Log.v(LOG_TAG, "shouldInterceptRequest "+url+" is not a download link");
+                Log.v(LOG_TAG, "shouldInterceptRequest "+OAuthUrlUtils.toLogSafeUrl(url)+" is not a download link");
             }
 
             return super.shouldInterceptRequest(view, wrr);
@@ -1930,8 +2130,8 @@ public class SecondActivity extends Activity {
                 url = request.getUrl().toString();
             }
 
-            Log.d(LOG_TAG, "shouldOverrideUrlLoading url=" + url + " originalUrl=" + view.getOriginalUrl());
-            Log.d(LOG_TAG, "shouldOverrideUrlLoading savedDolRootUrl=" + savedDolRootUrl + " savedDolRootUrlWithSForced = " + savedDolRootUrlWithSForced + " savedDolBasedUrl=" + savedDolBasedUrl);
+            Log.d(LOG_TAG, "shouldOverrideUrlLoading url=" + OAuthUrlUtils.toLogSafeUrl(url) + " originalUrl=" + OAuthUrlUtils.toLogSafeUrl(view.getOriginalUrl()));
+            Log.d(LOG_TAG, "shouldOverrideUrlLoading savedDolRootUrl=" + OAuthUrlUtils.toLogSafeUrl(savedDolRootUrl) + " savedDolRootUrlWithSForced = " + OAuthUrlUtils.toLogSafeUrl(savedDolRootUrlWithSForced) + " savedDolBasedUrl=" + OAuthUrlUtils.toLogSafeUrl(savedDolBasedUrl));
 
             //if (url != null) {
             //    String urlWithoutBasicAuth = url.replaceAll("://[^:]+:[^:]+@", "://");
@@ -1941,7 +2141,7 @@ public class SecondActivity extends Activity {
             // TODO Optimize performance by disabling loading of some url (ie: some jquery plugins)
 
             if (url != null && url.startsWith("tel:")) {  // Intercept phone urls
-                Log.d(LOG_TAG, "Launch dialer : " + url);
+                Log.d(LOG_TAG, "Launch dialer : " + OAuthUrlUtils.toLogSafeUrl(url));
                 Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse(url));
                 try {
                     startActivity(intent);
@@ -1950,12 +2150,12 @@ public class SecondActivity extends Activity {
                 }
                 return true;
             } else if (url != null && url.startsWith("geo:")) {  // Intercept geoloc url (map)
-                Log.d(LOG_TAG, "Launch geo : " + url);
+                Log.d(LOG_TAG, "Launch geo : " + OAuthUrlUtils.toLogSafeUrl(url));
                 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                 startActivity(intent);
                 return true;
             } else if (url != null && url.startsWith("mailto:")) {  // Intercept mailto urls
-                Log.d(LOG_TAG, "Launch mailto : " + url);
+                Log.d(LOG_TAG, "Launch mailto : " + OAuthUrlUtils.toLogSafeUrl(url));
                 try {
                     String theEmail = "", theEmailCC = "", theEmailBCC = "", theSubject = "", theBody = "";
                     Boolean hasEmail = true, hasEmailCC = url.contains("&cc="), hasEmailBCC = url.contains("&bcc="), hasSubject = url.contains("&subject="), hasBody = url.contains("&body=");
@@ -2030,24 +2230,24 @@ public class SecondActivity extends Activity {
                     // Nothing done
                 }
                 return true;
-            } else if (url != null && (url.startsWith("https://accounts.google.com/") || url.startsWith("https://accounts.youtube.com/"))) {
+            } else if (url != null && isGoogleOAuthUrl(url)) {
                 // Google OAuth login flow: open in a Chrome Custom Tab (system browser).
                 // Google policy forbids OAuth authorization inside an embedded WebView.
                 // The Dolibarr server will redirect back to the app via the dolidroid://oauth
                 // deep link with a one-time token once the OAuth flow is complete.
-                Log.d(LOG_TAG, "Google OAuth URL detected, opening in Custom Tab : " + url);
+                Log.d(LOG_TAG, "Google OAuth URL detected, opening in Custom Tab : " + OAuthUrlUtils.toLogSafeUrl(url));
                 openUrlInCustomTab(url);
                 return true;
-            } else if (! url.startsWith(savedDolBasedUrl) && ! url.startsWith(savedDolBasedUrlWithSForced)
-                    && ! url.startsWith(savedDolBasedUrlWithoutUserInfo) && ! url.startsWith(savedDolBasedUrlWithoutUserInfoWithSForced)
-            )
-            {	// This is an external url
-                Log.d(LOG_TAG, "Launch external url in the default browser : " + url);
-                try {
-                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                    startActivity(intent);
-                } catch (Exception ex) {
-                    // Nothing done
+            } else if (url == null || !isTrustedWebViewUrl(url)) {
+                // This is an external url
+                if (url != null) {
+                    Log.d(LOG_TAG, "Launch external url in the default browser : " + OAuthUrlUtils.toLogSafeUrl(url));
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                        startActivity(intent);
+                    } catch (Exception ex) {
+                        // Nothing done
+                    }
                 }
                 return true;
             }
@@ -2128,7 +2328,7 @@ public class SecondActivity extends Activity {
                         // so we continue to try the putDownloadInQueue, we should be allowed on Download
                     }
 
-					Log.d(LOG_TAG, "shouldOverrideUrlLoading Cal putDownloadInQueue for url to download = " + url);
+					Log.d(LOG_TAG, "shouldOverrideUrlLoading Cal putDownloadInQueue for url to download = " + OAuthUrlUtils.toLogSafeUrl(url));
 
 					putDownloadInQueue(query, url, listOfCookies);
 
@@ -2192,7 +2392,7 @@ public class SecondActivity extends Activity {
 		@Override
 		public void onLoadResource(WebView view, String url)
 		{
-			Log.v(LOG_TAG, "onLoadResource url="+url+" originalUrl="+view.getOriginalUrl());
+			Log.v(LOG_TAG, "onLoadResource url="+OAuthUrlUtils.toLogSafeUrl(url)+" originalUrl="+OAuthUrlUtils.toLogSafeUrl(view.getOriginalUrl()));
 			//super.onLoadResource(view, url);
 		}
 
@@ -2221,7 +2421,7 @@ public class SecondActivity extends Activity {
 			boolean b = myWebView.canGoBack();
             WebBackForwardList mWebBackForwardList;
 
-            Log.d(LOG_TAG, "onPageFinished Begin url="+url+" canGoBack="+b);
+            Log.d(LOG_TAG, "onPageFinished Begin url="+OAuthUrlUtils.toLogSafeUrl(url)+" canGoBack="+b);
 
 		    if (tagToShowInterruptMessage.length() > 0 && tagToShowInterruptCounter > 0)	//onConsoleMessage is increased by onConsoleMessage function (javascript error)
 			{
@@ -2258,6 +2458,7 @@ public class SecondActivity extends Activity {
 
 				if (this.webViewtitle != null)
 				{
+					boolean isCurrentPageTrusted = isTrustedWebViewUrl(url) && isCurrentWebViewOriginTrusted();
                     Matcher m = patternLoginHomePageForVersion.matcher(this.webViewtitle);
                     boolean foundVersion = m.find();
                     boolean foundAi = patternLoginHomePageForAi.matcher(this.webViewtitle).find();
@@ -2275,7 +2476,7 @@ public class SecondActivity extends Activity {
                         {
                             lastVersionFound = m.group(1) + ", " + m.group(2) + ", " + m.group(3);
                             lastVersionFoundForAsset = m.group(1) + "." + m.group(2);
-                            Log.i(LOG_TAG, "onPageFinished Page title=" + this.webViewtitle + " - url=" + url + " - Found login or home page + version: " + lastVersionFound + " - Suggest to use asset: " + lastVersionFoundForAsset);
+                            Log.i(LOG_TAG, "onPageFinished Page title=" + this.webViewtitle + " - url=" + OAuthUrlUtils.toLogSafeUrl(url) + " - Found login or home page + version: " + lastVersionFound + " - Suggest to use asset: " + lastVersionFoundForAsset);
 
                             // Enable or disable menu entry for Bookmarks (available from Dolibarr v15)
                             try {
@@ -2350,7 +2551,7 @@ public class SecondActivity extends Activity {
                     // If title match pattern, this is a special page (login page or home page)
                     // patternLoginPage = Login Doli[a-zA-Z]+ (\d+)\.(\d+)\.([^\s]+)    for Dolibarr <= 3.6
                     // @ (?:Doli[a-zA-Z]+ |)(\d+)\.(\d+)\.([^\s]+)                      for Dolibarr > 3.7
-                    if (patternLoginPage.matcher(this.webViewtitle).find() || patternLoginPage2.matcher(this.webViewtitle).find()) {
+                    if ((patternLoginPage.matcher(this.webViewtitle).find() || patternLoginPage2.matcher(this.webViewtitle).find()) && isCurrentPageTrusted) {
                         // This is login page, so we will read file "secret_shared_prefs" and inject result.
 				    	if (url.equals(savedDolRootUrl)) {
 							Log.w(LOG_TAG, "onPageFinished We ignore page since url is not a special page (not /index.php, not /mypage.php, ...)");
@@ -2405,7 +2606,7 @@ public class SecondActivity extends Activity {
 
                                         if ((username != null && !username.isEmpty()) || (password != null && !password.isEmpty())) {
                                             tagToOverwriteLoginPass = false;  // So we autofill form only the first time.
-                                            Log.d(LOG_TAG, "onPageFinished Prepare js to autofill login form with username=" + username + " password=" + password.replaceAll(".", "*"));
+                                            Log.d(LOG_TAG, "onPageFinished Prepare js to autofill login form");
                                             //Log.d(LOG_TAG, "onPageFinished Prepare js to autofill login form with username="+username+" password="+password);
 
                                             // This call inject JavaScript into the page which just finished loading.
@@ -2445,7 +2646,9 @@ public class SecondActivity extends Activity {
                         Log.d(LOG_TAG, "onPageFinished tagLastLoginPassToSavedLoginPass="+tagLastLoginPassToSavedLoginPass);
 
 				    	//Log.d(LOG_TAG, "Title of page is: "+myWebView.getTitle()+" - Login tag or Version not found");
-				    	if (tagLastLoginPassToSavedLoginPass) {
+					if (tagLastLoginPassToSavedLoginPass && !isCurrentPageTrusted) {
+						tagLastLoginPassToSavedLoginPass = false;
+					} else if (tagLastLoginPassToSavedLoginPass) {
 				    		Log.i(LOG_TAG, "onPageFinished We have just received a page that is not Login page after submitting login form.");
 				    		tagLastLoginPassToSavedLoginPass=false;
 
@@ -2474,9 +2677,9 @@ public class SecondActivity extends Activity {
                                     if ((username != null && !username.isEmpty()) || (password != null && !password.isEmpty())) {
                                         // Save username and password.
                                         SharedPreferences.Editor editor = sharedPrefsEncrypted.edit();
-                                        Log.d(LOG_TAG, "onPageFinished Save " + savedDolRootUrl + "-username=" + username);
+                                        Log.d(LOG_TAG, "onPageFinished Save credentials for " + OAuthUrlUtils.toLogSafeUrl(savedDolRootUrl));
                                         editor.putString(savedDolRootUrl + "-username", username);
-                                        Log.d(LOG_TAG, "onPageFinished Save " + savedDolRootUrl + "-password=" + password);
+                                        Log.d(LOG_TAG, "onPageFinished Save password for " + OAuthUrlUtils.toLogSafeUrl(savedDolRootUrl));
                                         editor.putString(savedDolRootUrl + "-password", password);
                                         editor.apply();
                                     }
@@ -2564,7 +2767,7 @@ public class SecondActivity extends Activity {
 				}
 
 				if (url.contains("data:text/html"))	{
-					Log.d(LOG_TAG, "onPageFinished We finished to load a page with a bad history "+url);
+					Log.d(LOG_TAG, "onPageFinished We finished to load a page with a bad history " + OAuthUrlUtils.toLogSafeUrl(url));
 					// If we go from a back, nextAltHistoryStack is ""
 					//nextAltHistoryStackBis=(("".equals(nextAltHistoryStack) && url.contains("data:text/html"))?"menu":nextAltHistoryStack);
 					nextAltHistoryStackBis=nextAltHistoryStack;
@@ -2633,7 +2836,7 @@ public class SecondActivity extends Activity {
             if (counthttpauth == 2)
             {
                 //Log.d(LOG_TAG, "We try to proceed with info from URL username="+savedAuthuser+" password="+savedAuthpass);
-                Log.d(LOG_TAG, "We try to proceed with info from URL username="+savedAuthuser+" password=hidden");
+                Log.d(LOG_TAG, "We try to proceed with basic authentication credentials");
                 handler.proceed(savedAuthuser, savedAuthpass);
             }
 	    	//webview.setHttpAuthUsernamePassword(host, realm, username, password);
@@ -2648,7 +2851,7 @@ public class SecondActivity extends Activity {
          */
         @Override
         public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
-            Log.w(LOG_TAG, "onReceivedHttpError code: " + errorResponse.getStatusCode() + " on URL " + request.getUrl() + ": " + errorResponse.getReasonPhrase());
+            Log.w(LOG_TAG, "onReceivedHttpError code: " + errorResponse.getStatusCode() + " on URL " + OAuthUrlUtils.toLogSafeUrl(String.valueOf(request.getUrl())) + ": " + errorResponse.getReasonPhrase());
             super.onReceivedHttpError(view, request, errorResponse);
 
             /*
@@ -2669,7 +2872,7 @@ public class SecondActivity extends Activity {
 		@Override
         public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error)
 		{
-		    Log.e(LOG_TAG, "onReceivedError code: " + error.getErrorCode() + " on URL " + request.getUrl() + ": " + error.getDescription());
+		    Log.e(LOG_TAG, "onReceivedError code: " + error.getErrorCode() + " on URL " + OAuthUrlUtils.toLogSafeUrl(String.valueOf(request.getUrl())) + ": " + error.getDescription());
             super.onReceivedError(view, request, error);
 
             if ("net::ERR_ACCESS_DENIED".contentEquals(error.getDescription())) {
@@ -2734,7 +2937,7 @@ public class SecondActivity extends Activity {
 		    CookieManager cookie_manager = CookieManager.getInstance();
 
 		    String cookie_string = cookie_manager.getCookie(savedDolRootUrl);
-		    Log.v(LOG_TAG, "cookie_string (path " + savedDolRootUrl + ") = " + cookie_string);
+		    Log.v(LOG_TAG, "Read session cookies");
 
 		    return cookie_string;
 		}
@@ -2752,9 +2955,6 @@ public class SecondActivity extends Activity {
 		    //cookie_manager.removeSessionCookie();
             cookie_manager.removeSessionCookies(null);
             //CookieSyncManager.getInstance().sync();	// No more required with API 21
-
-		    String cookie_string = cookie_manager.getCookie(savedDolRootUrl);
-		    Log.v(LOG_TAG, "cookie_string (path " + savedDolRootUrl + ") = " + cookie_string);
 		}
 	}
 
@@ -2767,7 +2967,7 @@ public class SecondActivity extends Activity {
 		@Override
 		public boolean onJsAlert(WebView view, String url, String message, final android.webkit.JsResult result)
 		{
-			Log.d(LOG_TAG, message);
+			Log.d(LOG_TAG, "onJsAlert");
 			//Toast.makeText(context, message, 3000).show();
 			return true;
 		}
@@ -2780,28 +2980,19 @@ public class SecondActivity extends Activity {
 		@Override
 		public boolean onConsoleMessage(ConsoleMessage cm)
 		{
-            if (cm != null && (cm.messageLevel() == ConsoleMessage.MessageLevel.TIP || cm.messageLevel() == ConsoleMessage.MessageLevel.LOG))	{
-                Log.v(LOG_TAG, "onConsoleMessage "+cm.message() + " -- From line " + cm.lineNumber() + " of " + cm.sourceId());
-            } else if (cm != null && cm.messageLevel() == ConsoleMessage.MessageLevel.DEBUG) {
-                Log.d(LOG_TAG, "onConsoleMessage "+cm.message() + " -- From line " + cm.lineNumber() + " of " + cm.sourceId());
-            } else if (cm != null && cm.messageLevel() == ConsoleMessage.MessageLevel.WARNING) {
-                Log.w(LOG_TAG, "onConsoleMessage "+cm.message() + " -- From line " + cm.lineNumber() + " of " + cm.sourceId());
-            } else if (cm != null && cm.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
-                Log.e(LOG_TAG, "onConsoleMessage "+cm.message() + " -- From line " + cm.lineNumber() + " of " + cm.sourceId());
-                // I don't know why we get this error with DoliDroid on website ACE edit page. ACE seems to work correctly and we
-                // don't have error on full browser mode. So i discard alert on this error message.
-                if (cm.message() != null && !cm.message().contains("Failed to execute 'importScripts' on 'WorkerGlobalScope'")) {
-                    tagToShowMessage = "Javascript error detected on page url = " + lastLoadUrl + " -- " + cm.message() + " -- From line " + cm.lineNumber() + " of " + cm.sourceId();
-                    tagToShowCounter++;
-                }
-                return true;
-            } else if (cm != null) {
-                Log.e(LOG_TAG, "onConsoleMessage "+cm.message() + " -- From line " + cm.lineNumber() + " of " + cm.sourceId());
-            } else {
-                Log.e(LOG_TAG, "onConsoleMessage cm=null");
-            }
-
-			return false;
+			if (cm == null) {
+				Log.e(LOG_TAG, "onConsoleMessage cm=null");
+				return true;
+			}
+			Log.d(LOG_TAG, "onConsoleMessage level=" + cm.messageLevel() + " line=" + cm.lineNumber());
+			if (cm.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+				// Keep the existing user notification without writing page-controlled text to logcat.
+				if (cm.message() != null && !cm.message().contains("Failed to execute 'importScripts' on 'WorkerGlobalScope'")) {
+					tagToShowMessage = "Javascript error detected on page url = " + OAuthUrlUtils.toLogSafeUrl(lastLoadUrl) + " -- " + cm.message() + " -- From line " + cm.lineNumber();
+					tagToShowCounter++;
+				}
+			}
+			return true;
 		}
 
 		/**
@@ -3094,7 +3285,11 @@ public class SecondActivity extends Activity {
         @JavascriptInterface
         public void functionJavaCalledByJsProcessFormSubmit(String data)
         {
-            Log.i(LOG_TAG, "functionJavaCalledByJsProcessFormSubmit execution of code injected by jsInjectCodeForSetForm with data="+data);
+            if (!isCurrentWebViewOriginTrusted()) {
+                Log.w(LOG_TAG, "functionJavaCalledByJsProcessFormSubmit ignored from an untrusted origin");
+                return;
+            }
+            Log.i(LOG_TAG, "functionJavaCalledByJsProcessFormSubmit execution of code injected by jsInjectCodeForSetForm with data=hidden");
             String[] tmpdata = data.split("&");
 
             // Save the username and password into temporary var lastsubmit-username and lastsubmit-password
@@ -3124,11 +3319,7 @@ public class SecondActivity extends Activity {
                         String val = keyval[1];
                         if ("username".equals(key) || "password".equals(key)) {
                             tagLastLoginPassToSavedLoginPass = true;
-                            if ("username".equals(key)) {
-                                Log.d(LOG_TAG, "functionJavaCalledByJsProcessFormSubmit save lastsubmit-" + key + "=" + val);
-                            } else {
-                                Log.d(LOG_TAG, "functionJavaCalledByJsProcessFormSubmit save lastsubmit-" + key + "=hidden");
-                            }
+                            Log.d(LOG_TAG, "functionJavaCalledByJsProcessFormSubmit save lastsubmit-" + key + "=hidden");
                             editor.putString("lastsubmit-" + key, val);
                         }
                     }

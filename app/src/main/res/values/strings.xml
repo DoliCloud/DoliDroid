@@ -115,4 +115,9 @@
     <string name="defaultURL">Default URL</string>
     <string name="defaultURLDesc">The default URL to connect to, suggested on the first screen.\nUsing another URL remains possible.</string>
 
+    <!-- OAuth handoff -->
+    <string name="OAuthHandoffTitle">Confirm Google sign-in</string>
+    <string name="OAuthHandoffConfirmation">Complete Google sign-in on %1$s? Only continue if you started this login in DoliDroid.</string>
+    <string name="OAuthHandoffRejected">The sign-in link was rejected because it is not linked to a recent login started in DoliDroid.</string>
+
 </resources>
