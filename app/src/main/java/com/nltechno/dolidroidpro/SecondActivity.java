@@ -31,8 +31,11 @@ import java.security.MessageDigest;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
+import java.util.IdentityHashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -54,10 +57,17 @@ import android.net.Uri;
 import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.os.CountDownTimer;
 import android.os.Environment;
+import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
 import android.preference.PreferenceManager;
+import android.print.PageRange;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintJob;
+import android.print.PrintManager;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.DownloadManager;
@@ -74,6 +84,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.ConsoleMessage;
 import android.webkit.CookieManager;
 import android.webkit.HttpAuthHandler;
@@ -120,6 +131,14 @@ public class SecondActivity extends Activity {
     boolean isInstalledFromPlayStore = true;
 
     private WebView myWebView;
+    private WebView receiptWebView;
+    private final ArrayList<WebView> retiringReceiptWebViews = new ArrayList<>();
+    private final Map<WebView, String> receiptOriginUrls =
+            Collections.synchronizedMap(new IdentityHashMap<>());
+    private final Map<WebView, PrintJob> retiringReceiptPrintJobs =
+            Collections.synchronizedMap(new IdentityHashMap<>());
+    private PrintJob receiptPrintJob;
+    private boolean receiptPrintJobSubmitted;
 	private volatile String currentWebViewUrl;
 	WebViewClientDoliDroid myWebViewClientDoliDroid;
 	WebChromeClientDoliDroid myWebChromeClientDoliDroid;
@@ -1151,6 +1170,248 @@ public class SecondActivity extends Activity {
         return isTrustedWebViewUrl(currentWebViewUrl);
     }
 
+    private boolean isTrustedReceiptResourceUrl(WebView webView, String url) {
+        String originUrl = receiptOriginUrls.get(webView);
+        return originUrl != null && OAuthUrlUtils.isSameOrigin(url, originUrl);
+    }
+
+    private boolean isTrustedReceiptUrl(String url) {
+        if (!isTrustedWebViewUrl(url)) {
+            return false;
+        }
+        String path = Uri.parse(url).getEncodedPath();
+        return path != null && path.endsWith("/takepos/receipt.php");
+    }
+
+    private boolean isTrustedReceiptUrl(WebView webView, String url) {
+        return isTrustedReceiptResourceUrl(webView, url) && isTrustedReceiptUrl(url);
+    }
+
+    private String resolveReceiptUrl(String url) {
+        String baseUrl = myWebView.getUrl();
+        if (baseUrl == null || !isTrustedWebViewUrl(baseUrl) || !isCurrentWebViewOriginTrusted()) {
+            return null;
+        }
+        String resolvedUrl = OAuthUrlUtils.resolveSameOriginHttpUrl(baseUrl, url);
+        return isTrustedReceiptUrl(resolvedUrl) ? resolvedUrl : null;
+    }
+
+    private void startReceiptPrint(String url) {
+        if (isFinishing() || isDestroyed() || receiptWebView != null
+                || receiptPrintJob != null || receiptPrintJobSubmitted) {
+            return;
+        }
+        String resolvedUrl = resolveReceiptUrl(url);
+        if (resolvedUrl == null || !getPackageManager().hasSystemFeature(PackageManager.FEATURE_PRINTING)) {
+            Log.w(LOG_TAG, "Receipt print rejected: invalid URL or printing unavailable");
+            Toast.makeText(activity, R.string.PrintReceiptFailed, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        receiptWebView = new WebView(this);
+        receiptWebView.setBackgroundColor(0xFFFFFFFF);
+        receiptWebView.getSettings().setJavaScriptEnabled(false);
+        receiptWebView.getSettings().setAllowFileAccess(false);
+        receiptWebView.getSettings().setAllowContentAccess(false);
+        receiptWebView.getSettings().setDomStorageEnabled(false);
+        receiptWebView.getSettings().setSupportMultipleWindows(false);
+        receiptWebView.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        receiptWebView.getSettings().setUserAgentString(savedUserAgent);
+        receiptWebView.setWebViewClient(new ReceiptWebViewClient());
+
+        ViewGroup rootView = (ViewGroup) findViewById(android.R.id.content);
+        rootView.addView(receiptWebView, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        Log.d(LOG_TAG, "Load receipt for printing " + OAuthUrlUtils.toLogSafeUrl(resolvedUrl));
+        receiptOriginUrls.put(receiptWebView, resolvedUrl);
+        receiptWebView.loadUrl(resolvedUrl);
+    }
+
+    private void submitReceiptPrint(WebView view) {
+        if (view != receiptWebView || receiptPrintJobSubmitted) {
+            return;
+        }
+        if (!isTrustedReceiptUrl(view, view.getUrl())) {
+            failReceiptPrint();
+            return;
+        }
+
+        receiptPrintJobSubmitted = true;
+        view.post(() -> {
+            if (view != receiptWebView) {
+                return;
+            }
+            if (!isTrustedReceiptUrl(view, view.getUrl())) {
+                failReceiptPrint();
+                return;
+            }
+            try {
+                String jobName = getString(R.string.app_name) + " - TakePos";
+                PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                PrintDocumentAdapter delegate = view.createPrintDocumentAdapter(jobName);
+                PrintDocumentAdapter adapter = new PrintDocumentAdapter() {
+                    @Override
+                    public void onStart() {
+                        if (isReceiptWebViewAlive(view)) {
+                            delegate.onStart();
+                        }
+                    }
+
+                    @Override
+                    public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes,
+                            CancellationSignal cancellationSignal, PrintDocumentAdapter.LayoutResultCallback callback,
+                            Bundle extras) {
+                        if (isReceiptWebViewAlive(view)) {
+                            delegate.onLayout(oldAttributes, newAttributes, cancellationSignal, callback, extras);
+                        } else {
+                            callback.onLayoutFailed(getString(R.string.PrintReceiptFailed));
+                        }
+                    }
+
+                    @Override
+                    public void onWrite(PageRange[] pages, ParcelFileDescriptor destination,
+                            CancellationSignal cancellationSignal, PrintDocumentAdapter.WriteResultCallback callback) {
+                        if (isReceiptWebViewAlive(view)) {
+                            delegate.onWrite(pages, destination, cancellationSignal, callback);
+                        } else {
+                            callback.onWriteFailed(getString(R.string.PrintReceiptFailed));
+                        }
+                    }
+
+                    @Override
+                    public void onFinish() {
+                        try {
+                            if (isReceiptWebViewAlive(view)) {
+                                delegate.onFinish();
+                            }
+                        } finally {
+                            if (view == receiptWebView) {
+                                cleanupReceiptPrint();
+                            } else {
+                                destroyRetiredReceiptWebView(view);
+                            }
+                        }
+                    }
+                };
+                receiptPrintJob = printManager.print(jobName, adapter, new PrintAttributes.Builder().build());
+                if (receiptPrintJob == null) {
+                    failReceiptPrint();
+                }
+            } catch (Exception e) {
+                Log.e(LOG_TAG, "Failed to start receipt printing", e);
+                failReceiptPrint();
+            }
+        });
+    }
+
+    private void failReceiptPrint() {
+        if (receiptWebView == null && !receiptPrintJobSubmitted) {
+            return;
+        }
+        cancelReceiptPrint();
+        Toast.makeText(activity, R.string.PrintReceiptFailed, Toast.LENGTH_LONG).show();
+    }
+
+    private boolean isReceiptWebViewAlive(WebView webView) {
+        return webView == receiptWebView || retiringReceiptWebViews.contains(webView);
+    }
+
+    private void detachReceiptWebView(WebView webView) {
+        webView.stopLoading();
+        if (webView.getParent() instanceof ViewGroup) {
+            ((ViewGroup) webView.getParent()).removeView(webView);
+        }
+    }
+
+    private void destroyReceiptWebView(WebView webView) {
+        receiptOriginUrls.remove(webView);
+        retiringReceiptPrintJobs.remove(webView);
+        retiringReceiptWebViews.remove(webView);
+        detachReceiptWebView(webView);
+        webView.destroy();
+    }
+
+    private void destroyRetiredReceiptWebView(WebView webView) {
+        if (retiringReceiptWebViews.contains(webView)) {
+            destroyReceiptWebView(webView);
+        }
+    }
+
+    private void cleanupReceiptPrint() {
+        WebView webView = receiptWebView;
+        receiptWebView = null;
+        receiptPrintJob = null;
+        receiptPrintJobSubmitted = false;
+        if (webView != null) {
+            destroyReceiptWebView(webView);
+        }
+    }
+
+    // Keep canceled WebViews alive until their own print adapter finishes.
+    private void retireReceiptPrint() {
+        WebView webView = receiptWebView;
+        PrintJob printJob = receiptPrintJob;
+        receiptWebView = null;
+        receiptPrintJob = null;
+        receiptPrintJobSubmitted = false;
+        if (webView != null) {
+            retiringReceiptWebViews.add(webView);
+            if (printJob != null) {
+                retiringReceiptPrintJobs.put(webView, printJob);
+            }
+            detachReceiptWebView(webView);
+        }
+    }
+
+    private boolean cancelReceiptPrintJob(PrintJob printJob) {
+        if (printJob == null || printJob.isCompleted() || printJob.isCancelled()) {
+            return true;
+        }
+        try {
+            printJob.cancel();
+            return true;
+        } catch (Exception e) {
+            Log.w(LOG_TAG, "Failed to cancel receipt print job", e);
+            return false;
+        }
+    }
+
+    private boolean cancelReceiptPrint() {
+        if (receiptWebView == null && receiptPrintJob == null && !receiptPrintJobSubmitted) {
+            return false;
+        }
+        if (receiptPrintJob == null) {
+            cleanupReceiptPrint();
+        } else if (cancelReceiptPrintJob(receiptPrintJob)) {
+            retireReceiptPrint();
+        }
+        return true;
+    }
+
+    private void destroyReceiptPrints() {
+        cancelReceiptPrintJob(receiptPrintJob);
+        ArrayList<PrintJob> printJobs;
+        synchronized (retiringReceiptPrintJobs) {
+            printJobs = new ArrayList<>(retiringReceiptPrintJobs.values());
+        }
+        for (PrintJob printJob : printJobs) {
+            cancelReceiptPrintJob(printJob);
+        }
+        WebView currentWebView = receiptWebView;
+        receiptWebView = null;
+        receiptPrintJob = null;
+        receiptPrintJobSubmitted = false;
+        if (currentWebView != null) {
+            destroyReceiptWebView(currentWebView);
+        }
+        for (WebView webView : new ArrayList<>(retiringReceiptWebViews)) {
+            destroyReceiptWebView(webView);
+        }
+        retiringReceiptWebViews.clear();
+        retiringReceiptPrintJobs.clear();
+        receiptOriginUrls.clear();
+    }
+
     /**
      * Open a URL into a Chrome Custom Tab.
      * Used for the Google OAuth login flow: Google policy requires the authorization
@@ -1644,6 +1905,9 @@ public class SecondActivity extends Activity {
      */
     private boolean codeForBack()
     {
+        if (cancelReceiptPrint()) {
+            return true;
+        }
         // Check if there is history
         String currentUrl;
         String previousUrl;
@@ -1882,6 +2146,110 @@ public class SecondActivity extends Activity {
     /* ************************* */
     /* SUB-CLASSES WEBVIEW       */
     /* ************************* */
+
+    /**
+     * WebView client used only to load and print a receipt.
+     */
+    class ReceiptWebViewClient extends WebViewClient
+    {
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            String url = request.getUrl().toString();
+            if (request.isForMainFrame() && !isTrustedReceiptUrl(view, url)) {
+                activity.runOnUiThread(() -> {
+                    if (view == receiptWebView) {
+                        failReceiptPrint();
+                    }
+                });
+                return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
+            }
+            if ((url.startsWith("http://") || url.startsWith("https://")) && !isTrustedReceiptResourceUrl(view, url)) {
+                return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
+            }
+            return super.shouldInterceptRequest(view, request);
+        }
+
+        @Override
+        public void onPageStarted(WebView view, String url, Bitmap favicon) {
+            if (view == receiptWebView && !isTrustedReceiptUrl(view, url)) {
+                failReceiptPrint();
+            }
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            if (view != receiptWebView) {
+                return true;
+            }
+            String url = request.getUrl().toString();
+            if (!isTrustedReceiptUrl(view, url)) {
+                Log.w(LOG_TAG, "Receipt navigation rejected " + OAuthUrlUtils.toLogSafeUrl(url));
+                failReceiptPrint();
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            if (view != receiptWebView) {
+                return;
+            }
+            if (isTrustedReceiptUrl(view, url)) {
+                submitReceiptPrint(view);
+            } else {
+                failReceiptPrint();
+            }
+        }
+
+        @SuppressLint("AuthLeak")
+        @Override
+        public void onReceivedHttpAuthRequest(WebView view, HttpAuthHandler handler, String host, String realm) {
+            if (view != receiptWebView) {
+                handler.cancel();
+                return;
+            }
+            String configuredHost = Uri.parse(savedDolBasedUrlWithoutUserInfo).getHost();
+            if (isTrustedReceiptUrl(view, view.getUrl()) && configuredHost != null
+                    && configuredHost.equalsIgnoreCase(host) && savedAuthuser != null) {
+                handler.proceed(savedAuthuser, savedAuthpass);
+            } else {
+                handler.cancel();
+                failReceiptPrint();
+            }
+        }
+
+        @Override
+        public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+            if (view != receiptWebView) {
+                handler.cancel();
+                return;
+            }
+            if (sslErrorWasAccepted && isTrustedReceiptResourceUrl(view, error.getUrl())) {
+                handler.proceed();
+            } else {
+                Log.w(LOG_TAG, "Receipt SSL error " + error.getPrimaryError());
+                handler.cancel();
+                failReceiptPrint();
+            }
+        }
+
+        @Override
+        public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+            if (view == receiptWebView && request.isForMainFrame()) {
+                Log.e(LOG_TAG, "Receipt loading error " + error.getErrorCode());
+                failReceiptPrint();
+            }
+        }
+
+        @Override
+        public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
+            if (view == receiptWebView && request.isForMainFrame()) {
+                Log.e(LOG_TAG, "Receipt HTTP error " + errorResponse.getStatusCode());
+                failReceiptPrint();
+            }
+        }
+    }
 
     /**
      * WebViewClientDoliDroid
@@ -3217,6 +3585,7 @@ public class SecondActivity extends Activity {
     @Override
     protected void onDestroy()
     {
+        destroyReceiptPrints();
         // Delete iabHelper for InApp management
         //iabHelper.dispose();
 
@@ -3264,6 +3633,17 @@ public class SecondActivity extends Activity {
             }
         }
         */
+
+        /**
+         * Called by TakePos to print a receipt with the Android print service.
+         *
+         * @param url Relative receipt URL
+         */
+        @JavascriptInterface
+        public void printReceipt(final String url)
+        {
+            activity.runOnUiThread(() -> startReceiptPrint(url));
+        }
 
         /**
          * Called by the Dolibarr page to disable the swipe to refresh during a touch (drag and drop of a line,

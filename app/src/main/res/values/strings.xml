@@ -23,6 +23,7 @@
     <string name="notification_error_ssl_cert_invalidbis">Do you want to continue (downloading files will not be possible)?</string>
     <string name="failedtogetpage">Failed to get the page with a fast direct download. Are you logged in?</string>
     <string name="CacheAndHistoryCleared">Cache and history cleared.</string>
+    <string name="PrintReceiptFailed">Unable to print the receipt.</string>
 
     <!-- Activity about -->
     <string name="textBack">Back</string>

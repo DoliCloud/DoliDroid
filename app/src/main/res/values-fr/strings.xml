@@ -23,6 +23,7 @@
     <string name="notification_error_ssl_cert_invalidbis">Voulez-vous continuer (le téléchargement de fichiers ne sera pas possible) ?</string>
     <string name="failedtogetpage">Impossible d\'obtenir la page par un téléchargement direct rapide. Êtes-vous connecté ?</string>
     <string name="CacheAndHistoryCleared">Cache et historique effacés.</string>
+    <string name="PrintReceiptFailed">Impossible d\'imprimer le ticket.</string>
 
     <!-- Activity about -->
     <string name="textBack">Retour</string>

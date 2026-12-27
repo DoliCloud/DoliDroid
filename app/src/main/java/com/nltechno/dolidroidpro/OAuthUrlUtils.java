@@ -182,6 +182,27 @@ final class OAuthUrlUtils {
 		return candidate != null && configured != null && hasSameOrigin(candidate, configured);
 	}
 
+	/**
+	 * Resolve a relative HTTP URL and require the same origin as the base URL.
+	 */
+	static String resolveSameOriginHttpUrl(String baseUrl, String suppliedUrl) {
+		String suppliedValue = suppliedUrl == null ? "" : suppliedUrl.trim();
+		URI base = parse(baseUrl);
+		if (base == null || suppliedValue.isEmpty() || !isHttpScheme(base)) {
+			return null;
+		}
+		try {
+			URI supplied = new URI(suppliedValue);
+			if (supplied.isAbsolute() || supplied.getRawAuthority() != null || supplied.getRawFragment() != null) {
+				return null;
+			}
+			URI resolved = base.resolve(supplied);
+			return isHttpScheme(resolved) && hasSameOrigin(base, resolved) ? resolved.toString() : null;
+		} catch (URISyntaxException e) {
+			return null;
+		}
+	}
+
 	static String removeUserInfo(String url) {
 		if (url == null) {
 			return null;
