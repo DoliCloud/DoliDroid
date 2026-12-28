@@ -4,6 +4,7 @@ import android.app.DownloadManager;
 import android.content.Context;
 import android.database.Cursor;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 
 // 1 instance of this class is created at each download
@@ -14,7 +15,7 @@ public class DownloadStatusChecker {
     private long downloadId;
 
     public DownloadStatusChecker(Context context) {
-        this.handler = new Handler();
+        this.handler = new Handler(Looper.myLooper());
         this.downloadManager = (DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
     }
 
