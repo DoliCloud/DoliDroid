@@ -62,7 +62,6 @@ import android.os.CountDownTimer;
 import android.os.Environment;
 import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
-import android.preference.PreferenceManager;
 import android.print.PageRange;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
@@ -831,8 +830,9 @@ public class SecondActivity extends Activity {
             Log.i(LOG_TAG, "Click onto switch uselocalresources, prefAlwaysUseLocalResources is " + prefAlwaysUseLocalResources);
             prefAlwaysUseLocalResources = !prefAlwaysUseLocalResources;
 
-            sharedPrefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-            //sharedPrefs = getApplicationContext().getSharedPreferences("shared_prefs", Context.MODE_PRIVATE);
+            // Keep the same default preferences file as the deprecated API.
+            sharedPrefs = getApplicationContext().getSharedPreferences(
+                    getApplicationContext().getPackageName() + "_preferences", Context.MODE_PRIVATE);
 
             editor = sharedPrefs.edit();
             editor.putBoolean("prefAlwaysUseLocalResources", prefAlwaysUseLocalResources);
