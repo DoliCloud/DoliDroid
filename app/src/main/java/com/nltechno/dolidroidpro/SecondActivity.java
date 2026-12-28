@@ -948,6 +948,8 @@ public class SecondActivity extends Activity {
      *
      * @return HttpClient       Object derivated from DefaultHttpClient
      */
+    // Legacy API retained to preserve this method's contract.
+    @SuppressWarnings("deprecation")
     public HttpClient getNewHttpClient() {
         Log.d(LOG_TAG, "getNewHttpClient");
 
