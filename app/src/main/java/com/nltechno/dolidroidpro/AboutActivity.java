@@ -30,6 +30,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.InstallSourceInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -133,7 +134,20 @@ public class AboutActivity extends Activity {
 		{
 			PackageInfo info = packageManager.getPackageInfo(this.getPackageName(), 0);
 
-			String installerPackageName = packageManager.getInstallerPackageName(this.getPackageName());
+			String installerPackageName = null;
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+				try {
+					InstallSourceInfo installSourceInfo = packageManager.getInstallSourceInfo(this.getPackageName());
+					installerPackageName = installSourceInfo.getInstallingPackageName();
+				} catch (PackageManager.NameNotFoundException e) {
+					Log.e(LOG_TAG, "Could not get installer package name", e);
+				}
+			} else {
+				// Required on Android < 11 where InstallSourceInfo is unavailable.
+				@SuppressWarnings("deprecation")
+				String legacyInstallerPackageName = packageManager.getInstallerPackageName(this.getPackageName());
+				installerPackageName = legacyInstallerPackageName;
+			}
 			if ("com.android.vending".equals(installerPackageName)) {
 				nameOfSourceStore = "Android PlayStore";
 			} else if (installerPackageName != null)   {
