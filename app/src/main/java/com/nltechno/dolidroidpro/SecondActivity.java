@@ -2037,7 +2037,10 @@ public class SecondActivity extends Activity {
         request.setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI | DownloadManager.Request.NETWORK_MOBILE);
         request.setAllowedOverRoaming(true);
         request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-        request.allowScanningByMediaScanner();
+        // Public downloads are scanned automatically on Android Q+.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            allowMediaScanningOnLegacyAndroid(request);
+        }
 
         //String fullPath = path.getAbsolutePath(), "/"+Environment.DIRECTORY_DOWNLOADS;
         //String fullPath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath();
@@ -2098,6 +2101,10 @@ public class SecondActivity extends Activity {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
+    private void allowMediaScanningOnLegacyAndroid(DownloadManager.Request request) {
+        request.allowScanningByMediaScanner();
+    }
 
 
     /* ************************* */
