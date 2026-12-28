@@ -3730,12 +3730,7 @@ public class SecondActivity extends Activity {
                 // We refresh the gallery after taking a photo
                 Log.d(LOG_TAG, "onActivityResult imageUri="+imageUri+" outputFileUri="+outputFileUri);
 
-                // Refresh the media so it will see the new captured file. Old method
-                Intent intent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE);
-                intent.setData(imageUri);
-                sendBroadcast(intent);
-
-                // Refresh the media so it will see the new captured file. New method
+                // Refresh the media so it will see the new captured file.
                 // To test this, juste after using the camera to capture an image, switch to the Files application into Pictures directory and check you see the new file.
                 File file = new File(imageUri.getPath());
                 MediaScannerConnection.scanFile(getApplicationContext(), new String[]{file.getAbsolutePath()}, null,
