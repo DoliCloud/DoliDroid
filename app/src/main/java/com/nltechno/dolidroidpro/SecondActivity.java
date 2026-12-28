@@ -40,10 +40,6 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-// This are classes found with the useLibrary 'org.apache.http.legacy' in the build.gradle file.
-import org.apache.http.client.HttpClient;
-import org.apache.http.impl.client.DefaultHttpClient;
-
 import com.nltechno.utils.Utils;
 
 import android.Manifest;
@@ -941,45 +937,6 @@ public class SecondActivity extends Activity {
         return false;
     }
 
-
-    /**
-     * Return a DefaultHTTPClient with option to support untrusted HTTPS
-     * This object can be used to get content of a HTTP page from code.
-     *
-     * @return HttpClient       Object derivated from DefaultHttpClient
-     */
-    public HttpClient getNewHttpClient() {
-        Log.d(LOG_TAG, "getNewHttpClient");
-
-        try {
-            /*
-            Disabled, we do not use DefaultHttpClient with custom SSLSocketFactory to manage custom validation of certificate
-            For getting page content from code, we use now the default DefaultHttpClient().
-            It means it works only is HTTP certificate is valid.
-
-            KeyStore trustStore = KeyStore.getInstance(KeyStore.getDefaultType());
-            trustStore.load(null, null);
-            //trustStore.setCertificateEntry("caCert", caCert);
-            MySSLSocketFactory sf = new MySSLSocketFactory(trustStore);
-
-            HttpParams params = new BasicHttpParams();
-            HttpProtocolParams.setVersion(params, HttpVersion.HTTP_1_1);
-            HttpProtocolParams.setContentCharset(params, HTTP.UTF_8);
-
-            // Now we set the handler for http and https
-            SchemeRegistry registry = new SchemeRegistry();
-            registry.register(new Scheme("http", PlainSocketFactory.getSocketFactory(), 80));
-            registry.register(new Scheme("https", (SocketFactory) sf, 443));
-
-            ClientConnectionManager ccm = new ThreadSafeClientConnManager(params, null);
-
-            return new DefaultHttpClient(ccm, params);
-            */
-            return new DefaultHttpClient(); // Will handle an error if HTTPS certificate is wrong.
-        } catch (Exception e) {
-            return new DefaultHttpClient();
-        }
-    }
 
     private boolean isOAuthDeepLink(Uri data) {
         return data != null && "dolidroid".equals(data.getScheme()) && "oauth".equals(data.getHost());
