@@ -2506,8 +2506,6 @@ public class SecondActivity extends Activity {
             //    Log.d(LOG_TAG, "shouldOverrideUrlLoading urlWithoutBasicAuth=" + urlWithoutBasicAuth);
             //}
 
-            // TODO Optimize performance by disabling loading of some url (ie: some jquery plugins)
-
             if (url != null && url.startsWith("tel:")) {  // Intercept phone urls
                 Log.d(LOG_TAG, "Launch dialer : " + OAuthUrlUtils.toLogSafeUrl(url));
                 Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse(url));
