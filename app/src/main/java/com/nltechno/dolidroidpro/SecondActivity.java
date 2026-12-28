@@ -274,10 +274,10 @@ public class SecondActivity extends Activity {
                 Log.e(LOG_TAG, "Could not get installer package name", e);
             }
         } else {
-            // For older Android versions, you can keep the deprecated method,
-            // though be aware of its limitations.
-            // It's good practice to suppress the deprecation warning for this specific case.
-            installerPackageName = packageManager.getInstallerPackageName(this.getPackageName());
+            // Required on Android < 11 where InstallSourceInfo is unavailable.
+            @SuppressWarnings("deprecation")
+            String legacyInstallerPackageName = packageManager.getInstallerPackageName(this.getPackageName());
+            installerPackageName = legacyInstallerPackageName;
         }
 
         isInstalledFromPlayStore = "com.android.vending".equals(installerPackageName);
