@@ -35,6 +35,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Point;
+import android.graphics.Rect;
 import android.text.Html;
 import android.text.method.LinkMovementMethod;
 import android.util.Log;
@@ -211,20 +212,19 @@ public class AboutActivity extends Activity {
 			s1 += "<br />";
 
 			// Get display size
-            Display display;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                display = getDisplay();
-            } else {
-				display = getLegacyDefaultDisplay();
-			}
-
 			int width = 0;
 			int height = 0;
-            if (display != null) {
-				Point size = new Point();
-                display.getSize(size);
-				width = size.x;
-				height = size.y;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Rect bounds = getWindowManager().getCurrentWindowMetrics().getBounds();
+                width = bounds.width();
+                height = bounds.height();
+            } else {
+                Display display = getLegacyDefaultDisplay();
+                if (display != null) {
+                    Point size = getLegacyDisplaySize(display);
+                    width = size.x;
+                    height = size.y;
+                }
             }
 			s1+=getString(R.string.DeviceSize)+"<br /><b>"+width+"x"+height+"</b><br />";
 
@@ -363,6 +363,13 @@ public class AboutActivity extends Activity {
     @SuppressWarnings("deprecation")
     private Display getLegacyDefaultDisplay() {
         return getWindowManager().getDefaultDisplay();
+    }
+
+    @SuppressWarnings("deprecation")
+    private Point getLegacyDisplaySize(Display display) {
+        Point size = new Point();
+        display.getSize(size);
+        return size;
     }
 
     /**
