@@ -774,8 +774,9 @@ public class SecondActivity extends Activity {
             startActivityForResult(intentaboutinstance, REQUEST_ABOUT_INSTANCE);
             return true;
         } else if (itemId == R.id.always_autofill) {  // Switch menu bar on/off for "Save login/password"
-            sharedPrefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-            //sharedPrefs = getApplicationContext().getSharedPreferences("shared_prefs", Context.MODE_PRIVATE);
+            // Keep the same default preferences file as the deprecated API.
+            sharedPrefs = getApplicationContext().getSharedPreferences(
+                    getApplicationContext().getPackageName() + "_preferences", Context.MODE_PRIVATE);
 
             // Same code into MainActivity and SecondActivity
             boolean prefAlwaysAutoFill = sharedPrefs.getBoolean("prefAlwaysAutoFill", true);
