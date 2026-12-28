@@ -215,7 +215,7 @@ public class AboutActivity extends Activity {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 display = getDisplay();
             } else {
-				display = getWindowManager().getDefaultDisplay();
+				display = getLegacyDefaultDisplay();
 			}
 
 			int width = 0;
@@ -359,6 +359,11 @@ public class AboutActivity extends Activity {
 			Log.e(LOG_TAG, "Error");
 		}
 	}
+
+    @SuppressWarnings("deprecation")
+    private Display getLegacyDefaultDisplay() {
+        return getWindowManager().getDefaultDisplay();
+    }
 
     /**
      *	Load Smartphone menu 
