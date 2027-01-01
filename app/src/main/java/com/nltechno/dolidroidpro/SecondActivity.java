@@ -184,9 +184,7 @@ public class SecondActivity extends Activity {
 
 	private String lastLoadUrl;
 	private String pendingOAuthHandoffUrl;
-	private String pendingOAuthHandoffRootUrl;
 	private boolean oauthHandoffStarted;
-	private boolean oauthHandoffConfirmationShowing;
     private boolean	isBookmarkOn=true;
 	private boolean	isMulticompanyOn=false;     // Not visible by default
     private boolean	isUploadFileOn=false;     // Not visible by default
@@ -498,7 +496,7 @@ public class SecondActivity extends Activity {
         });
 
         if (pendingOAuthHandoffUrl != null) {
-            showOAuthHandoffConfirmation(pendingOAuthHandoffRootUrl, pendingOAuthHandoffUrl);
+            completeOAuthHandoff(pendingOAuthHandoffUrl);
         }
     }
 
@@ -974,10 +972,9 @@ public class SecondActivity extends Activity {
         if (!configuredUrl.endsWith("/")) {
             configuredUrl = configuredUrl + "/";
         }
-        pendingOAuthHandoffRootUrl = configuredUrl;
         pendingOAuthHandoffUrl = buildOAuthHandoffUrl(configuredUrl, handoffToken, handoffState);
         intent.putExtra("dolRootUrl", configuredUrl);
-        // Load only the configured instance until the user confirms the handoff.
+        // Use only the configured instance, never the URL received from the deep link.
         intent.putExtra("dolRequestUrl", configuredUrl);
         return true;
     }
@@ -992,7 +989,6 @@ public class SecondActivity extends Activity {
                 || !hasPendingOAuthFlow(this.savedDolRootUrl, handoffState)) {
             return false;
         }
-        pendingOAuthHandoffRootUrl = this.savedDolRootUrl;
         pendingOAuthHandoffUrl = buildOAuthHandoffUrl(this.savedDolRootUrl, handoffToken, handoffState);
         return true;
     }
@@ -1066,40 +1062,14 @@ public class SecondActivity extends Activity {
         Toast.makeText(activity, R.string.OAuthHandoffRejected, Toast.LENGTH_LONG).show();
     }
 
-    private void showOAuthHandoffConfirmation(final String rootUrl, final String handoffUrl) {
-        if (oauthHandoffConfirmationShowing || myWebView == null) {
-            return;
-        }
-        oauthHandoffConfirmationShowing = true;
-        String displayUrl = OAuthUrlUtils.removeUserInfo(rootUrl);
-        AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle(R.string.OAuthHandoffTitle)
-                .setMessage(getString(R.string.OAuthHandoffConfirmation, displayUrl))
-                .setPositiveButton(R.string.Yes, (dialogInterface, which) -> completeOAuthHandoff(handoffUrl))
-                .setNegativeButton(R.string.No, (dialogInterface, which) -> cancelOAuthHandoff())
-                .create();
-        dialog.setOnCancelListener(dialogInterface -> cancelOAuthHandoff());
-        dialog.show();
-    }
-
+    // No user confirmation needed: the state nonce already proves the login was started from this app.
     private void completeOAuthHandoff(String handoffUrl) {
-        oauthHandoffConfirmationShowing = false;
         oauthHandoffStarted = true;
         clearPendingOAuthFlow();
         clearOAuthDeepLinkFromIntent();
         pendingOAuthHandoffUrl = null;
-        pendingOAuthHandoffRootUrl = null;
         lastLoadUrl = handoffUrl;
         myWebView.loadUrl(handoffUrl);
-    }
-
-    private void cancelOAuthHandoff() {
-        oauthHandoffConfirmationShowing = false;
-        oauthHandoffStarted = false;
-        clearPendingOAuthFlow();
-        clearOAuthDeepLinkFromIntent();
-        pendingOAuthHandoffUrl = null;
-        pendingOAuthHandoffRootUrl = null;
     }
 
     private void clearOAuthDeepLinkFromIntent() {
@@ -1117,7 +1087,8 @@ public class SecondActivity extends Activity {
     }
 
     private void loadInitialUrl(String urlToGo) {
-        if (oauthHandoffStarted) {
+        // A pending handoff replaces the initial page, loading both would trigger two basic auth requests.
+        if (oauthHandoffStarted || pendingOAuthHandoffUrl != null) {
             return;
         }
         lastLoadUrl = urlToGo;
@@ -1433,16 +1404,12 @@ public class SecondActivity extends Activity {
             return;
         }
         if (deepLinkData != null && "dolidroid".equals(deepLinkData.getScheme())) {
-            if (oauthHandoffConfirmationShowing) {
-                Log.w(LOG_TAG, "OAuth handoff ignored while confirmation is showing");
-                return;
-            }
             if (!isOAuthDeepLink(deepLinkData) || myWebView == null || !prepareWarmStartOAuthHandoff(deepLinkData)) {
                 rejectOAuthHandoff();
                 return;
             }
             setIntent(intent);
-            showOAuthHandoffConfirmation(pendingOAuthHandoffRootUrl, pendingOAuthHandoffUrl);
+            completeOAuthHandoff(pendingOAuthHandoffUrl);
         }
     }
 
