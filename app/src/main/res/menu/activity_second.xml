@@ -83,18 +83,6 @@
 		android:orderInCategory="290"
 		android:title="@string/menu_utilities">
 		<menu android:id="@+id/submenu_utilities">
-			<item android:id="@+id/clearcache"
-				android:title="@string/menu_clearcache"
-				android:icon="@android:drawable/ic_menu_close_clear_cancel"
-				android:menuCategory="secondary"
-				android:orderInCategory="140"
-				/>
-			<item android:id="@+id/refresh"
-				android:title="@string/menu_refresh"
-				android:icon="@android:drawable/ic_menu_rotate"
-				android:menuCategory="secondary"
-				android:orderInCategory="150"
-				/>
 			<item
 				android:id="@+id/menu_copy_url"
 				android:title="@string/menu_copy_url"
@@ -108,6 +96,18 @@
 				android:icon="@drawable/ic_baseline_open_in_new_24"
 				android:menuCategory="secondary"
 				android:orderInCategory="170"
+				/>
+			<item android:id="@+id/clearcache"
+				android:title="@string/menu_clearcache"
+				android:icon="@android:drawable/ic_menu_close_clear_cancel"
+				android:menuCategory="secondary"
+				android:orderInCategory="180"
+				/>
+			<item android:id="@+id/refresh"
+				android:title="@string/menu_refresh"
+				android:icon="@android:drawable/ic_menu_rotate"
+				android:menuCategory="secondary"
+				android:orderInCategory="190"
 				/>
 			<item android:id="@+id/menu_aboutinstance"
 				android:title="@string/menu_instance"
