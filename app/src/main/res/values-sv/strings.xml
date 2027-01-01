@@ -100,6 +100,7 @@
     <string name="menu_back">Tillbaka</string>
     <string name="menu_refresh">Ladda om sidan</string>
     <string name="menu_copy_url">Kopiera URL till urklipp</string>
+    <string name="menu_open_url_chrome">Öppna URL i Chrome</string>
     <string name="menu_clearcache">Rensa cache</string>
     <string name="menu_logout">Logga ut</string>
     <string name="menu_quit">Avsluta</string>

@@ -85,6 +85,7 @@ import android.webkit.CookieManager;
 import android.webkit.HttpAuthHandler;
 import android.webkit.JavascriptInterface;
 import android.webkit.SslErrorHandler;
+import android.webkit.URLUtil;
 import android.webkit.ValueCallback;
 import android.webkit.WebBackForwardList;
 import android.webkit.WebChromeClient;
@@ -697,6 +698,13 @@ public class SecondActivity extends Activity {
             menuItemAddLink.setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_copy));
         }
 
+        Log.d(LOG_TAG, "onCreateOptionsMenu Add menu Open url in Chrome");
+        MenuItem menuItemOpenUrlChrome = menu.findItem(R.id.menu_open_url_chrome);
+        if (menuItemOpenUrlChrome != null) {
+            menuItemOpenUrlChrome.setVisible(true);
+            menuItemOpenUrlChrome.setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_baseline_open_in_new_24));
+        }
+
         Log.d(LOG_TAG, "onCreateOptionsMenu Add menu About instance");
         MenuItem menuItemAboutInstance = menu.findItem(R.id.menu_aboutinstance);
         if (menuItemAboutInstance != null) {
@@ -753,6 +761,8 @@ public class SecondActivity extends Activity {
             return this.codeForVirtualCard();
         } else if (itemId == R.id.menu_copy_url) {
             return this.codeForCopyUrl();
+        } else if (itemId == R.id.menu_open_url_chrome) {
+            return this.codeForOpenUrlInChrome();
         } else if (itemId == R.id.menu_aboutinstance) {
             Log.i(LOG_TAG, "Start activity About instances");
             //myWebView = findViewById(R.id.webViewContent);
@@ -1850,6 +1860,42 @@ public class SecondActivity extends Activity {
             */
 
             Toast.makeText(activity, R.string.UrlCopied, Toast.LENGTH_LONG).show();
+        }
+
+        return true;
+    }
+
+    /**
+     * Open the current URL in Chrome, or in the default browser if Chrome is not available.
+     * codeForOpenUrlInChrome is in a UI thread
+     *
+     * @return  boolean     true
+     */
+    private boolean codeForOpenUrlInChrome()
+    {
+        String currentUrl = myWebView.getUrl();
+
+        Log.d(LOG_TAG, "We called codeForOpenUrlInChrome currentUrl="+OAuthUrlUtils.toLogSafeUrl(currentUrl));
+
+        // Only web pages can be opened by an external browser
+        if (!URLUtil.isNetworkUrl(currentUrl)) {
+            return true;
+        }
+
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(removeMobileDisplayParams(currentUrl)));
+        intent.addCategory(Intent.CATEGORY_BROWSABLE);
+        intent.setPackage("com.android.chrome");
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Log.w(LOG_TAG, "Chrome not found, fallback to default browser");
+            intent.setPackage(null);
+            try {
+                startActivity(intent);
+            } catch (ActivityNotFoundException ex) {
+                Log.e(LOG_TAG, "No activity to manage Intent ACTION_VIEW");
+                Toast.makeText(activity, R.string.NoApplicationToOpenLink, Toast.LENGTH_LONG).show();
+            }
         }
 
         return true;

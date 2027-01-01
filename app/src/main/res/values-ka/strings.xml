@@ -100,6 +100,7 @@
     <string name="menu_back">უკან</string>
     <string name="menu_refresh">გვერდის ხელახლა ჩატვირთვა</string>
     <string name="menu_copy_url">URL-ის კოპირება ბუფერში</string>
+    <string name="menu_open_url_chrome">URL-ის გახსნა Chrome-ში</string>
     <string name="menu_clearcache">ქეშის გასუფთავება</string>
     <string name="menu_logout">გასვლა</string>
     <string name="menu_quit">გასვლა</string>

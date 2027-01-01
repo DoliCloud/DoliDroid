@@ -104,6 +104,7 @@
     <string name="menu_back">Zurück</string>
     <string name="menu_refresh">Seite neu laden</string>
     <string name="menu_copy_url">Kopiere URL in die Zwischenablage</string>
+    <string name="menu_open_url_chrome">URL in Chrome öffnen</string>
     <string name="menu_clearcache">Cache löschen</string>
     <string name="menu_logout">Abmelden</string>
     <string name="menu_quit">Beenden</string>

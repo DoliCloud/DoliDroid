@@ -100,6 +100,7 @@
     <string name="menu_back">Назад</string>
     <string name="menu_refresh">Презареди страницата</string>
     <string name="menu_copy_url">Копирайте URL в клипборда</string>
+    <string name="menu_open_url_chrome">Отворете URL в Chrome</string>
     <string name="menu_clearcache">Изчисти кеша</string>
     <string name="menu_logout">Изход на потребителя</string>
     <string name="menu_quit">Изход</string>

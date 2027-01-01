@@ -101,6 +101,7 @@
     <string name="menu_back">Back</string>
     <string name="menu_refresh">Reload page</string>
     <string name="menu_copy_url">Copy URL to clipboard</string>
+    <string name="menu_open_url_chrome">Open URL in Chrome</string>
     <string name="menu_clearcache">Clear cache</string>
     <string name="menu_logout">Log out</string>
     <string name="menu_quit">Quit</string>

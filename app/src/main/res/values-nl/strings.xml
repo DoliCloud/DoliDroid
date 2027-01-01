@@ -104,6 +104,7 @@
     <string name="menu_back">Terug</string>
     <string name="menu_refresh">Herlaad pagina</string>
     <string name="menu_copy_url">Kopieer de URL naar het klembord</string>
+    <string name="menu_open_url_chrome">Open de URL in Chrome</string>
     <string name="menu_clearcache">Cache wissen</string>
     <string name="menu_logout">Uitloggen</string>
     <string name="menu_quit">Afsluiten</string>

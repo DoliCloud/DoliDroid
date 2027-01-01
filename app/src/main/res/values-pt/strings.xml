@@ -104,6 +104,7 @@
     <string name="menu_back">Voltar</string>
     <string name="menu_refresh">Recarregar página</string>
     <string name="menu_copy_url">Copiar URL para a área de transferência</string>
+    <string name="menu_open_url_chrome">Abrir URL no Chrome</string>
     <string name="menu_clearcache">Limpar cache</string>
     <string name="menu_logout">Terminar sessão</string>
     <string name="menu_quit">Sair</string>

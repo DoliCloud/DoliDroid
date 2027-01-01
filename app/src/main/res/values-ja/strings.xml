@@ -100,6 +100,7 @@
     <string name="menu_back">戻る</string>
     <string name="menu_refresh">ページをリロード</string>
     <string name="menu_copy_url">URL をクリップボードにコピー</string>
+    <string name="menu_open_url_chrome">URL を Chrome で開く</string>
     <string name="menu_clearcache">キャッシュの消去</string>
     <string name="menu_logout">ログアウト</string>
     <string name="menu_quit">終了</string>

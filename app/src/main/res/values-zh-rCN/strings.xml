@@ -100,6 +100,7 @@
     <string name="menu_back">返回</string>
     <string name="menu_refresh">重新加载页面</string>
     <string name="menu_copy_url">复制网址到剪切板</string>
+    <string name="menu_open_url_chrome">在 Chrome 中打开网址</string>
     <string name="menu_clearcache">清除缓存</string>
     <string name="menu_logout">注销</string>
     <string name="menu_quit">退出</string>

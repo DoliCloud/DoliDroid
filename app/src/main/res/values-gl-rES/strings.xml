@@ -100,6 +100,7 @@
     <string name="menu_back">Atrás</string>
     <string name="menu_refresh">Recargar a páxina</string>
     <string name="menu_copy_url">Copia o URL no portapapeis</string>
+    <string name="menu_open_url_chrome">Abrir o URL en Chrome</string>
     <string name="menu_clearcache">Borrar caché</string>
     <string name="menu_logout">Pechar sesión</string>
     <string name="menu_quit">Saír</string>

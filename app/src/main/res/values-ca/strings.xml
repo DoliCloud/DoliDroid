@@ -100,6 +100,7 @@
     <string name="menu_back">Enrere</string>
     <string name="menu_refresh">Recarrega la pàgina</string>
     <string name="menu_copy_url">Copia l\'URL al porta-retalls</string>
+    <string name="menu_open_url_chrome">Obre l\'URL a Chrome</string>
     <string name="menu_clearcache">Neteja memòria cau</string>
     <string name="menu_logout">Tancar sessió</string>
     <string name="menu_quit">Surt</string>

@@ -101,6 +101,7 @@
     <string name="menu_back">Retour</string>
     <string name="menu_refresh">Recharger la page</string>
     <string name="menu_copy_url">Copier l\'URL dans le presse-papiers</string>
+    <string name="menu_open_url_chrome">Ouvrir l\'URL dans Chrome</string>
     <string name="menu_clearcache">Vider le cache</string>
     <string name="menu_logout">Se déconnecter</string>
     <string name="menu_quit">Quitter</string>

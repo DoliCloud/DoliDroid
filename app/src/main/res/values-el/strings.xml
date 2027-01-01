@@ -100,6 +100,7 @@
     <string name="menu_back">Πίσω</string>
     <string name="menu_refresh">Επαναφόρτωση σελίδας</string>
     <string name="menu_copy_url">Αντιγράψτε τη διεύθυνση URL στο πρόχειρο</string>
+    <string name="menu_open_url_chrome">Άνοιγμα της διεύθυνσης URL στο Chrome</string>
     <string name="menu_clearcache">Καθαρισμός προσωρινής μνήμης</string>
     <string name="menu_logout">Αποσύνδεση</string>
     <string name="menu_quit">Έξοδος</string>

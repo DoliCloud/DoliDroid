@@ -100,6 +100,7 @@
     <string name="menu_back">Назад</string>
     <string name="menu_refresh">Перезагрузить страницу</string>
     <string name="menu_copy_url">Скопировать URL в буфер обмена</string>
+    <string name="menu_open_url_chrome">Открыть URL в Chrome</string>
     <string name="menu_clearcache">Очистить кэш</string>
     <string name="menu_logout">Выйти</string>
     <string name="menu_quit">Выход</string>

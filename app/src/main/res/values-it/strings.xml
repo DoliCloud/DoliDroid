@@ -100,6 +100,7 @@
     <string name="menu_back">Indietro</string>
     <string name="menu_refresh">Ricarica la pagina</string>
     <string name="menu_copy_url">Copia l\'URL negli appunti</string>
+    <string name="menu_open_url_chrome">Apri l\'URL in Chrome</string>
     <string name="menu_clearcache">Cancella cache</string>
     <string name="menu_logout">Disconnetti</string>
     <string name="menu_quit">Esci</string>

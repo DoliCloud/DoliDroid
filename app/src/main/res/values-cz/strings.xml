@@ -100,6 +100,7 @@
     <string name="menu_back">Zpět</string>
     <string name="menu_refresh">Obnov stránku</string>
     <string name="menu_copy_url">Zkopírujte URL do schránky</string>
+    <string name="menu_open_url_chrome">Otevřít URL v Chrome</string>
     <string name="menu_clearcache">Vyčisti mezipaměť</string>
     <string name="menu_logout">Odhlášení</string>
     <string name="menu_quit">Konec</string>

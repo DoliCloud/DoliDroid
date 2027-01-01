@@ -100,6 +100,7 @@
     <string name="menu_back">Tilbage</string>
     <string name="menu_refresh">Genindlæs siden</string>
     <string name="menu_copy_url">Kopier URL til udklipsholder</string>
+    <string name="menu_open_url_chrome">Åbn URL i Chrome</string>
     <string name="menu_clearcache">Ryd cache</string>
     <string name="menu_logout">Log ud</string>
     <string name="menu_quit">Afslut</string>

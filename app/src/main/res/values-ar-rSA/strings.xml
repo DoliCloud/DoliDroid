@@ -100,6 +100,7 @@
     <string name="menu_back">رجوع</string>
     <string name="menu_refresh">إعادة تحميل الصفحة</string>
     <string name="menu_copy_url">انسخ URL إلى الحافظة</string>
+    <string name="menu_open_url_chrome">افتح URL في Chrome</string>
     <string name="menu_clearcache">مسح ذاكرة التخزين المؤقت</string>
     <string name="menu_logout">تسجيل خروج</string>
     <string name="menu_quit">خروج</string>

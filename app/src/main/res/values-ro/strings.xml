@@ -100,6 +100,7 @@
     <string name="menu_back">Înapoi</string>
     <string name="menu_refresh">Reîncarcă pagina</string>
     <string name="menu_copy_url">Copiere URL în clipboard</string>
+    <string name="menu_open_url_chrome">Deschide URL în Chrome</string>
     <string name="menu_clearcache">Goleşte cache-ul</string>
     <string name="menu_logout">Deconectare</string>
     <string name="menu_quit">Ieşire</string>
